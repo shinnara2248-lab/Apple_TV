@@ -4,12 +4,11 @@ import { isLiveFootballVideo } from "../components/sport/liveFootball";
 import { CONFERENCE_STANDINGS } from "../data/mockStandings";
 
 // Football data 키 변수로 저장
-const FOOTBALL_KEY = import.meta.env.VITE_FOOTBALL_API_KEY;
 
 // football-data.org 는 CORS 허용 주소가 http://localhost (포트 없음) 하나뿐이라
 // Vite 개발 서버(localhost:5173)에서 직접 부르면 CORS 로 막힘
 // → 개발 중에는 vite.config.js 의 프록시("/football")를 거쳐서 같은 주소로 요청
-const FOOTBALL_BASE = import.meta.env.VITE_FOOTBALL_BASE || (import.meta.env.DEV ? "/football" : "https://api.football-data.org");
+const FOOTBALL_BASE = "/api/football";
 
 // 유튜브 API 키 환경변수
 const YOUTUBE_KEY = import.meta.env.VITE_YOUTUBE_API_KEY;
@@ -76,7 +75,6 @@ if (import.meta.env.DEV) {
     console.info("[useSportStore] API 키 확인", {
         VITE_YOUTUBE_API_KEY: YOUTUBE_KEY ? "있음" : "없음 → 숏츠 · 하이라이트 안 나옴",
         VITE_SPORTS_API_KEY: SPORTSDB_KEY ? "있음" : "없음 → 라이브 안 나옴",
-        VITE_FOOTBALL_API_KEY: FOOTBALL_KEY ? "있음" : "없음 → 경기 · 순위 데이터 없음",
     });
 }
 
@@ -239,9 +237,8 @@ export const useSportStore = create((set, get) => ({
     upcomingMatches: [],                
     onFetchUpcomingMatches: async (competition = "PL") => {
         try {
-            const res = await fetch(`${FOOTBALL_BASE}/v4/competitions/${competition}/matches?status=SCHEDULED`, {
-                headers: { 'X-Auth-Token': FOOTBALL_KEY }
-            });
+            const res = await fetch(`${FOOTBALL_BASE}/v4/competitions/${competition}/matches?status=SCHEDULED`);
+            if (!res.ok) throw new Error(`Football API HTTP ${res.status}`);
             const data = await res.json();
             set({ upcomingMatches: data.matches || [] });
         } catch (error) {
@@ -268,9 +265,8 @@ export const useSportStore = create((set, get) => ({
         }
         // 2) football-data (무료 플랜은 지연/제한이 있음)
         try {
-            const res = await fetch(`${FOOTBALL_BASE}/v4/competitions/${competition}/matches?status=IN_PLAY,PAUSED`, {
-                headers: { 'X-Auth-Token': FOOTBALL_KEY }
-            });
+            const res = await fetch(`${FOOTBALL_BASE}/v4/competitions/${competition}/matches?status=IN_PLAY,PAUSED`);
+            if (!res.ok) throw new Error(`Football API HTTP ${res.status}`);
             const data = await res.json();
             set({ liveMatches: data.matches || [] });
         } catch (error) {
@@ -285,9 +281,8 @@ export const useSportStore = create((set, get) => ({
         if (teamSquads[teamId]) return;
 
         try {
-            const res = await fetch(`${FOOTBALL_BASE}/v4/teams/${teamId}`, {
-                headers: { 'X-Auth-Token': FOOTBALL_KEY }
-            });
+            const res = await fetch(`${FOOTBALL_BASE}/v4/teams/${teamId}`);
+            if (!res.ok) throw new Error(`Football API HTTP ${res.status}`);
             const data = await res.json();
             set((state) => ({
                 teamSquads: {
@@ -386,11 +381,10 @@ export const useSportStore = create((set, get) => ({
     finishedMatches: [],
     onFetchFinishedMatches: async (competition = "PL") => {
         if (get().finishedMatches.length > 0) return;
-        if (!FOOTBALL_KEY) return; // 키 없이 요청하면 403 → SportReplay 가 TheSportsDB 영상으로 대체
+
         try {
-            const res = await fetch(`${FOOTBALL_BASE}/v4/competitions/${competition}/matches?status=FINISHED`, {
-                headers: { 'X-Auth-Token': FOOTBALL_KEY }
-            });
+            const res = await fetch(`${FOOTBALL_BASE}/v4/competitions/${competition}/matches?status=FINISHED`);
+            if (!res.ok) throw new Error(`Football API HTTP ${res.status}`);
             const data = await res.json();
             const list = (data.matches || [])
                 .slice()
