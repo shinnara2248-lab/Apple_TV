@@ -1,0 +1,6343 @@
+@import url("https://cdn.jsdelivr.net/gh/fonts-archive/AppleSDGothicNeo/AppleSDGothicNeo.css");
+@font-face {
+  font-family: "Sport SF Pro";
+  src: url("/wss/fonts/SF-Pro/SFPro.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+main.sport-home {
+  --sport-content-width: 1720px;
+  --sport-card-gap: 1.5rem;
+  padding-top: 4.5rem;
+  color: #FFFFFF;
+  font-family: "Sport SF Pro", "SF Pro", system-ui, sans-serif;
+}
+main.sport-home,
+main.sport-home * {
+  font-family: "Sport SF Pro", "SF Pro", system-ui, sans-serif;
+}
+main.sport-home > section:not(.subscribe-cta):not(.device-guide) {
+  background-color: transparent;
+}
+main.sport-home > section:not(.sport-hero):not(.sport-teams):not(.sport-league):not(.subscribe-cta):not(.device-guide) > .inner {
+  width: 75%;
+  max-width: var(--sport-content-width);
+  padding: 0;
+}
+main.sport-home .subscribe-cta--sport .subscribe-banner {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+main.sport-home .subscribe-cta--sport .subscribe-bg {
+  object-fit: cover;
+  object-position: center top;
+}
+main.sport-home .sport-section-head {
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+main.sport-home .sport-section-title,
+main.sport-home .sport-teams-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 3.5rem;
+  letter-spacing: 0;
+}
+main.sport-home .sport-more {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+}
+main.sport-home .sport-teams-desc {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.5rem;
+  letter-spacing: 0;
+}
+main.sport-home .sport-section-title,
+main.sport-home .sport-teams-title,
+main.sport-home .sport-more,
+main.sport-home .sport-teams-desc,
+main.sport-home .sport-hero-label,
+main.sport-home .sport-hero-title,
+main.sport-home .sport-hero-sub,
+main.sport-home .sport-btn,
+main.sport-home .sport-short-title,
+main.sport-home .sport-short-meta,
+main.sport-home .sport-highlight-title,
+main.sport-home .sport-highlight-meta,
+main.sport-home .sport-replay-name,
+main.sport-home .sport-replay-date,
+main.sport-home .sport-series-card,
+main.sport-home .sport-team-name {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+main.sport-home .sport-live-slide {
+  width: clamp(280px, 20.1vw, 386px);
+  max-width: 90%;
+}
+main.sport-home .sport-live-card {
+  aspect-ratio: 3/2;
+  border-radius: 1.25rem;
+}
+main.sport-home .sport-live-badge {
+  background: #E91E1B;
+}
+main.sport-home .sport-live-badge,
+main.sport-home .sport-live-watch {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+}
+main.sport-home .sport-live-time {
+  position: absolute;
+  z-index: 1;
+  right: 0.875rem;
+  bottom: 0.875rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 0.1875rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+}
+main.sport-home .sport-short-slide,
+main.sport-home .sport-series-slide {
+  width: clamp(190px, 14.58vw, 280px);
+  max-width: 85%;
+}
+main.sport-home .sport-short-thumb {
+  aspect-ratio: 280/304;
+}
+main.sport-home .sport-short-play {
+  width: 96px;
+  height: 6rem;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 2.125rem;
+  letter-spacing: 0;
+}
+main.sport-home .sport-short-title,
+main.sport-home .sport-highlight-title,
+main.sport-home .sport-series-card h4 {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0.75rem 0 0.375rem;
+}
+main.sport-home .sport-short-meta,
+main.sport-home .sport-highlight-meta,
+main.sport-home .sport-series-description {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #A3A3A3;
+}
+main.sport-home .sport-short-meta {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+main.sport-home > section.sport-teams {
+  margin: 0;
+  padding: 6rem 0 5.5rem;
+}
+main.sport-home .sport-teams .inner {
+  max-width: 1920px;
+  padding: 0 6.5rem;
+  position: relative;
+}
+main.sport-home .sport-teams .sport-teams-head {
+  margin-bottom: 2.5rem;
+}
+main.sport-home .sport-teams .sport-teams-title {
+  margin-bottom: 0.75rem;
+}
+main.sport-home .sport-teams .sport-team-filter,
+main.sport-home .sport-teams .sport-teams-count {
+  display: none;
+}
+main.sport-home .sport-teams .sport-team-slide {
+  width: calc((100% - 108px) / 4);
+  min-width: 260px;
+}
+main.sport-home .sport-teams .sport-team-card {
+  padding: 1.25rem;
+  gap: 1rem;
+  height: 6.75rem;
+  background: #1f1f1f;
+}
+main.sport-home .sport-teams .sport-team-logo {
+  width: 64px;
+  height: 4rem;
+}
+main.sport-home .sport-teams .sport-team-name {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  letter-spacing: 0;
+  font-family: inherit;
+}
+main.sport-home .sport-teams .sport-team-more {
+  margin: 2.5rem 0 0 auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+}
+main.sport-home .sport-conferences {
+  padding: 0;
+}
+main.sport-home .sport-conferences > .inner {
+  width: 75%;
+  max-width: var(--sport-content-width);
+  padding: 0;
+}
+main.sport-home .sport-conference-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sport-card-gap);
+}
+main.sport-home .sport-conference-card {
+  min-width: 0;
+  padding: 1.5rem 2rem 1.75rem;
+  border-radius: 1.25rem;
+  background: #F2F2F2;
+  color: #171717;
+}
+main.sport-home .sport-conference-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  color: #171717;
+}
+main.sport-home .sport-conference-logo {
+  width: 32px;
+  height: 2.5rem;
+  object-fit: contain;
+  display: block;
+}
+main.sport-home .sport-conference-badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 2.375rem;
+  border-radius: 0.25rem 0.25rem 1rem 1rem;
+  background: #E91E1B;
+  color: #FFFFFF;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+}
+main.sport-home .sport-conference-scroll {
+  overflow-x: auto;
+}
+main.sport-home .sport-conference-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #171717;
+}
+main.sport-home .sport-conference-table .col-rank {
+  width: 10%;
+}
+main.sport-home .sport-conference-table .col-club {
+  width: 35%;
+}
+main.sport-home .sport-conference-table .col-stat {
+  width: 11%;
+}
+main.sport-home .sport-conference-table th,
+main.sport-home .sport-conference-table td {
+  height: 2.125rem;
+  padding: 0 0.25rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+main.sport-home .sport-conference-table thead th {
+  height: 2.5rem;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  color: #171717;
+}
+main.sport-home .sport-conference-table thead th:nth-child(2) {
+  text-align: center;
+}
+main.sport-home .sport-conference-table tbody td,
+main.sport-home .sport-conference-table tbody th {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+}
+main.sport-home .sport-conference-table tbody th {
+  text-align: left;
+}
+main.sport-home .sport-conference-table .rank {
+  font-weight: 700;
+}
+main.sport-home .sport-conference-table .points {
+  font-weight: 700;
+}
+main.sport-home .sport-conference-club {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+main.sport-home .sport-conference-club img {
+  width: 22px;
+  height: 1.375rem;
+  flex-shrink: 0;
+  border-radius: 0.25rem;
+  object-fit: cover;
+}
+main.sport-home .sport-conference-club span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+}
+main.sport-home .sport-conference-empty {
+  height: 10.625rem;
+  color: #525252;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+}
+main.sport-home .sport-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 0.0625rem;
+  padding: 0;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+main.sport-home .sport-replay-list {
+  display: flex;
+  gap: var(--sport-card-gap);
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-snap-type: x mandatory;
+}
+main.sport-home .sport-replay-list > li {
+  flex: 0 0 clamp(280px, 20.1vw, 386px);
+  max-width: 90%;
+  scroll-snap-align: start;
+}
+main.sport-home .sport-replay-card {
+  padding: 1rem;
+  gap: 0.5rem;
+  background: #242424;
+}
+main.sport-home .sport-replay-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+main.sport-home .sport-replay-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+main.sport-home .sport-replay-name {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin-top: 0.5rem;
+}
+main.sport-home .sport-replay-date {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0;
+}
+main.sport-home .sport-highlight-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sport-card-gap);
+  overflow: visible;
+  padding-bottom: 0;
+}
+main.sport-home .sport-highlight-list > li {
+  min-width: 0;
+}
+main.sport-home .sport-highlight-card {
+  height: 100%;
+}
+main.sport-home .sport-highlight-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+main.sport-home .sport-highlight-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+main.sport-home .sport-highlight-title,
+main.sport-home .sport-highlight-meta {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+main.sport-home .sport-highlight-play {
+  background: rgba(0, 0, 0, 0.6);
+}
+main.sport-home .sport-series-card {
+  display: flex;
+  flex-direction: column;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+main.sport-home .sport-series-card h4 {
+  padding: 0;
+  margin: 0.25rem 0 0.375rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+main.sport-home .sport-series-card:hover .sport-series-thumb img {
+  transform: scale(1.04);
+}
+main.sport-home .sport-series-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 280/304;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #242424;
+  margin-bottom: 0.75rem;
+}
+main.sport-home .sport-series-thumb img,
+main.sport-home .sport-series-thumb .sport-series-placeholder {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  transition: transform 0.4s ease;
+}
+main.sport-home .sport-series-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 2.625rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  text-shadow: none;
+  pointer-events: none;
+}
+main.sport-home .sport-series-category {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  color: #E91E1B;
+}
+main.sport-home .sport-series-description {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 1024px) {
+  main.sport-home .sport-section-title,
+  main.sport-home .sport-teams-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 2.125rem;
+    line-height: 2.5625rem;
+    letter-spacing: 0;
+  }
+  main.sport-home > section:not(.sport-hero):not(.sport-teams):not(.sport-league):not(.subscribe-cta):not(.device-guide) > .inner {
+    width: min(960px, 100% - 64px);
+  }
+  main.sport-home > section.sport-teams {
+    padding: 4.5rem 0 4rem;
+  }
+  main.sport-home .sport-teams .inner {
+    padding: 0 2.5rem;
+  }
+  main.sport-home .sport-teams .sport-teams-head {
+    margin-bottom: 2rem;
+  }
+  main.sport-home .sport-teams .sport-team-slide {
+    width: 300px;
+    min-width: 0;
+  }
+  main.sport-home .sport-conferences > .inner {
+    width: calc(100% - 80px);
+  }
+  main.sport-home .sport-conference-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  main.sport-home .sport-conference-card {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+  main.sport-home .sport-highlight-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main.sport-home .sport-replay-list {
+    display: flex;
+    grid-template-columns: none;
+  }
+  main.sport-home .sport-replay-list > li {
+    flex-basis: 300px;
+  }
+  main.sport-home .sport-replay .sport-replay-slide {
+    width: calc((100% - 20px) / 2);
+    max-width: none;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home > section:not(.sport-hero):not(.sport-teams):not(.sport-league):not(.subscribe-cta):not(.device-guide) > .inner {
+    width: calc(100% - 40px);
+    max-width: 704px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  main.sport-home .sport-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  main.sport-home .sport-section-title,
+  main.sport-home .sport-teams-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-more {
+    flex-shrink: 0;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    color: #C8C8C8;
+  }
+  main.sport-home .sport-live-slide {
+    width: 72%;
+    max-width: none;
+  }
+  main.sport-home .sport-upcoming-slide {
+    width: 240px !important;
+  }
+  main.sport-home .sport-match-card {
+    width: 100%;
+    height: 8.75rem;
+    padding: 0.875rem;
+    border-radius: 1.25rem;
+  }
+  main.sport-home .sport-match-card .sport-match-content {
+    gap: 1.75rem;
+  }
+  main.sport-home .sport-match-card .sport-team {
+    width: 64px;
+    height: 4rem;
+  }
+  main.sport-home .sport-match-card .sport-match-divider {
+    height: 3.5rem;
+  }
+  main.sport-home .sport-short-slide {
+    width: 150px;
+    max-width: none;
+  }
+  main.sport-home .sport-short-play {
+    width: 48px;
+    height: 3rem;
+    font-size: 1.125rem;
+  }
+  main.sport-home .sport-short-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    margin: 0.5rem 0 0.25rem;
+  }
+  main.sport-home .sport-short-meta {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home > section.sport-teams {
+    padding: 3rem 0 2.5rem;
+  }
+  main.sport-home .sport-teams .inner {
+    padding: 0 1.25rem;
+  }
+  main.sport-home .sport-teams .sport-teams-head {
+    margin-bottom: 1.25rem;
+    padding-right: 7.5rem;
+  }
+  main.sport-home .sport-teams .sport-teams-title {
+    margin: 0;
+  }
+  main.sport-home .sport-teams .sport-teams-desc {
+    display: none;
+  }
+  main.sport-home .sport-teams .sport-team-more {
+    position: absolute;
+    top: 0.25rem;
+    right: 1.25rem;
+    margin: 0;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-teams .sport-team-swiper .swiper-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transform: none !important;
+  }
+  main.sport-home .sport-teams .sport-team-slide {
+    width: 100% !important;
+    min-width: 0;
+    margin-right: 0 !important;
+  }
+  main.sport-home .sport-teams .sport-team-slide:nth-child(n+4) {
+    display: none;
+  }
+  main.sport-home .sport-teams .sport-team-card {
+    height: 4rem;
+    padding: 0 1rem 0 0.75rem;
+    gap: 0.75rem;
+  }
+  main.sport-home .sport-teams .sport-team-logo {
+    width: 40px;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+  }
+  main.sport-home .sport-teams .sport-team-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-teams .sport-team-add {
+    width: 32px;
+    height: 2rem;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-conferences > .inner {
+    width: calc(100% - 40px);
+  }
+  main.sport-home .sport-conference-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  main.sport-home .sport-conference-card {
+    padding: 1rem 0.75rem;
+  }
+  main.sport-home .sport-conference-title {
+    margin-bottom: 0.5rem;
+    gap: 0.625rem;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-conference-logo {
+    width: 24px;
+    height: 1.875rem;
+  }
+  main.sport-home .sport-conference-badge {
+    width: 24px;
+    height: 1.75rem;
+  }
+  main.sport-home .sport-conference-table {
+    min-width: 0;
+  }
+  main.sport-home .sport-conference-table .col-rank {
+    width: 9%;
+  }
+  main.sport-home .sport-conference-table .col-club {
+    width: 36%;
+  }
+  main.sport-home .sport-conference-table th,
+  main.sport-home .sport-conference-table td {
+    height: 1.75rem;
+    padding: 0 0.125rem;
+  }
+  main.sport-home .sport-conference-table thead th {
+    height: 2rem;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-conference-table tbody td,
+  main.sport-home .sport-conference-table tbody th {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-conference-club {
+    gap: 0.375rem;
+  }
+  main.sport-home .sport-conference-club img {
+    width: 18px;
+    height: 1.125rem;
+  }
+  main.sport-home .sport-conference-club span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-replay-list {
+    display: flex;
+    grid-template-columns: none;
+    gap: 0.75rem;
+  }
+  main.sport-home .sport-replay-list > li {
+    flex: 0 0 72%;
+    max-width: none;
+  }
+  main.sport-home .sport-replay-card {
+    padding: 0.75rem;
+  }
+  main.sport-home .sport-replay-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-replay .sport-replay-slide {
+    width: calc((100% - 12px) / 2);
+    max-width: none;
+  }
+  main.sport-home .sport-highlight-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  main.sport-home .sport-highlight-list > li:nth-child(n+2) {
+    display: none;
+  }
+  main.sport-home .sport-highlight-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    margin: 0.75rem 0 0.25rem;
+  }
+  main.sport-home .sport-highlight-meta {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home .sport-series-slide {
+    width: 140px;
+    max-width: none;
+  }
+  main.sport-home .sport-series-card h4 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-series-category {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home .sport-series-description {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home .sport-series-play {
+    width: 36px;
+    height: 2.25rem;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+}
+
+main.sport-home.sport-home {
+  --sport-section-gap: 7.5rem;
+  padding-bottom: 7.5rem;
+}
+main.sport-home.sport-home > section + section {
+  margin-top: var(--sport-section-gap);
+}
+main.sport-home.sport-home > section:not(.sport-teams):not(.subscribe-cta):not(.device-guide):not(.sport-hero) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+main.sport-home.sport-home > section.sport-league {
+  padding: 0;
+}
+main.sport-home.sport-home .sport-replay-list,
+main.sport-home.sport-home .sport-highlight-list {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+main.sport-home.sport-home .sport-replay-list {
+  scrollbar-width: none;
+}
+main.sport-home.sport-home .sport-replay-list::-webkit-scrollbar {
+  display: none;
+}
+main.sport-home.sport-home > section:not(.sport-hero) .swiper {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+main.sport-home.sport-home .sport-section-head {
+  margin: 0 0 1.5rem;
+}
+@media (max-width: 1024px) {
+  main.sport-home.sport-home {
+    --sport-section-gap: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-home {
+    --sport-section-gap: 4rem;
+    padding-bottom: 4rem;
+  }
+  main.sport-home.sport-home .sport-section-head {
+    margin-bottom: 1rem;
+  }
+}
+
+section.sport-hero {
+  height: calc(100vh - 4.5rem);
+  height: calc(100svh - 4.5rem);
+  min-height: 0;
+}
+section.sport-hero .sport-hero-bg {
+  background-position: center 36%;
+}
+section.sport-hero .sport-hero-overlay {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.15), transparent 65%);
+}
+section.sport-hero .sport-hero-swiper {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+section.sport-hero .sport-hero-overlay {
+  pointer-events: none;
+}
+section.sport-hero .sport-hero-card {
+  left: 4rem;
+  bottom: 3.5rem;
+  width: min(700px, 100% - 100px);
+  max-width: none;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  background: #1f1f1f;
+}
+section.sport-hero .sport-hero-label,
+section.sport-hero .sport-hero-sub {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+}
+section.sport-hero .sport-hero-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 3.5rem;
+  letter-spacing: 0;
+  gap: 1rem;
+}
+section.sport-hero .sport-hero-actions {
+  margin-top: 2rem;
+  gap: 1.5rem;
+}
+section.sport-hero .sport-btn {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  height: 3.25rem;
+  padding: 0 2rem;
+}
+section.sport-hero .sport-btn.primary {
+  background: #E91E1B;
+}
+section.sport-hero .sport-btn.primary:hover {
+  background: rgb(209.2128, 22.94, 20.1872);
+}
+section.sport-hero .sport-btn.secondary {
+  background: #F5F5F5;
+  color: #171717;
+}
+
+@media (max-width: 1024px) {
+  section.sport-hero .sport-hero-card {
+    left: 1.25rem;
+    width: min(600px, 100% - 80px);
+    bottom: 2rem;
+    padding: 1.5rem;
+  }
+  section.sport-hero .sport-hero-title {
+    font-size: 1.75rem;
+    line-height: 2.125rem;
+  }
+}
+@media (max-width: 767px) {
+  section.sport-hero .sport-hero-card {
+    left: 1.25rem;
+    right: auto;
+    bottom: 1.5rem;
+    width: 80%;
+    max-width: 360px;
+    box-sizing: border-box;
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+  }
+  section.sport-hero .sport-hero-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0;
+    margin-bottom: 0.5rem;
+  }
+  section.sport-hero .sport-hero-sub {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  section.sport-hero .sport-hero-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  section.sport-hero .sport-hero-actions {
+    gap: 0.5rem;
+  }
+  section.sport-hero .sport-btn {
+    width: 100%;
+    min-width: 96px;
+    height: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0 1rem;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  section.sport-hero .sport-hero-bg {
+    background-size: cover;
+    background-position: center 40%;
+  }
+}
+@media (max-width: 1024px) {
+  .sport-hero .sport-hero-card {
+    left: 2.5rem;
+  }
+  .sport-upcoming .inner,
+  .sport-shorts .inner,
+  .sport-promo .inner,
+  .sport-teams .inner,
+  .sport-league .inner,
+  .sport-replay .inner,
+  .sport-highlights .inner,
+  .sport-notify .inner {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+  .sport-upcoming .sport-match-list,
+  .sport-teams .sport-team-list,
+  .sport-league .sport-league-list,
+  .sport-highlights .sport-highlight-list {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .sport-replay .sport-replay-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sport-notify .sport-notify-banner {
+    padding: 2rem;
+  }
+}
+@media (max-width: 767px) {
+  .sport-hero .sport-hero-card {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 2rem;
+    width: auto;
+    max-width: none;
+    padding: 1.25rem;
+  }
+  .sport-hero .sport-hero-title {
+    font-size: 1.25rem;
+  }
+  .sport-upcoming .inner,
+  .sport-shorts .inner,
+  .sport-promo .inner,
+  .sport-teams .inner,
+  .sport-league .inner,
+  .sport-replay .inner,
+  .sport-highlights .inner,
+  .sport-notify .inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .sport-upcoming .sport-match-list,
+  .sport-teams .sport-team-list,
+  .sport-league .sport-league-list,
+  .sport-highlights .sport-highlight-list {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .sport-replay .sport-replay-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .sport-shorts .sport-short-slide {
+    width: 160px;
+  }
+  .sport-notify .sport-notify-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+  .sport-notify .sport-notify-btn {
+    width: 100%;
+  }
+}
+main.sport-home.sport-detail-page {
+  padding-bottom: 15rem;
+}
+main.sport-home.sport-detail-page .sport-detail {
+  scroll-margin-top: 4.5rem;
+}
+main.sport-home.sport-detail-page .sport-detail .inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+main.sport-home.sport-detail-page .sport-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 1rem;
+  align-items: stretch;
+}
+main.sport-home.sport-detail-page .sport-live-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  gap: 0.75rem;
+  overflow: visible;
+}
+main.sport-home.sport-detail-page .sport-live-chat-card {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 0.625rem;
+  overflow: hidden;
+}
+main.sport-home.sport-detail-page .sport-live-chat-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+main.sport-home.sport-detail-page .sport-live-chat-preview {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 24px);
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: text;
+  margin: 0 12px 14px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+}
+main.sport-home.sport-detail-page .sport-live-chat-content {
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+main.sport-home.sport-detail-page .sport-live-chat-content .sport-chat {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0 12px 12px;
+  overflow: hidden;
+}
+main.sport-home.sport-detail-page .sport-live-chat-card .sport-chat-head,
+main.sport-home.sport-detail-page .sport-live-chat-card .sport-chat-filters {
+  display: none;
+}
+main.sport-home.sport-detail-page .sport-live-chat-card .sport-chat-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  overflow-y: auto;
+  margin: 0 0 12px;
+  padding: 4px 0;
+}
+main.sport-home.sport-detail-page .sport-live-chat-card .sport-chat-form {
+  position: static;
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+main.sport-home.sport-detail-page .sport-live-sidebar .sport-detail-list {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+}
+main.sport-home.sport-detail-page .sport-live-sidebar .sport-detail-list > li {
+  flex: 0 0 auto;
+  width: 100%;
+}
+main.sport-home.sport-detail-page .sport-live-sidebar .sport-detail-list .sport-detail-item {
+  width: 100%;
+}
+main.sport-home.sport-detail-page .sport-detail-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #000;
+}
+main.sport-home.sport-detail-page .sport-detail-player {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #000;
+}
+main.sport-home.sport-detail-page .sport-detail-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+main.sport-home.sport-detail-page .sport-detail-player-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+main.sport-home.sport-detail-page .sport-detail-countdown {
+  position: relative;
+  aspect-ratio: 16/10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1f1f1f;
+}
+main.sport-home.sport-detail-page .sport-detail-countdown::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+main.sport-home.sport-detail-page .sport-detail-countdown-bg {
+  position: absolute;
+  inset: -1.5rem;
+  width: calc(100% + 48px);
+  height: calc(100% + 3rem);
+  object-fit: cover;
+  filter: blur(1.125rem);
+  transform: scale(1.05);
+}
+main.sport-home.sport-detail-page .sport-detail-countdown-body {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+main.sport-home.sport-detail-page .sport-detail-countdown-label {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.2em;
+  color: #D5D5D5;
+}
+main.sport-home.sport-detail-page .sport-detail-countdown-time {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+main.sport-home.sport-detail-page .sport-detail-countdown-time li {
+  display: flex;
+  align-items: flex-start;
+}
+main.sport-home.sport-detail-page .sport-detail-countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 96px;
+}
+main.sport-home.sport-detail-page .sport-detail-countdown-unit strong {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 2.125rem;
+  line-height: 2.5625rem;
+  letter-spacing: 0;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+main.sport-home.sport-detail-page .sport-detail-countdown-unit small {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin-top: 0.25rem;
+  letter-spacing: 0.12em;
+  color: #A3A3A3;
+}
+main.sport-home.sport-detail-page .sport-detail-countdown-colon {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.5rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin-top: 0.4em;
+  color: #E91E1B;
+}
+main.sport-home.sport-detail-page .sport-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem 1.75rem 1.75rem;
+  background: #000;
+}
+main.sport-home.sport-detail-page .sport-detail-info-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-detail-page .sport-detail-info-label {
+  color: #E91E1B;
+  padding-right: 0.625rem;
+  border-right: 0.0625rem solid #525252;
+}
+main.sport-home.sport-detail-page .sport-detail-info-desc {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0;
+  color: #E0E0E0;
+}
+main.sport-home.sport-detail-page .sport-detail-info-meta {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #D5D5D5;
+}
+main.sport-home.sport-detail-page .sport-detail-list {
+  height: 0;
+  min-height: 100%;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: #464646 transparent;
+}
+main.sport-home.sport-detail-page .sport-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+main.sport-home.sport-detail-page .sport-detail-item:hover, main.sport-home.sport-detail-page .sport-detail-item.is-active {
+  background: #242424;
+}
+main.sport-home.sport-detail-page .sport-detail-item:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+main.sport-home.sport-detail-page .sport-detail-thumb {
+  position: relative;
+  flex: 0 0 120px;
+  aspect-ratio: 3/2;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #2E2E2E;
+}
+main.sport-home.sport-detail-page .sport-detail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+main.sport-home.sport-detail-page .sport-detail-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: #FFFFFF;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+}
+main.sport-home.sport-detail-page .sport-detail-badge {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+  position: absolute;
+  right: 0.375rem;
+  bottom: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  background: rgba(0, 0, 0, 0.75);
+  color: #FFFFFF;
+}
+main.sport-home.sport-detail-page .sport-detail-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+main.sport-home.sport-detail-page .sport-detail-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #FFFFFF;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+main.sport-home.sport-detail-page .sport-detail-meta {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #C8C8C8;
+}
+main.sport-home.sport-detail-page .sport-detail--upcoming .sport-detail-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+}
+main.sport-home.sport-detail-page .sport-detail-back {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  height: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  order: 0;
+  margin: 0 0 1.5rem;
+  transform: none;
+  color: #A3A3A3;
+}
+main.sport-home.sport-detail-page .sport-detail-back .sport-detail-layout {
+  order: 1;
+  width: 100%;
+}
+main.sport-home.sport-detail-page .sport-detail-back:hover {
+  color: #FFFFFF;
+}
+@media (max-width: 1024px) {
+  main.sport-home.sport-detail-page {
+    padding-bottom: 10rem;
+  }
+  main.sport-home.sport-detail-page .sport-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  main.sport-home.sport-detail-page .sport-detail-list {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+  }
+  main.sport-home.sport-detail-page .sport-detail-countdown {
+    aspect-ratio: 16/9;
+  }
+  main.sport-home.sport-detail-page .sport-detail-countdown-unit {
+    min-width: 80px;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-detail-page {
+    padding-bottom: 6rem;
+  }
+  main.sport-home.sport-detail-page .sport-detail-stage {
+    border-radius: 0.5rem;
+  }
+  main.sport-home.sport-detail-page .sport-detail-info {
+    padding: 0.75rem;
+    gap: 0.375rem;
+  }
+  main.sport-home.sport-detail-page .sport-detail-info-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    gap: 0.5rem;
+  }
+  main.sport-home.sport-detail-page .sport-detail-info-label {
+    padding-right: 0.5rem;
+  }
+  main.sport-home.sport-detail-page .sport-detail-info-desc {
+    display: none;
+  }
+  main.sport-home.sport-detail-page .sport-detail-info-meta {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-detail-page .sport-detail-info-sub {
+    display: flex;
+  }
+  main.sport-home.sport-detail-page .sport-detail-countdown {
+    aspect-ratio: 4/3;
+  }
+  main.sport-home.sport-detail-page .sport-detail-countdown-unit {
+    min-width: 52px;
+  }
+  main.sport-home.sport-detail-page .sport-detail-countdown-unit strong {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-detail-page .sport-detail-countdown-unit small {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.5625rem;
+    line-height: normal;
+    letter-spacing: 0;
+    letter-spacing: 0.08em;
+  }
+  main.sport-home.sport-detail-page .sport-detail-countdown-colon {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    margin-top: 0.3em;
+  }
+  main.sport-home.sport-detail-page .sport-detail-list {
+    grid-template-columns: 1fr;
+  }
+  main.sport-home.sport-detail-page .sport-detail-thumb {
+    flex-basis: 112px;
+  }
+  main.sport-home.sport-detail-page .sport-detail-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+}
+
+main.sport-home.sport-standings-page {
+  padding-bottom: 15rem;
+}
+main.sport-home.sport-standings-page .sport-standings .inner {
+  display: flex;
+  flex-direction: column;
+  gap: 7.5rem;
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  align-items: center;
+}
+main.sport-home.sport-standings-page .sport-standings-block,
+main.sport-home.sport-standings-page .sport-standings-head {
+  width: 100%;
+  max-width: 1280px;
+}
+main.sport-home.sport-standings-page .sport-standings-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: -3.5rem;
+}
+main.sport-home.sport-standings-page .sport-standings-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 3rem;
+  line-height: 3.5rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin-top: 2.25rem;
+  padding: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-standings-page .sport-standings-sub {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0;
+  color: #A3A3A3;
+}
+main.sport-home.sport-standings-page .sport-standings-block {
+  display: flex;
+  flex-direction: column;
+}
+main.sport-home.sport-standings-page .sport-standings-block-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0 0 2rem;
+  color: #FFFFFF;
+}
+main.sport-home.sport-standings-page .sport-standings-tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+main.sport-home.sport-standings-page .sport-standings-tab {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  position: relative;
+  padding: 0.5rem 1rem 0.875rem;
+  border: 0;
+  background: transparent;
+  color: #A3A3A3;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+main.sport-home.sport-standings-page .sport-standings-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.125rem;
+  border-radius: 0.125rem;
+  background: #E91E1B;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+main.sport-home.sport-standings-page .sport-standings-tab:hover, main.sport-home.sport-standings-page .sport-standings-tab.is-active {
+  color: #FFFFFF;
+}
+main.sport-home.sport-standings-page .sport-standings-tab.is-active::after {
+  transform: scaleX(1);
+}
+main.sport-home.sport-standings-page .sport-standings-tab:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+  border-radius: 0.25rem;
+}
+main.sport-home.sport-standings-page .sport-standings-table-wrap {
+  overflow-x: auto;
+}
+main.sport-home.sport-standings-page .sport-standings-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0 0.25rem;
+  table-layout: fixed;
+}
+main.sport-home.sport-standings-page .sport-standings-table .col-rank {
+  width: 80px;
+}
+main.sport-home.sport-standings-page .sport-standings-table .col-club {
+  width: auto;
+}
+main.sport-home.sport-standings-page .sport-standings-table .col-stat {
+  width: 11%;
+}
+main.sport-home.sport-standings-page .sport-standings-table th,
+main.sport-home.sport-standings-page .sport-standings-table td {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  padding: 0 1rem;
+  text-align: center;
+  color: #EBEBEB;
+}
+main.sport-home.sport-standings-page .sport-standings-table thead th {
+  height: 3rem;
+  background: #2E2E2E;
+  color: #C8C8C8;
+}
+main.sport-home.sport-standings-page .sport-standings-table thead th:first-child {
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+main.sport-home.sport-standings-page .sport-standings-table thead th:last-child {
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+main.sport-home.sport-standings-page .sport-standings-table thead th:nth-child(-n+2),
+main.sport-home.sport-standings-page .sport-standings-table tbody td.rank,
+main.sport-home.sport-standings-page .sport-standings-table tbody th {
+  text-align: left;
+}
+main.sport-home.sport-standings-page .sport-standings-table tbody td,
+main.sport-home.sport-standings-page .sport-standings-table tbody th {
+  height: 3.5rem;
+  background: #242424;
+}
+main.sport-home.sport-standings-page .sport-standings-table tbody tr > :first-child {
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+main.sport-home.sport-standings-page .sport-standings-table tbody tr > :last-child {
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+main.sport-home.sport-standings-page .sport-standings-table tbody tr:hover td,
+main.sport-home.sport-standings-page .sport-standings-table tbody tr:hover th {
+  background: #3A3A3A;
+}
+main.sport-home.sport-standings-page .sport-standings-table tbody td.rank {
+  color: #D5D5D5;
+  font-variant-numeric: tabular-nums;
+}
+main.sport-home.sport-standings-page .sport-standings-club {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+main.sport-home.sport-standings-page .sport-standings-club img {
+  width: 30px;
+  height: 1.875rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+main.sport-home.sport-standings-page .sport-standings-club span {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+main.sport-home.sport-standings-page .sport-standings-empty {
+  height: 10rem !important;
+  color: #525252 !important;
+  text-align: center !important;
+}
+main.sport-home.sport-standings-page .sport-player-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+main.sport-home.sport-standings-page .sport-player-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2.5rem 2rem;
+  border-radius: 1.25rem;
+  background: #242424;
+}
+main.sport-home.sport-standings-page .sport-player-photo {
+  align-self: center;
+  width: 180px;
+  height: 11.25rem;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  background: #3A3A3A;
+}
+main.sport-home.sport-standings-page .sport-player-photo--empty {
+  display: grid;
+  place-items: center;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 2.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #D5D5D5;
+}
+main.sport-home.sport-standings-page .sport-player-name {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  margin: 0 0 0.25rem;
+  color: #FFFFFF;
+}
+main.sport-home.sport-standings-page .sport-player-rank {
+  margin-right: 0.625rem;
+}
+main.sport-home.sport-standings-page .sport-player-value {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-standings-page .sport-detail-back {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  align-self: flex-start;
+  margin-top: -4.5rem;
+  color: #A3A3A3;
+}
+main.sport-home.sport-standings-page .sport-detail-back:hover {
+  color: #FFFFFF;
+}
+@media (max-width: 1024px) {
+  main.sport-home.sport-standings-page {
+    padding-bottom: 10rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings .inner {
+    width: calc(100% - 80px);
+    gap: 6rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-head {
+    margin-bottom: -2.5rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-standings-page .sport-player-list {
+    gap: 1rem;
+  }
+  main.sport-home.sport-standings-page .sport-player-card {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+  main.sport-home.sport-standings-page .sport-player-photo {
+    width: 140px;
+    height: 8.75rem;
+  }
+  main.sport-home.sport-standings-page .sport-player-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-standings-page {
+    padding-bottom: 6rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings .inner {
+    width: calc(100% - 40px);
+    gap: 4rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-head {
+    gap: 0.375rem;
+    margin-bottom: -1.5rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-standings-page .sport-standings-sub {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-standings-page .sport-standings-block-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    margin-bottom: 1rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-tabs {
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  main.sport-home.sport-standings-page .sport-standings-tab {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    padding: 0.375rem 0.625rem 0.625rem;
+    white-space: nowrap;
+  }
+  main.sport-home.sport-standings-page .sport-standings-table {
+    min-width: 0;
+  }
+  main.sport-home.sport-standings-page .sport-standings-table .col-rank {
+    width: 36px;
+  }
+  main.sport-home.sport-standings-page .sport-standings-table .col-stat {
+    width: 34px;
+  }
+  main.sport-home.sport-standings-page .sport-standings-table th,
+  main.sport-home.sport-standings-page .sport-standings-table td {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    padding: 0 0.25rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-table thead th:first-child,
+  main.sport-home.sport-standings-page .sport-standings-table tbody tr > :first-child {
+    padding-left: 0.625rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-table tbody td,
+  main.sport-home.sport-standings-page .sport-standings-table tbody th {
+    height: 3rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-club {
+    gap: 0.5rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-club img {
+    width: 20px;
+    height: 1.25rem;
+  }
+  main.sport-home.sport-standings-page .sport-standings-club span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-standings-page .sport-player-list {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  main.sport-home.sport-standings-page .sport-player-card {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 1rem;
+    align-items: center;
+    padding: 0.75rem 1rem;
+  }
+  main.sport-home.sport-standings-page .sport-player-photo {
+    grid-row: 1/span 2;
+    width: 72px;
+    height: 4.5rem;
+    margin: 0;
+  }
+  main.sport-home.sport-standings-page .sport-player-photo--empty {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-standings-page .sport-player-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    align-self: end;
+  }
+  main.sport-home.sport-standings-page .sport-player-value {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    align-self: start;
+  }
+  main.sport-home.sport-standings-page .sport-detail-back {
+    margin-top: -2.5rem;
+  }
+}
+
+.sport-shorts.sport-shortform .inner {
+  overflow: hidden;
+}
+.sport-shorts.sport-shortform .sport-sf-swiper {
+  overflow: visible;
+}
+.sport-shorts.sport-shortform .sport-sf-slide {
+  width: clamp(170px, 14vw, 240px);
+  height: auto;
+}
+.sport-shorts.sport-shortform .sport-sf-card {
+  position: relative;
+  aspect-ratio: 200/330;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #2E2E2E;
+  color: #FFFFFF;
+  isolation: isolate;
+}
+.sport-shorts.sport-shortform .sport-sf-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.sport-shorts.sport-shortform .sport-sf-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 49%, rgba(0, 0, 0, 0.9) 100%);
+  transition: background-color 0.3s ease;
+}
+.sport-shorts.sport-shortform .sport-sf-slide:not(.swiper-slide-active) .sport-sf-shade {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+.sport-shorts.sport-shortform .sport-sf-slide:not(.swiper-slide-active) .sport-sf-card {
+  cursor: pointer;
+}
+.sport-shorts.sport-shortform .sport-sf-slide:not(.swiper-slide-active):hover .sport-sf-shade {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+.sport-shorts.sport-shortform .sport-sf-card:hover img.sport-sf-media {
+  transform: scale(1.04);
+}
+.sport-shorts.sport-shortform .is-playing .sport-sf-shade {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.75) 100%);
+}
+.sport-shorts.sport-shortform .sport-sf-top {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sport-shorts.sport-shortform .sport-sf-brand {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: #F5F5F5;
+}
+.sport-shorts.sport-shortform .sport-sf-logo {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: #000;
+}
+.sport-shorts.sport-shortform .sport-sf-logo img {
+  width: 14px;
+  height: auto;
+  display: block;
+}
+.sport-shorts.sport-shortform .sport-sf-icon-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+  filter: drop-shadow(0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.5));
+}
+.sport-shorts.sport-shortform .sport-sf-icon-btn:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+  border-radius: 0.375rem;
+}
+.sport-shorts.sport-shortform .sport-sf-sound {
+  width: 30px;
+  height: 1.875rem;
+  justify-content: center;
+}
+.sport-shorts.sport-shortform .sport-sf-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 42px;
+  height: 2.625rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.75);
+  color: #171717;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  cursor: pointer;
+  backdrop-filter: blur(0.375rem);
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+.sport-shorts.sport-shortform .sport-sf-play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #FFFFFF;
+}
+.sport-shorts.sport-shortform .sport-sf-play:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.1875rem;
+}
+.sport-shorts.sport-shortform .is-playing .sport-sf-play {
+  padding-left: 0;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+  opacity: 0;
+}
+.sport-shorts.sport-shortform .is-playing:hover .sport-sf-play,
+.sport-shorts.sport-shortform .is-playing .sport-sf-play:focus-visible {
+  opacity: 1;
+}
+.sport-shorts.sport-shortform .sport-sf-side {
+  position: absolute;
+  right: 0.25rem;
+  top: 58%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+}
+.sport-shorts.sport-shortform .sport-sf-like svg {
+  width: 30px;
+  height: 1.125rem;
+}
+.sport-shorts.sport-shortform .sport-sf-like.is-on {
+  color: #E91E1B;
+}
+.sport-shorts.sport-shortform .sport-sf-count {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.5625rem;
+  line-height: normal;
+  letter-spacing: 0;
+  line-height: 0.75rem;
+  color: #FFFFFF;
+}
+.sport-shorts.sport-shortform .sport-sf-info {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 1.125rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.sport-shorts.sport-shortform .sport-sf-tag {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.5625rem;
+  line-height: normal;
+  letter-spacing: 0;
+  letter-spacing: 0.04em;
+  color: #C8C8C8;
+  text-transform: uppercase;
+}
+.sport-shorts.sport-shortform .sport-sf-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0;
+  padding: 0;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sport-shorts.sport-shortform .sport-sf-meta {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.5625rem;
+  line-height: normal;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sport-shorts.sport-shortform .sport-sf-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 0.1875rem;
+  background: rgba(255, 255, 255, 0.25);
+}
+.sport-shorts.sport-shortform .sport-sf-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #FFFFFF;
+}
+.sport-shorts.sport-shortform .is-playing .sport-sf-progress span {
+  animation: sport-sf-progress linear infinite;
+}
+@media (max-width: 1024px) {
+  .sport-shorts.sport-shortform .sport-sf-slide {
+    width: 200px;
+  }
+}
+@media (max-width: 767px) {
+  .sport-shorts.sport-shortform .sport-sf-slide {
+    width: 160px;
+  }
+  .sport-shorts.sport-shortform .sport-sf-top {
+    top: 0.5rem;
+    left: 0.5rem;
+    right: 0.25rem;
+  }
+  .sport-shorts.sport-shortform .sport-sf-play {
+    width: 36px;
+    height: 2.25rem;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+  .sport-shorts.sport-shortform .sport-sf-info {
+    left: 0.625rem;
+    right: 0.625rem;
+    bottom: 0.875rem;
+  }
+  .sport-shorts.sport-shortform .sport-sf-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sport-shorts.sport-shortform .sport-sf-media,
+  .sport-shorts.sport-shortform .sport-sf-play {
+    transition: none;
+  }
+  .sport-shorts.sport-shortform .is-playing .sport-sf-progress span {
+    animation: none;
+    width: 100%;
+    opacity: 0.4;
+  }
+}
+
+@keyframes sport-sf-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+section.sport-hero.sport-hero--team {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--team-color, #171717);
+  isolation: isolate;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  animation: sport-team-hero-in 0.5s ease both;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0) 45%), linear-gradient(to bottom, rgba(0, 0, 0, 0) 70%, rgba(23, 23, 23, 0.6) 100%);
+  pointer-events: none;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 6rem;
+  margin-top: -2.5rem;
+  animation: sport-team-hero-in 0.5s ease both;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-badge {
+  display: block;
+  width: 130px;
+  height: 9.375rem;
+  margin: 0 0 2rem 1.5rem;
+  object-fit: contain;
+  filter: drop-shadow(0 0.5rem 1.5rem rgba(0, 0, 0, 0.25));
+}
+section.sport-hero.sport-hero--team .sport-team-hero-name {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 4rem;
+  line-height: 6rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0;
+  padding: 0;
+  color: #FFFFFF;
+  text-shadow: 0 0.125rem 1.25rem rgba(0, 0, 0, 0.2);
+  word-break: keep-all;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-record {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 1.25rem 0 0.625rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0.0625rem 0.5rem rgba(0, 0, 0, 0.2);
+}
+section.sport-hero.sport-hero--team .sport-team-hero-follow {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 2.5rem;
+  border: 0;
+  border-radius: 624.9375rem;
+  background: #F5F5F5;
+  color: #171717;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-follow svg {
+  flex-shrink: 0;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-follow:hover {
+  background: #FFFFFF;
+  transform: translateY(-0.0625rem);
+}
+section.sport-hero.sport-hero--team .sport-team-hero-follow.is-on svg {
+  color: #FFD60A;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-follow:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.1875rem;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-chips {
+  position: absolute;
+  left: 6rem;
+  bottom: 2.5rem;
+  display: flex;
+  gap: 0.5rem;
+  max-width: calc(100% - 12rem);
+  padding: 0.375rem;
+  overflow-x: auto;
+  border-radius: 624.9375rem;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(0.75rem);
+  scrollbar-width: none;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-chips::-webkit-scrollbar {
+  display: none;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-chip {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem 0 0.375rem;
+  border: 0;
+  border-radius: 624.9375rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-chip img {
+  width: 28px;
+  height: 1.75rem;
+  object-fit: contain;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-chip:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-chip.is-active {
+  background: #FFFFFF;
+  color: #171717;
+  font-weight: 700;
+}
+section.sport-hero.sport-hero--team .sport-team-hero-chip:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+@media (max-width: 1024px) {
+  section.sport-hero.sport-hero--team .sport-team-hero-body {
+    padding: 0 2.5rem;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-badge {
+    width: 104px;
+    height: 7.5rem;
+    margin: 0 0 1.5rem 1rem;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 3.5rem;
+    letter-spacing: 0;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-record {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    margin-top: 0.875rem;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-chips {
+    left: 2.5rem;
+    bottom: 1.75rem;
+    max-width: calc(100% - 5rem);
+  }
+}
+@media (max-width: 767px) {
+  section.sport-hero.sport-hero--team .sport-team-hero-body {
+    padding: 0 1.25rem;
+    margin-top: -1.5rem;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-badge {
+    width: 80px;
+    height: 5.75rem;
+    margin: 0 0 1rem 0.5rem;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 2.125rem;
+    line-height: 2.5625rem;
+    letter-spacing: 0;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-record {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    margin: 0.625rem 0 0.875rem;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-follow {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    height: 2.5rem;
+    padding: 0 1.5rem;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-chips {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    max-width: none;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-chip {
+    height: 2.25rem;
+    padding: 0 0.25rem;
+  }
+  section.sport-hero.sport-hero--team .sport-team-hero-chip span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  section.sport-hero.sport-hero--team .sport-team-hero-bg,
+  section.sport-hero.sport-hero--team .sport-team-hero-body {
+    animation: none;
+  }
+}
+
+@keyframes sport-team-hero-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sport-team-card .sport-team-add svg {
+  display: block;
+}
+.sport-team-card .sport-team-add.on {
+  color: #FFFFFF;
+}
+
+main.sport-home.sport-live-page {
+  padding-bottom: 10rem;
+}
+main.sport-home.sport-live-page .sport-detail-player img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+main.sport-home.sport-live-page .sport-detail-info {
+  gap: 0.375rem;
+  padding: 1.25rem 2rem 1.5rem;
+}
+main.sport-home.sport-live-page .sport-live-info-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-live-info-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: #E91E1B;
+  font-weight: 700;
+}
+main.sport-home.sport-live-page .sport-live-info-badge i {
+  width: 10px;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: #E91E1B;
+  animation: sport-live-blink 1.4s ease-in-out infinite;
+}
+main.sport-home.sport-live-page .sport-live-info-sub {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0.375rem 0 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-live-info-note {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-live-tabs-section > .inner {
+  width: min(1280px, 100% - 128px);
+  max-width: none;
+}
+main.sport-home.sport-live-page .sport-live-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 0.0625rem solid #464646;
+  box-shadow: 0 1rem 1.5rem -1rem rgba(0, 0, 0, 0.5);
+}
+main.sport-home.sport-live-page .sport-live-tab {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  position: relative;
+  height: 4.5rem;
+  border: 0;
+  background: transparent;
+  color: #E0E0E0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+main.sport-home.sport-live-page .sport-live-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.0625rem;
+  height: 0.125rem;
+  background: #E91E1B;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+main.sport-home.sport-live-page .sport-live-tab:hover {
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-live-tab.is-active {
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-live-tab.is-active::after {
+  transform: scaleX(1);
+}
+main.sport-home.sport-live-page .sport-live-tab:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: -0.25rem;
+}
+main.sport-home.sport-live-page .sport-live-panel {
+  padding-top: 4rem;
+}
+main.sport-home.sport-live-page .sport-lineup-team {
+  margin-top: 5rem;
+}
+main.sport-home.sport-live-page .sport-lineup-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 3rem 0;
+}
+main.sport-home.sport-live-page .sport-lineup-head img {
+  width: 72px;
+  height: 4.5rem;
+  object-fit: contain;
+}
+main.sport-home.sport-live-page .sport-lineup-head h3 {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 2.125rem;
+  line-height: 2.5625rem;
+  letter-spacing: 0;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-lineup-head p {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 2.125rem;
+  line-height: 2.5625rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-lineup-head p span {
+  margin-right: 0.75rem;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-pitch {
+  position: relative;
+  aspect-ratio: 1773/1596;
+  border-radius: 1.5rem;
+  background: #242424;
+}
+main.sport-home.sport-live-page .sport-pitch-field {
+  position: absolute;
+  inset: 2.5%;
+  border: 0.0625rem solid #464646;
+}
+main.sport-home.sport-live-page .sport-pitch-field span {
+  position: absolute;
+  border: 0.0625rem solid #464646;
+}
+main.sport-home.sport-live-page .sport-pitch-field .sport-pitch-box {
+  left: 28.7%;
+  width: 42.6%;
+  height: 11%;
+}
+main.sport-home.sport-live-page .sport-pitch-field .sport-pitch-box.top {
+  top: -0.0625rem;
+  border-top: 0;
+}
+main.sport-home.sport-live-page .sport-pitch-field .sport-pitch-box.bottom {
+  bottom: -0.0625rem;
+  border-bottom: 0;
+}
+main.sport-home.sport-live-page .sport-pitch-field .sport-pitch-line {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0;
+  border-width: 0.0625rem 0 0;
+}
+main.sport-home.sport-live-page .sport-pitch-field .sport-pitch-circle {
+  left: 50%;
+  top: 50%;
+  width: 12.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+main.sport-home.sport-live-page .sport-pitch-players {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+main.sport-home.sport-live-page .sport-pitch-players li {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translate(-50%, -50%);
+}
+main.sport-home.sport-live-page .sport-pitch-photo {
+  width: 120px;
+  height: 7.5rem;
+  border: 0.1875rem solid #FFFFFF;
+  border-radius: 50%;
+  background: #E0E0E0;
+  object-fit: cover;
+  object-position: top;
+}
+main.sport-home.sport-live-page .sport-pitch-photo.is-empty {
+  display: grid;
+  place-items: center;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 3.5rem;
+  letter-spacing: 0;
+  color: #242424;
+}
+main.sport-home.sport-live-page .sport-pitch-label {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  white-space: nowrap;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-pitch-label b {
+  color: #E91E1B;
+  font-weight: 700;
+}
+main.sport-home.sport-live-page .sport-subs-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 2.125rem;
+  letter-spacing: 0;
+  margin: 7.5rem 0 0;
+  padding: 0 0 1.75rem;
+  text-align: center;
+  color: #FFFFFF;
+  box-shadow: 0 1.5rem 1.5rem -1.5rem rgba(0, 0, 0, 0.6);
+}
+main.sport-home.sport-live-page .sport-subs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  padding: 7.5rem 10% 0;
+}
+main.sport-home.sport-live-page .sport-subs-team {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 2.125rem;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 4rem;
+  padding: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-subs-team img {
+  width: 140px;
+  height: 8.75rem;
+  object-fit: contain;
+}
+main.sport-home.sport-live-page .sport-subs-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 84px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+main.sport-home.sport-live-page .sport-subs-col li {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 2.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-subs-col li b {
+  color: #E91E1B;
+}
+main.sport-home.sport-live-page .sport-subs-col li span {
+  font-weight: 700;
+}
+main.sport-home.sport-live-page .sport-subs-photo {
+  width: 116px;
+  height: 7.25rem;
+  border: 0.1875rem solid #FFFFFF;
+  border-radius: 50%;
+  background: #E0E0E0;
+  object-fit: cover;
+  object-position: top;
+  margin-right: 1.5rem;
+}
+main.sport-home.sport-live-page .sport-subs-photo.is-empty {
+  display: grid;
+  place-items: center;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.55rem;
+  letter-spacing: 0;
+  color: #242424;
+}
+main.sport-home.sport-live-page .sport-commentary {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+main.sport-home.sport-live-page .sport-commentary li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0.5rem;
+  border-bottom: 0.0625rem solid #2E2E2E;
+}
+main.sport-home.sport-live-page .sport-commentary li.is-goal {
+  background: rgba(233, 30, 27, 0.08);
+}
+main.sport-home.sport-live-page .sport-commentary p {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0;
+  color: #EBEBEB;
+}
+main.sport-home.sport-live-page .sport-commentary li.is-goal p {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-commentary-min {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  flex: 0 0 56px;
+  color: #E91E1B;
+  text-align: right;
+}
+main.sport-home.sport-live-page .sport-commentary-icon {
+  flex: 0 0 24px;
+  text-align: center;
+}
+main.sport-home.sport-live-page .sport-commentary-team {
+  width: 28px;
+  height: 1.75rem;
+  object-fit: contain;
+}
+main.sport-home.sport-live-page .sport-stats {
+  max-width: 880px;
+  margin: 0 auto;
+}
+main.sport-home.sport-live-page .sport-stats-teams {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-stats-teams span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+main.sport-home.sport-live-page .sport-stats-teams img {
+  width: 40px;
+  height: 2.5rem;
+  object-fit: contain;
+}
+main.sport-home.sport-live-page .sport-stats ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+main.sport-home.sport-live-page .sport-stats-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.625rem;
+}
+main.sport-home.sport-live-page .sport-stats-values span {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-stats-values b {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  letter-spacing: 0;
+  color: #D5D5D5;
+}
+main.sport-home.sport-live-page .sport-stats-values b.is-lead {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+main.sport-home.sport-live-page .sport-stats-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+main.sport-home.sport-live-page .sport-stats-bars span {
+  display: flex;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #2E2E2E;
+  overflow: hidden;
+}
+main.sport-home.sport-live-page .sport-stats-bars .home {
+  justify-content: flex-end;
+}
+main.sport-home.sport-live-page .sport-stats-bars i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #525252;
+}
+main.sport-home.sport-live-page .sport-stats-bars .is-lead i {
+  background: #E91E1B;
+}
+main.sport-home.sport-live-page .sport-chat {
+  max-width: 880px;
+  margin: 0 auto;
+  border-radius: 1.25rem;
+  background: #1f1f1f;
+  overflow: hidden;
+}
+main.sport-home.sport-live-page .sport-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  height: 26.25rem;
+  margin: 0;
+  padding: 1.5rem;
+  overflow-y: auto;
+  list-style: none;
+}
+main.sport-home.sport-live-page .sport-chat-list li {
+  max-width: 75%;
+}
+main.sport-home.sport-live-page .sport-chat-list li.is-mine {
+  align-self: flex-end;
+  text-align: right;
+}
+main.sport-home.sport-live-page .sport-chat-list b {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-chat-list p {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  display: inline-block;
+  margin: 0.25rem 0 0;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  background: #2E2E2E;
+  color: #FFFFFF;
+  text-align: left;
+}
+main.sport-home.sport-live-page .sport-chat-list li.is-mine p {
+  background: #E91E1B;
+}
+main.sport-home.sport-live-page .sport-chat-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 0.0625rem solid #2E2E2E;
+}
+main.sport-home.sport-live-page .sport-chat-form input {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  flex: 1;
+  height: 2em;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 624.9375rem;
+  background: #242424;
+  color: #FFFFFF;
+  outline: none;
+}
+main.sport-home.sport-live-page .sport-chat-form input:focus {
+  box-shadow: 0 0 0 0.125rem #525252;
+}
+main.sport-home.sport-live-page .sport-chat-form button {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 624.9375rem;
+  background: #E91E1B;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+main.sport-home.sport-live-page .sport-chat-form button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+main.sport-home.sport-live-page .sport-live-back-wrap {
+  width: min(1280px, 100% - 128px);
+}
+@media (max-width: 1024px) {
+  main.sport-home.sport-live-page {
+    padding-bottom: 7.5rem;
+  }
+  main.sport-home.sport-live-page .sport-live-tabs-section > .inner,
+  main.sport-home.sport-live-page .sport-live-back-wrap {
+    width: calc(100% - 80px);
+  }
+  main.sport-home.sport-live-page .sport-live-tab {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    height: 3.5rem;
+  }
+  main.sport-home.sport-live-page .sport-live-panel {
+    padding-top: 2.5rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head {
+    margin-bottom: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head img {
+    width: 56px;
+    height: 3.5rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head h3,
+  main.sport-home.sport-live-page .sport-lineup-head p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-pitch-photo {
+    width: 72px;
+    height: 4.5rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-photo.is-empty {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-pitch-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-subs-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    margin-top: 4.5rem;
+  }
+  main.sport-home.sport-live-page .sport-subs {
+    padding: 3.5rem 0 0;
+    gap: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-team {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    margin-bottom: 2.5rem;
+    padding-left: 0;
+  }
+  main.sport-home.sport-live-page .sport-subs-team img {
+    width: 64px;
+    height: 4rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-col ul {
+    gap: 1.75rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-col li {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    gap: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-photo {
+    width: 56px;
+    height: 3.5rem;
+    margin-right: 0.25rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-photo.is-empty {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-live-page {
+    padding-bottom: 5rem;
+  }
+  main.sport-home.sport-live-page .sport-live-tabs-section > .inner,
+  main.sport-home.sport-live-page .sport-live-back-wrap {
+    width: calc(100% - 40px);
+  }
+  main.sport-home.sport-live-page .sport-detail-info {
+    padding: 1rem;
+  }
+  main.sport-home.sport-live-page .sport-live-info-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    gap: 0.625rem;
+  }
+  main.sport-home.sport-live-page .sport-live-tab {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    height: 3rem;
+  }
+  main.sport-home.sport-live-page .sport-live-panel {
+    padding-top: 1.75rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-team + .sport-lineup-team {
+    margin-top: 3rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head {
+    gap: 0.625rem;
+    margin-bottom: 1rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head img {
+    width: 36px;
+    height: 2.25rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head h3,
+  main.sport-home.sport-live-page .sport-lineup-head p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head p span {
+    margin-right: 0.375rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch {
+    aspect-ratio: 3/4;
+    border-radius: 1.25rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-photo {
+    width: 40px;
+    height: 2.5rem;
+    border-width: 0.125rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-photo.is-empty {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-pitch-players li {
+    gap: 0.25rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-subs-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    margin-top: 3rem;
+    padding-bottom: 1rem;
+  }
+  main.sport-home.sport-live-page .sport-subs {
+    padding-top: 1.75rem;
+    gap: 1rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-team {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-team img {
+    width: 32px;
+    height: 2rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-col ul {
+    gap: 1rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-col li {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    gap: 0.375rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-photo {
+    width: 36px;
+    height: 2.25rem;
+    border-width: 0.125rem;
+    margin-right: 0.125rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-photo.is-empty {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-commentary li {
+    gap: 0.625rem;
+    padding: 0.875rem 0.25rem;
+  }
+  main.sport-home.sport-live-page .sport-commentary p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-commentary-min {
+    flex-basis: 36px;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-chat-list {
+    height: 22.5rem;
+    padding: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main.sport-home.sport-live-page .sport-live-info-badge i {
+    animation: none;
+  }
+}
+
+@keyframes sport-live-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+main.sport-home.sport-live-page .sport-lineup-head {
+  width: 100%;
+}
+main.sport-home.sport-live-page .sport-lineup-head .sport-lineup-badge {
+  width: 72px;
+  height: 4.5rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+main.sport-home.sport-live-page .sport-lineup-head.is-button {
+  margin: 2.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+main.sport-home.sport-live-page .sport-lineup-head.is-button:hover {
+  background: #1f1f1f;
+}
+main.sport-home.sport-live-page .sport-lineup-head.is-button:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+main.sport-home.sport-live-page .sport-subs-team img {
+  width: 140px;
+  height: 8.75rem;
+  object-fit: contain;
+}
+@media (max-width: 1024px) {
+  main.sport-home.sport-live-page .sport-lineup-head .sport-lineup-badge {
+    width: 56px;
+    height: 3.5rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head.is-button {
+    margin-top: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-team img {
+    width: 64px;
+    height: 4rem;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-live-page .sport-lineup-head .sport-lineup-badge {
+    width: 36px;
+    height: 2.25rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head.is-button {
+    margin-top: 1rem;
+    padding: 0.375rem 0.5rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-team img {
+    width: 32px;
+    height: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  main.sport-home.sport-live-page .sport-live-tab {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 3.5rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    height: auto;
+    padding: 1.25rem 0;
+  }
+  main.sport-home.sport-live-page .sport-live-panel {
+    padding-top: 3.25rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head {
+    margin: 0 0 3.25rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head h3 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 3.5rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 3.5rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head p span {
+    font-weight: 400;
+    color: #C8C8C8;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head.is-button {
+    margin: 3.25rem 0 0;
+    padding: 0 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  main.sport-home.sport-live-page {
+    padding-bottom: 7.5rem;
+  }
+  main.sport-home.sport-live-page .sport-live-stage > .inner {
+    width: calc(100% - 5rem);
+  }
+  main.sport-home.sport-live-page .sport-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-detail-list {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+  }
+  main.sport-home.sport-live-page .sport-detail-thumb {
+    flex-basis: 128px;
+  }
+  main.sport-home.sport-live-page .sport-detail-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-detail-meta {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-detail-info {
+    gap: 0.25rem;
+    padding: 1rem 1.5rem 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-live-info-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    gap: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-live-info-sub {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-live-info-note {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-live-tabs-section > .inner,
+  main.sport-home.sport-live-page .sport-live-back-wrap {
+    width: calc(100% - 5rem);
+  }
+  main.sport-home.sport-live-page .sport-live-tab {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    height: auto;
+    padding: 1rem 0;
+  }
+  main.sport-home.sport-live-page .sport-live-panel {
+    padding-top: 2.25rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head {
+    gap: 0.75rem;
+    margin: 0 0 2.25rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head .sport-lineup-badge {
+    width: 56px;
+    height: 3.5rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head h3 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    font-weight: 700;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head p span {
+    margin-right: 0.5rem;
+    font-weight: 400;
+    color: #C8C8C8;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head.is-button {
+    margin: 2.25rem 0 0;
+    padding: 0 0.5rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch {
+    border-radius: 1.25rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-players li {
+    gap: 0.25rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-photo {
+    width: 72px;
+    height: 4.5rem;
+    border-width: 0.125rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-photo.is-empty {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-pitch-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-subs-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    margin-top: 4.5rem;
+    padding-bottom: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-subs {
+    gap: 1.5rem;
+    padding: 3rem 4% 0;
+  }
+  main.sport-home.sport-live-page .sport-subs-team {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    font-size: clamp(1rem, 4cqi, 1.375rem);
+    gap: 0.75rem;
+    margin-bottom: 2.25rem;
+    padding-left: 0;
+  }
+  main.sport-home.sport-live-page .sport-subs-team img {
+    width: 64px;
+    height: 4rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-col ul {
+    gap: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-col li {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    gap: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-photo {
+    width: 64px;
+    height: 4rem;
+    border-width: 0.125rem;
+    margin-right: 0.25rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-photo.is-empty {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-back-wrap {
+    margin-top: 3.5rem;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-detail-page .sport-detail-layout {
+    min-width: 0;
+  }
+  main.sport-home.sport-detail-page .sport-detail-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0 0 0.75rem;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  main.sport-home.sport-detail-page .sport-detail-list::-webkit-scrollbar {
+    display: none;
+  }
+  main.sport-home.sport-detail-page .sport-detail-list > li {
+    flex: 0 0 180px;
+    width: 180px;
+    min-width: 180px;
+    scroll-snap-align: start;
+  }
+  main.sport-home.sport-detail-page .sport-detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 0.75rem;
+    width: 100%;
+    height: auto;
+    gap: 0.5rem;
+    text-align: left;
+  }
+  main.sport-home.sport-detail-page .sport-detail-thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    flex: none;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+  main.sport-home.sport-detail-page .sport-detail-thumb > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  main.sport-home.sport-detail-page .sport-detail-text {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    gap: 4px;
+  }
+  main.sport-home.sport-detail-page .sport-detail-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  main.sport-home.sport-detail-page .sport-detail-meta {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  main.sport-home.sport-detail-page.sport-live-page .sport-live-sidebar .sport-detail-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  main.sport-home.sport-detail-page.sport-live-page .sport-live-sidebar .sport-detail-list > li {
+    flex: 0 0 180px;
+    width: 180px;
+    min-width: 180px;
+  }
+}
+main.sport-home.sport-live-page .sport-live-tabs-section {
+  overflow-x: clip;
+}
+main.sport-home.sport-live-page .sport-scoreboard {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2.25rem;
+  padding: 3rem 0;
+  border-bottom: 0.0625rem solid #464646;
+}
+main.sport-home.sport-live-page .sport-scoreboard-badge {
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 10rem;
+  border-radius: 50%;
+}
+main.sport-home.sport-live-page .sport-scoreboard-badge img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+}
+main.sport-home.sport-live-page .sport-scoreboard-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+main.sport-home.sport-live-page .sport-scoreboard-score b {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 3rem;
+  line-height: 3.5rem;
+  letter-spacing: 0;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-scoreboard-score span {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-scoreboard-colon {
+  align-self: flex-start;
+  width: 8px;
+  height: 1.625rem;
+  margin-top: 3.5625rem;
+  background: radial-gradient(circle, #C8C8C8 0.21875rem, transparent 0.25rem) top/0.5rem 0.5rem no-repeat, radial-gradient(circle, #C8C8C8 0.21875rem, transparent 0.25rem) bottom/0.5rem 0.5rem no-repeat;
+}
+main.sport-home.sport-live-page .sport-timeline {
+  position: relative;
+  margin: 0;
+  padding: 3rem 0;
+}
+main.sport-home.sport-live-page .sport-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: #525252;
+}
+main.sport-home.sport-live-page .sport-tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1rem;
+  min-height: 4.5rem;
+}
+main.sport-home.sport-live-page .sport-tl-min {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 3rem;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #171717;
+}
+main.sport-home.sport-live-page .is-goal .sport-tl-min {
+  background: #E91E1B;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .is-yellow .sport-tl-min,
+main.sport-home.sport-live-page .is-red .sport-tl-min {
+  background: #171717;
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 0.0625rem #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-tl-body {
+  grid-row: 1;
+  min-width: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .is-left .sport-tl-body {
+  grid-column: 1;
+  justify-self: end;
+  text-align: right;
+}
+main.sport-home.sport-live-page .is-right .sport-tl-body {
+  grid-column: 3;
+  justify-self: start;
+}
+main.sport-home.sport-live-page .sport-tl-sub {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+main.sport-home.sport-live-page .sport-tl-sub span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+main.sport-home.sport-live-page .sport-tl-sub img {
+  width: 16px;
+  height: 1rem;
+}
+main.sport-home.sport-live-page .is-left .sport-tl-sub span {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+main.sport-home.sport-live-page .sport-tl-goal {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+main.sport-home.sport-live-page .sport-tl-goal strong {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+main.sport-home.sport-live-page .sport-tl-goal img {
+  width: 20px;
+  height: 1.25rem;
+}
+main.sport-home.sport-live-page .sport-tl-goal small {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .is-left .sport-tl-goal strong {
+  flex-direction: row-reverse;
+}
+main.sport-home.sport-live-page .sport-tl-card {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+main.sport-home.sport-live-page .sport-tl-card img {
+  width: 12px;
+  height: 1rem;
+}
+main.sport-home.sport-live-page .is-left .sport-tl-card {
+  flex-direction: row-reverse;
+}
+main.sport-home.sport-live-page .sport-tl-half {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 3rem;
+  margin: 1.5rem calc(50% - 50vw);
+  padding: 1rem calc(50vw - 50%);
+  background: #2E2E2E;
+}
+main.sport-home.sport-live-page .sport-tl-half b {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 3.5rem;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-tl-half b:first-child {
+  justify-self: end;
+}
+main.sport-home.sport-live-page .sport-tl-half span {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  letter-spacing: 0;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-stats-head {
+  margin-bottom: 4rem;
+}
+main.sport-home.sport-live-page .sport-stats-head h3 {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  letter-spacing: 0;
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-stats-head p {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  margin: 0;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-stats .sport-stats-list {
+  width: 66.666%;
+  max-width: none;
+  margin: 0 auto;
+  gap: 1.5rem;
+  padding: 3rem 0 0;
+}
+main.sport-home.sport-live-page .sport-stats .sport-stats-list li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3rem;
+  row-gap: 0.25rem;
+}
+main.sport-home.sport-live-page .sport-stats-label {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  grid-column: 1/-1;
+  justify-self: center;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-stats-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+main.sport-home.sport-live-page .sport-stats-side b {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-stats-side.is-left {
+  align-items: flex-end;
+}
+main.sport-home.sport-live-page .sport-stats-bar {
+  display: flex;
+  width: 100%;
+  height: 0.625rem;
+  background: #525252;
+}
+main.sport-home.sport-live-page .sport-stats-bar i {
+  display: block;
+  height: 100%;
+}
+main.sport-home.sport-live-page .is-left .sport-stats-bar {
+  justify-content: flex-end;
+}
+main.sport-home.sport-live-page .is-left .sport-stats-bar i {
+  background: #E91E1B;
+}
+main.sport-home.sport-live-page .is-right .sport-stats-bar i {
+  background: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-chat {
+  max-width: none;
+  margin: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+main.sport-home.sport-live-page .sport-chat-head h3 {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 2.125rem;
+  letter-spacing: 0;
+  margin: 0 0 0.5rem;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-chat-head p {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  margin: 0;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-chat-filters {
+  display: flex;
+  gap: 0.75rem;
+  margin: 2.25rem 0 3rem;
+}
+main.sport-home.sport-live-page .sport-chat-filter {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  height: 2.75rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: #2E2E2E;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+main.sport-home.sport-live-page .sport-chat-filter:hover {
+  background: #3A3A3A;
+}
+main.sport-home.sport-live-page .sport-chat-filter.is-active {
+  background: #FFFFFF;
+  color: #171717;
+}
+main.sport-home.sport-live-page .sport-chat-filter:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+main.sport-home.sport-live-page .sport-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: auto;
+  margin: 0;
+  padding: 0 2.25rem;
+  list-style: none;
+  overflow: visible;
+}
+main.sport-home.sport-live-page .sport-chat-list li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: none;
+}
+main.sport-home.sport-live-page .sport-chat-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 4rem;
+  border-radius: 50%;
+}
+main.sport-home.sport-live-page .sport-chat-avatar img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+main.sport-home.sport-live-page .sport-chat-body {
+  min-width: 0;
+}
+main.sport-home.sport-live-page .sport-chat-body b {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-chat-body p {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  background: none;
+  color: #E0E0E0;
+  overflow-wrap: anywhere;
+}
+main.sport-home.sport-live-page .sport-chat-meta {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  align-self: start;
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-chat-bell {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+main.sport-home.sport-live-page .sport-chat-bell img {
+  width: 14px;
+  height: 1.125rem;
+  filter: invert(1);
+  opacity: 0.85;
+}
+main.sport-home.sport-live-page .sport-chat-bell.is-on {
+  background: #FFD60A;
+}
+main.sport-home.sport-live-page .sport-chat-bell.is-on img {
+  filter: none;
+  opacity: 1;
+}
+main.sport-home.sport-live-page .sport-chat-bell:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+main.sport-home.sport-live-page .sport-chat-form {
+  position: sticky;
+  bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 3rem auto 0;
+  max-width: 880px;
+  height: 4rem;
+  padding: 0 0.5rem 0 2.25rem;
+  border: 0;
+  border-radius: 624.9375rem;
+  background: #2E2E2E;
+  box-shadow: 0 -1.5rem 2.5rem rgba(0, 0, 0, 0.35);
+}
+main.sport-home.sport-live-page .sport-chat-form input {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  flex: 1;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+  outline: none;
+  box-shadow: none;
+}
+main.sport-home.sport-live-page .sport-chat-form input::placeholder {
+  color: #C8C8C8;
+}
+main.sport-home.sport-live-page .sport-chat-form input:focus {
+  box-shadow: none;
+}
+main.sport-home.sport-live-page .sport-chat-form button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  background: #171717;
+  cursor: pointer;
+}
+main.sport-home.sport-live-page .sport-chat-form button img {
+  width: 18px;
+  height: 1.375rem;
+}
+main.sport-home.sport-live-page .sport-chat-form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 1024px) {
+  main.sport-home.sport-live-page .sport-scoreboard {
+    gap: 1.5rem;
+    padding-bottom: 2.25rem;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-badge {
+    width: 100px;
+    height: 6.25rem;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-score {
+    gap: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-score b {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    width: 88px;
+    height: 5.5rem;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-score span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-colon {
+    margin-top: 1.9375rem;
+  }
+  main.sport-home.sport-live-page .sport-timeline {
+    padding: 2.25rem 0;
+  }
+  main.sport-home.sport-live-page .sport-tl-item {
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+    column-gap: 0.75rem;
+    min-height: 3.25rem;
+  }
+  main.sport-home.sport-live-page .sport-tl-min {
+    width: 28px;
+    height: 1.75rem;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-tl-sub,
+  main.sport-home.sport-live-page .sport-tl-card {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-tl-sub img {
+    width: 12px;
+    height: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-tl-goal strong {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-tl-goal img {
+    width: 14px;
+    height: 0.875rem;
+  }
+  main.sport-home.sport-live-page .sport-tl-half {
+    gap: 2.25rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-tl-half b {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-tl-half span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-stats-head {
+    margin-bottom: 3rem;
+  }
+  main.sport-home.sport-live-page .sport-stats-list {
+    gap: 1rem;
+    padding-top: 2.25rem;
+  }
+  main.sport-home.sport-live-page .sport-stats-list li {
+    column-gap: 2.25rem;
+  }
+  main.sport-home.sport-live-page .sport-stats-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-stats-bar {
+    height: 0.5rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-head h3 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-chat-head p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-chat-filters {
+    margin: 1.5rem 0 2.25rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-filter {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    height: 2.5rem;
+    padding: 0 1rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-list {
+    padding: 0 1rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-list li {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 1rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-avatar {
+    width: 52px;
+    height: 3.25rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-form {
+    height: 3.5rem;
+    padding-left: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-form button {
+    width: 44px;
+    height: 2.75rem;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-live-page .sport-scoreboard {
+    gap: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-badge {
+    width: 64px;
+    height: 4rem;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-score b {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    font-family: inherit;
+    width: 56px;
+    height: 3.5rem;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-colon {
+    margin-top: 0.9375rem;
+  }
+  main.sport-home.sport-live-page .sport-tl-item {
+    column-gap: 0.5rem;
+  }
+  main.sport-home.sport-live-page .sport-tl-half {
+    gap: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-tl-half b {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-tl-half span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-stats .sport-stats-list {
+    width: 100%;
+  }
+  main.sport-home.sport-live-page .sport-stats-list li {
+    column-gap: 1rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-list {
+    padding: 0;
+  }
+  main.sport-home.sport-live-page .sport-chat-list li {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-avatar {
+    width: 44px;
+    height: 2.75rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-filter {
+    height: 2.25rem;
+    padding: 0 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-form {
+    height: 3.25rem;
+    padding-left: 1rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-form button {
+    width: 40px;
+    height: 2.5rem;
+  }
+}
+
+main.sport-home.sport-live-page .sport-commentary .sport-timeline > li {
+  gap: 0;
+  padding: 0;
+  border-bottom: 0;
+  background: none;
+}
+main.sport-home.sport-live-page .sport-commentary .sport-timeline > .sport-tl-item {
+  display: grid;
+  column-gap: 1rem;
+}
+main.sport-home.sport-live-page .sport-commentary .sport-timeline > .sport-tl-half {
+  display: grid;
+  gap: 3rem;
+  padding: 1rem calc(50vw - 50%);
+}
+main.sport-home.sport-live-page .sport-stats {
+  max-width: none;
+  margin: 0;
+}
+main.sport-home.sport-live-page .sport-stats .sport-stats-list {
+  gap: 1.5rem;
+  padding: 3rem 0 0;
+}
+main.sport-home.sport-live-page .sport-chat-list .sport-chat-body b {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+main.sport-home.sport-live-page .sport-chat-list .sport-chat-body p {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  display: block;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #E0E0E0;
+}
+main.sport-home.sport-live-page .sport-chat-list li.is-mine {
+  align-self: stretch;
+  text-align: left;
+}
+main.sport-home.sport-live-page .sport-chat-list li.is-mine .sport-chat-body p {
+  background: none;
+}
+@media (max-width: 1024px) {
+  main.sport-home.sport-live-page .sport-commentary .sport-timeline > .sport-tl-item {
+    column-gap: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-commentary .sport-timeline > .sport-tl-half {
+    gap: 2.25rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  main.sport-home.sport-live-page .sport-stats .sport-stats-list {
+    gap: 1rem;
+    padding-top: 2.25rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-list .sport-chat-body b {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-live-page .sport-commentary .sport-timeline > .sport-tl-item {
+    column-gap: 0.5rem;
+  }
+  main.sport-home.sport-live-page .sport-commentary .sport-timeline > .sport-tl-half {
+    gap: 1.5rem;
+  }
+}
+
+main.sport-home.sport-live-page .sport-live-tabs {
+  margin-bottom: 5rem;
+}
+main.sport-home.sport-live-page .sport-chat-siren {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+main.sport-home.sport-live-page .sport-chat-siren img {
+  width: 18px;
+  height: 1.125rem;
+  display: block;
+}
+main.sport-home.sport-live-page .sport-chat-siren:hover {
+  background: #2E2E2E;
+}
+main.sport-home.sport-live-page .sport-chat-siren.is-on {
+  background: rgba(233, 30, 27, 0.25);
+}
+main.sport-home.sport-live-page .sport-chat-siren:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+@media (max-width: 1024px) {
+  main.sport-home.sport-live-page .sport-live-tabs {
+    margin-bottom: 4rem;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-live-page .sport-live-tabs {
+    margin-bottom: 3rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-siren {
+    width: 24px;
+    height: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-chat-siren img {
+    width: 16px;
+    height: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  main.sport-home.sport-live-page .sport-live-info-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-info-sub {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-info-note {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-detail-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-detail-meta {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-tab {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    padding: 1rem 0;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head h3 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-pitch-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-subs-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-subs-team {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-subs-col li {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-score b {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-scoreboard-score span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-tl-sub,
+  main.sport-home.sport-live-page .sport-tl-card {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    font-family: inherit;
+  }
+  main.sport-home.sport-live-page .sport-tl-goal strong {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-commentary .sport-timeline > .sport-tl-half b {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-commentary .sport-timeline > .sport-tl-half span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-stats-head h3 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-stats-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-chat-head h3 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-chat-head p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-chat-filter {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-chat-list .sport-chat-body b {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-chat-form input {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+}
+.sport-live-page .sport-live-empty {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  padding: 3rem 0;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+.sport-live-page .sport-badge-initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+
+.sport-live-page .sport-scoreboard .sport-scoreboard-badge.is-chip {
+  overflow: hidden;
+  border-radius: 50%;
+}
+.sport-live-page .sport-scoreboard .sport-scoreboard-badge.is-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+main.sport-home .sport-highlights .sport-highlight-play,
+main.sport-home .sport-series .sport-series-play,
+main.sport-home .sport-shorts.sport-shortform .sport-sf-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(0.375rem);
+  color: #171717;
+}
+main.sport-home .sport-highlights .sport-highlight-play .play-icon,
+main.sport-home .sport-series .sport-series-play .play-icon,
+main.sport-home .sport-shorts.sport-shortform .sport-sf-play .play-icon {
+  width: auto;
+  height: 1.5rem;
+}
+main.sport-home .sport-shorts.sport-shortform .sport-sf-play:hover {
+  background: #FFFFFF;
+}
+main.sport-home .sport-live .sport-live-card {
+  border-radius: 1.25rem;
+}
+main.sport-home .sport-live .sport-live-badge,
+main.sport-home .sport-live .sport-live-watch {
+  position: absolute;
+  left: 1rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  color: #FFFFFF;
+}
+main.sport-home .sport-live .sport-live-badge {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  top: 1rem;
+  gap: 0.375rem;
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  border-radius: 50%;
+  background: #E91E1B;
+}
+main.sport-home .sport-live .sport-live-icon {
+  display: block;
+  width: 12px;
+  height: 0.75rem;
+  flex-shrink: 0;
+}
+main.sport-home .sport-live .sport-live-watch {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  bottom: 1rem;
+  gap: 0.375rem;
+  height: 1.875rem;
+  padding: 0 0.5rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(0.375rem);
+  font-variant-numeric: tabular-nums;
+}
+main.sport-home .sport-live .sport-live-watch .play-icon {
+  width: auto;
+  height: 0.6875rem;
+  object-fit: contain;
+}
+main.sport-home .sport-live .sport-live-badge .sport-live-icon {
+  width: 12px;
+  height: 0.75rem;
+  object-fit: contain;
+}
+main.sport-home .sport-league .sport-league-icon {
+  border-radius: 50%;
+}
+main.sport-home .sport-league .sport-league-icon .play-icon {
+  height: 1.125rem;
+}
+main.sport-home .sport-btn .play-icon {
+  height: 0.75rem;
+}
+main.sport-home .sport-detail-thumb .sport-detail-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+}
+main.sport-home .sport-detail-thumb .sport-detail-play .play-icon {
+  width: auto;
+  height: 1.5rem;
+}
+main.sport-home .sport-detail-info-meta .play-icon,
+main.sport-home .sport-detail-meta .play-icon {
+  height: 0.5625rem;
+}
+@media (max-width: 767px) {
+  main.sport-home .sport-detail-thumb .sport-detail-play {
+    width: 40px;
+    height: 2.5rem;
+  }
+}
+
+main.sport-home .sport-highlights .sport-highlight-play,
+main.sport-home .sport-series .sport-series-play,
+main.sport-home .sport-shorts.sport-shortform .sport-sf-play,
+main.sport-home .sport-shorts.sport-shortform .sport-sf-sound,
+main.sport-home .sport-shorts.sport-shortform .sport-sf-logo,
+main.sport-home .sport-league .sport-league-icon,
+main.sport-home .sport-team-card .sport-team-add,
+main.sport-home .sport-detail-thumb .sport-detail-play,
+main.sport-home .sport-scoreboard-badge,
+main.sport-home .sport-chat-avatar,
+main.sport-home .sport-chat-siren,
+main.sport-home .sport-chat-form button,
+main.sport-home .sport-conference-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  line-height: 1;
+}
+main.sport-home .sport-live .sport-live-badge,
+main.sport-home .sport-live .sport-live-watch,
+main.sport-home .sport-btn,
+main.sport-home .sport-team-hero-follow,
+main.sport-home .sport-team-hero-chip {
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+main.sport-home .sport-shorts.sport-shortform .sport-sf-icon-btn {
+  justify-content: center;
+  align-items: center;
+}
+main.sport-home .sport-highlight-play > img,
+main.sport-home .sport-highlight-play > svg,
+main.sport-home .sport-series-play > img,
+main.sport-home .sport-series-play > svg,
+main.sport-home .sport-sf-play > img,
+main.sport-home .sport-sf-play > svg,
+main.sport-home .sport-sf-icon-btn > img,
+main.sport-home .sport-sf-icon-btn > svg,
+main.sport-home .sport-sf-logo > img,
+main.sport-home .sport-sf-logo > svg,
+main.sport-home .sport-league-icon > img,
+main.sport-home .sport-league-icon > svg,
+main.sport-home .sport-team-add > img,
+main.sport-home .sport-team-add > svg,
+main.sport-home .sport-detail-play > img,
+main.sport-home .sport-detail-play > svg,
+main.sport-home .sport-live-badge > img,
+main.sport-home .sport-live-badge > svg,
+main.sport-home .sport-live-watch > img,
+main.sport-home .sport-live-watch > svg,
+main.sport-home .sport-btn > img,
+main.sport-home .sport-btn > svg,
+main.sport-home .sport-team-hero-follow > img,
+main.sport-home .sport-team-hero-follow > svg,
+main.sport-home .sport-team-hero-chip > img,
+main.sport-home .sport-team-hero-chip > svg,
+main.sport-home .sport-scoreboard-badge > img,
+main.sport-home .sport-scoreboard-badge > svg,
+main.sport-home .sport-chat-avatar > img,
+main.sport-home .sport-chat-avatar > svg,
+main.sport-home .sport-chat-siren > img,
+main.sport-home .sport-chat-siren > svg,
+main.sport-home .sport-chat-form button > img,
+main.sport-home .sport-chat-form button > svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+main.sport-home .sport-series .sport-series-thumb .sport-series-play .play-icon,
+main.sport-home .sport-highlights .sport-highlight-thumb .sport-highlight-play .play-icon,
+main.sport-home .sport-shorts.sport-shortform .sport-sf-play .play-icon,
+main.sport-home .sport-detail-thumb .sport-detail-play .play-icon {
+  width: 17px;
+  height: 1.5rem;
+  aspect-ratio: 24/34;
+  object-fit: contain;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
+main.sport-home .sport-series .sport-series-card:hover .sport-series-thumb .sport-series-play .play-icon {
+  transform: none;
+}
+
+.sport-chat .sport-chat-avatar.is-default {
+  flex-shrink: 0;
+  background-color: #2E2E2E;
+}
+.sport-chat .sport-chat-avatar.is-default img {
+  width: 36%;
+  height: auto;
+  object-fit: contain;
+  background: none;
+}
+.sport-chat .sport-chat-error {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  margin: 0.5rem 0 0;
+  color: #E91E1B;
+}
+.sport-chat .sport-chat-form input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.sport-replay-thumb.sport-replay-thumb--league {
+  position: relative;
+  display: block;
+  padding: 0;
+}
+.sport-replay-thumb.sport-replay-thumb--league img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sport-league-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #00047C 0%, #FFAA7A 100%);
+  color: #FFFFFF;
+  text-align: center;
+}
+.sport-league-cover strong {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  word-break: keep-all;
+}
+.sport-league-cover span {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: #EBEBEB;
+}
+.sport-league-cover.is-small strong {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+}
+
+.sport-replay-card .sport-replay-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.sport-replay-card .sport-replay-date .play-icon {
+  height: 0.5625rem;
+}
+
+.sport-detail-info-link {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.25em;
+  font-family: inherit;
+  color: #C8C8C8;
+  text-decoration: none;
+}
+.sport-detail-info-link:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+main.sport-home .sport-replay .sport-replay-swiper {
+  width: 100%;
+}
+main.sport-home .sport-replay .sport-replay-slide {
+  width: clamp(280px, 20.1vw, 386px);
+  max-width: 90%;
+  height: auto;
+}
+main.sport-home .sport-replay .sport-replay-slide .sport-replay-card {
+  height: 100%;
+  box-sizing: border-box;
+}
+main.sport-home .sport-replay .swiper-button-next,
+main.sport-home .sport-replay .swiper-button-prev {
+  color: #FFFFFF;
+  top: 40%;
+}
+@media (max-width: 1024px) {
+  main.sport-home .sport-replay .sport-replay-slide {
+    width: 300px;
+    max-width: 80%;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home .sport-replay .sport-replay-slide {
+    width: clamp(260px, 52vw, 360px);
+    max-width: none;
+  }
+  main.sport-home .sport-replay .swiper-button-next,
+  main.sport-home .sport-replay .swiper-button-prev {
+    display: none;
+  }
+  main.sport-home .sport-replay .sport-replay-slide .sport-replay-card {
+    height: auto;
+  }
+}
+
+main.sport-home .sport-hl-swiper,
+main.sport-home .sport-sc-swiper {
+  width: 100%;
+}
+main.sport-home .sport-hl-slide {
+  width: calc((100% - 72px) / 4);
+  height: auto;
+}
+main.sport-home .sport-hl-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3/2;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background-color: #1f1f1f;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+main.sport-home .sport-hl-card:hover .sport-hl-thumb {
+  transform: scale(1.04);
+}
+main.sport-home .sport-hl-card:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+main.sport-home .sport-hl-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+main.sport-home .sport-hl-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 2rem 1.5rem 1rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0) 100%);
+  backdrop-filter: blur(0.625rem);
+  -webkit-backdrop-filter: blur(0.625rem);
+  -webkit-mask-image: linear-gradient(to top, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 75%, transparent 100%);
+}
+main.sport-home .sport-hl-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+main.sport-home .sport-hl-desc {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  color: #F5F5F5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: keep-all;
+}
+main.sport-home .sport-hl-meta {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  color: #C8C8C8;
+}
+main.sport-home .sport-hl-meta .play-icon {
+  height: 0.625rem;
+}
+main.sport-home .sport-sc-slide {
+  width: calc((100% - 96px) / 4.8);
+  height: auto;
+}
+main.sport-home .sport-sc-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 1.25rem;
+}
+main.sport-home .sport-sc-link:hover .sport-sc-poster {
+  transform: scale(1.04);
+}
+main.sport-home .sport-sc-link:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+main.sport-home .sport-sc-card {
+  position: relative;
+  aspect-ratio: 7/10;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background-color: #242424;
+  color: #FFFFFF;
+}
+main.sport-home .sport-sc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0) 60%);
+  pointer-events: none;
+}
+main.sport-home .sport-sc-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+main.sport-home .sport-sc-poster--empty {
+  background-color: #2E2E2E;
+}
+main.sport-home .sport-sc-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 1rem;
+}
+main.sport-home .sport-sc-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.55rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+main.sport-home .sport-sc-category {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0 0 0.25rem;
+  color: #E0E0E0;
+}
+main.sport-home .sport-sc-desc {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  margin: 0;
+  color: #C8C8C8;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: keep-all;
+}
+main.sport-home .sport-highlights .swiper-button-next,
+main.sport-home .sport-highlights .swiper-button-prev,
+main.sport-home .sport-series .swiper-button-next,
+main.sport-home .sport-series .swiper-button-prev {
+  color: #FFFFFF;
+}
+@media (max-width: 1024px) {
+  main.sport-home .sport-hl-slide {
+    width: calc((100% - 48px) / 2.3);
+  }
+  main.sport-home .sport-sc-slide {
+    width: calc((100% - 72px) / 3.3);
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home .sport-hl-slide {
+    width: clamp(280px, 55vw, 380px);
+  }
+  main.sport-home .sport-sc-slide {
+    width: 44%;
+  }
+  main.sport-home .sport-hl-body {
+    padding: 1.5rem 1rem 0.75rem;
+  }
+  main.sport-home .sport-sc-body {
+    padding: 0.75rem;
+  }
+  main.sport-home .sport-sc-category {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.5625rem;
+    line-height: normal;
+    letter-spacing: 0;
+    word-break: keep-all;
+  }
+  main.sport-home .sport-sc-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0;
+    margin-bottom: 0.25rem;
+  }
+  main.sport-home .sport-hl-desc {
+    display: none;
+  }
+  main.sport-home .sport-sc-desc {
+    display: none;
+  }
+  main.sport-home .sport-highlights .swiper-button-next,
+  main.sport-home .sport-highlights .swiper-button-prev,
+  main.sport-home .sport-series .swiper-button-next,
+  main.sport-home .sport-series .swiper-button-prev {
+    display: none;
+  }
+}
+
+main.sport-home .sport-lv-swiper {
+  width: 100%;
+  overflow: hidden;
+}
+main.sport-home .sport-lv-slide {
+  width: calc((100% - 64px) / 3.3);
+  height: auto;
+}
+main.sport-home .sport-lv-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3/2;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background-color: #2E2E2E;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+main.sport-home .sport-lv-card:hover .sport-lv-thumb {
+  scale: 1.04;
+}
+main.sport-home .sport-lv-card:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+main.sport-home .sport-lv-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: scale 0.4s ease;
+}
+main.sport-home .sport-lv-thumb.is-letterbox {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 134%;
+  min-width: 134%;
+  translate: -50% -50%;
+}
+main.sport-home .sport-lv-badge {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  font-size: clamp(0.6875rem, 3.3cqw, 0.875rem);
+  line-height: 1;
+  position: absolute;
+  top: 4cqw;
+  left: 4cqw;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 2cqw 3.6cqw;
+  border-radius: 624.9375rem;
+  background-color: #E91E1B;
+}
+main.sport-home .sport-lv-badge img {
+  width: 1.1em;
+  height: 1.1em;
+  display: block;
+}
+main.sport-home .sport-lv-board {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.5fr) auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 2cqw;
+  padding: 10cqw 3cqw 4cqw;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 65%, rgba(0, 0, 0, 0) 100%);
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
+  -webkit-mask-image: linear-gradient(to top, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 75%, transparent 100%);
+}
+main.sport-home .sport-lv-team {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2cqw;
+}
+main.sport-home .sport-lv-team b {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  line-height: 1;
+}
+main.sport-home .sport-lv-team .sport-lv-crest {
+  display: block;
+  width: min(13cqw, 64px);
+  height: min(13cqw, 4rem);
+  max-width: none;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+main.sport-home .sport-lv-team .sport-lv-crest.is-empty {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.3);
+  font-family: inherit;
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+main.sport-home .sport-lv-score {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 2.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  line-height: min(13cqw, 4rem);
+  font-variant-numeric: tabular-nums;
+}
+main.sport-home .sport-lv-time {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-family: inherit;
+  line-height: min(13cqw, 4rem);
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  font-variant-numeric: tabular-nums;
+}
+main.sport-home .sport-live .swiper-button-next,
+main.sport-home .sport-live .swiper-button-prev {
+  color: #FFFFFF;
+}
+@media (max-width: 1024px) {
+  main.sport-home .sport-lv-slide {
+    width: calc((100% - 24px) / 1.6);
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home .sport-lv-slide {
+    width: clamp(280px, 55vw, 380px);
+  }
+  main.sport-home .sport-live .swiper-button-next,
+  main.sport-home .sport-live .swiper-button-prev {
+    display: none;
+  }
+}
+
+.sport-upcoming .sport-up-swiper {
+  width: 100%;
+  overflow: hidden;
+}
+.sport-upcoming .sport-up-swiper .swiper-button-next,
+.sport-upcoming .sport-up-swiper .swiper-button-prev {
+  color: #FFFFFF;
+}
+.sport-upcoming .sport-up-slide {
+  width: calc((100% - 72px) / 4);
+  height: auto;
+}
+.sport-upcoming .sport-up-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 306/182;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: #2E2E2E;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+.sport-upcoming .sport-up-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+.sport-upcoming .sport-up-card:hover .sport-up-bg {
+  transform: scale(1.04);
+}
+.sport-upcoming .sport-up-card:focus-visible {
+  outline: 0.125rem solid #FFFFFF;
+  outline-offset: 0.125rem;
+}
+.sport-upcoming .sport-up-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.sport-upcoming .sport-up-date {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
+  letter-spacing: 0;
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 62.4375rem;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.sport-upcoming .sport-up-logo {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  width: auto;
+  height: 1.25rem;
+  max-width: none;
+  display: block;
+}
+.sport-upcoming .sport-up-title {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0.0625rem 0.25rem rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .sport-upcoming .sport-up-slide {
+    width: calc((100% - 32px) / 2.5);
+  }
+}
+@media (max-width: 767px) {
+  .sport-upcoming .sport-up-slide {
+    width: clamp(280px, 52vw, 360px);
+  }
+  .sport-upcoming .sport-up-logo {
+    height: 1rem;
+  }
+  .sport-upcoming .sport-up-swiper .swiper-button-next,
+  .sport-upcoming .sport-up-swiper .swiper-button-prev {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  main.sport-home {
+    --sport-content-width: none;
+  }
+  main.sport-home > section:not(.sport-hero):not(.sport-teams):not(.sport-league):not(.subscribe-cta):not(.device-guide) > .inner,
+  main.sport-home .sport-conferences > .inner {
+    width: 90%;
+  }
+  main.sport-home .sport-teams .inner {
+    max-width: none;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  main.sport-home .sport-hero-card {
+    left: 5%;
+  }
+}
+@media (min-width: 768px) {
+  main.sport-home.sport-home .sport-teams .sport-team-slide {
+    width: 401px;
+  }
+  main.sport-home.sport-home .sport-hl-slide {
+    width: 342px;
+  }
+  main.sport-home.sport-home .sport-sc-slide {
+    width: 280px;
+  }
+  main.sport-home.sport-home .sport-lv-slide {
+    width: 417px;
+  }
+  main.sport-home.sport-home .sport-upcoming .sport-up-slide {
+    width: 342px;
+  }
+}
+@media (min-width: 768px) {
+  main.sport-home.sport-home section.sport-hero .sport-hero-card {
+    top: auto;
+    right: auto;
+    bottom: 3.5rem;
+    left: 5%;
+    margin: 0;
+    transform: none;
+  }
+}
+section.sport-hero .sport-hero-actions button.sport-btn {
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+section.sport-hero.sport-hero--team .sport-team-hero-name {
+  font-weight: 700;
+}
+
+.sport-live-page .sport-live-list-empty {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  display: block;
+  margin: 1rem 0 0;
+  padding: 1.5rem 0;
+  border-top: 0.0625rem solid #2E2E2E;
+  color: #C8C8C8;
+  text-align: center;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.sport-live-page .sport-live-list-empty:hover, .sport-live-page .sport-live-list-empty:focus-visible {
+  color: #FFFFFF;
+}
+
+.sport-live-page .sport-live-list-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+main.sport-home.sport-live-page .sport-live-tabs-section {
+  scroll-margin-top: 4.5rem;
+}
+main.sport-home.sport-live-page .sport-live-chat-chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+main.sport-home.sport-live-page .sport-live-chat-card.is-open .sport-live-chat-chevron {
+  transform: rotate(180deg);
+}
+@media (min-width: calc(1024px + 1px)) {
+  main.sport-home.sport-live-page .sport-live-chat-card.is-open {
+    display: flex;
+    flex-direction: column;
+    height: var(--chat-h, auto);
+    min-height: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-chat-card.is-open .sport-live-chat-toggle {
+    flex: 0 0 auto;
+  }
+  main.sport-home.sport-live-page .sport-live-chat-card.is-open .sport-live-chat-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-chat-card.is-open .sport-chat {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-chat-card.is-open .sport-chat-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+main.sport-home.sport-live-page {
+  padding-top: calc(4.5rem + 1.5rem);
+}
+
+main.sport-home.sport-live-page .sport-chat-list {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #464646 transparent;
+}
+main.sport-home.sport-live-page .sport-chat-list::-webkit-scrollbar {
+  width: 0.375rem;
+}
+main.sport-home.sport-live-page .sport-chat-list::-webkit-scrollbar-track {
+  margin: 0.75rem 0;
+  background: transparent;
+}
+main.sport-home.sport-live-page .sport-chat-list::-webkit-scrollbar-thumb {
+  border-radius: 1.75rem;
+  background-color: #464646;
+}
+main.sport-home.sport-live-page .sport-chat-list::-webkit-scrollbar-thumb:hover {
+  background-color: #525252;
+}
+
+main.sport-home .subscribe-cta.subscribe-cta--sport,
+main.sport-home .subscribe-cta.subscribe-cta--sport * {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  letter-spacing: normal;
+}
+main.sport-home .subscribe-cta.subscribe-cta--sport .subscribe-title-desktop {
+  display: contents;
+}
+main.sport-home .subscribe-cta.subscribe-cta--sport .subscribe-logo {
+  width: 73px;
+  height: 3.5rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 767px) {
+  main.sport-home .subscribe-cta.subscribe-cta--sport .subscribe-banner {
+    height: auto;
+  }
+  main.sport-home .subscribe-cta.subscribe-cta--sport .subscribe-title .subscribe-title-desktop span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    display: inline;
+  }
+  main.sport-home .subscribe-cta.subscribe-cta--sport .subscribe-title .subscribe-title-desktop span + span::before {
+    content: " ";
+  }
+  main.sport-home .subscribe-cta.subscribe-cta--sport .subscribe-logo {
+    width: 58px;
+    height: 2.75rem;
+  }
+}
+@media (min-width: calc(1024px + 1px)) {
+  main.sport-home.sport-live-page .sport-live-tabs-section {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 2.25rem;
+    width: min(1600px, 100% - 128px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+  main.sport-home.sport-live-page .sport-live-tabs {
+    position: sticky;
+    top: calc(4.5rem + 1.5rem);
+    width: 12.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0;
+    padding: 0.5rem;
+    border-bottom: 0;
+    border-radius: 0.75rem;
+    background-color: #1f1f1f;
+    box-shadow: none;
+  }
+  main.sport-home.sport-live-page .sport-live-tab {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    height: 3rem;
+    padding: 0 1rem;
+    border-radius: 0.625rem;
+    text-align: left;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  main.sport-home.sport-live-page .sport-live-tab::after {
+    top: 0.75rem;
+    right: auto;
+    bottom: 0.75rem;
+    left: 0;
+    width: 0.1875rem;
+    height: auto;
+    border-radius: 0.125rem;
+    transform: scaleY(0);
+  }
+  main.sport-home.sport-live-page .sport-live-tab:hover {
+    background-color: #2E2E2E;
+  }
+  main.sport-home.sport-live-page .sport-live-tab.is-active {
+    background-color: #3A3A3A;
+  }
+  main.sport-home.sport-live-page .sport-live-tab.is-active::after {
+    transform: scaleY(1);
+  }
+  main.sport-home.sport-live-page .sport-live-tabs-section > .inner.sport-live-panel {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-top: 0;
+    zoom: 0.85;
+  }
+  main.sport-home.sport-live-page .sport-lineup-team:first-child {
+    margin-top: 0;
+  }
+  main.sport-home.sport-live-page .sport-lineup {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  main.sport-home.sport-live-page .sport-lineup-main {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  main.sport-home.sport-live-page .sport-lineup-bench {
+    flex: 1.1 1 0;
+    min-width: 0;
+  }
+  main.sport-home.sport-live-page .sport-lineup-main,
+  main.sport-home.sport-live-page .sport-lineup-bench {
+    container-type: inline-size;
+  }
+  main.sport-home.sport-live-page .sport-pitch-photo {
+    width: clamp(2.5rem, 15cqi, 5rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-width: 0.125rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-players li {
+    gap: 0.25rem;
+  }
+  main.sport-home.sport-live-page .sport-pitch-label {
+    font-size: clamp(0.625rem, 2.6cqi, 0.9375rem);
+    line-height: 1.3;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head {
+    gap: clamp(0.5rem, 2cqi, 1rem);
+  }
+  main.sport-home.sport-live-page .sport-lineup-head img {
+    width: clamp(2.5rem, 10cqi, 4.5rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head h3,
+  main.sport-home.sport-live-page .sport-lineup-head p {
+    font-size: clamp(1.125rem, 5.2cqi, 2.125rem);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  main.sport-home.sport-live-page .sport-lineup-head h3 {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  main.sport-home.sport-live-page .sport-subs-title {
+    margin-top: 0;
+    padding-bottom: 1.5rem;
+  }
+  main.sport-home.sport-live-page .sport-subs {
+    gap: 1.5rem;
+    padding: 2.25rem 0 0;
+  }
+  main.sport-home.sport-live-page .sport-subs-team {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-team img {
+    width: 48px;
+    height: 3rem;
+  }
+  main.sport-home.sport-live-page .sport-subs-col ul {
+    gap: 1.5rem;
+    width: 100%;
+  }
+  main.sport-home.sport-live-page .sport-subs-col li {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    font-size: clamp(0.875rem, 3.6cqi, 1.25rem);
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  main.sport-home.sport-live-page .sport-subs-col li span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  main.sport-home.sport-live-page .sport-subs-photo {
+    flex-shrink: 0;
+    width: clamp(2rem, 7.5cqi, 2.75rem);
+    height: auto;
+    aspect-ratio: 1;
+    margin-right: 0.25rem;
+  }
+  main.sport-home.sport-live-page .sport-stats {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  main.sport-home.sport-live-page .sport-stats-aside {
+    flex: 0 0 38%;
+    min-width: 0;
+  }
+  main.sport-home.sport-live-page .sport-stats-head {
+    margin: 0;
+    word-break: keep-all;
+  }
+  main.sport-home.sport-live-page .sport-stats-aside .sport-scoreboard {
+    justify-content: flex-start;
+    margin-top: 2.25rem;
+    padding: 0;
+    border-bottom: 0;
+    zoom: 0.7;
+  }
+  main.sport-home.sport-live-page .sport-commentary {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  main.sport-home.sport-live-page .sport-commentary-aside {
+    flex: 0 0 38%;
+    min-width: 0;
+    position: sticky;
+    top: calc(4.5rem + 1.5rem);
+  }
+  main.sport-home.sport-live-page .sport-commentary-aside .sport-scoreboard {
+    justify-content: flex-start;
+    padding: 0;
+    border-bottom: 0;
+    zoom: 0.7;
+  }
+  main.sport-home.sport-live-page .sport-commentary-main {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  main.sport-home.sport-live-page .sport-commentary-main .sport-timeline {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  main.sport-home.sport-live-page .sport-stats-main {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  main.sport-home.sport-live-page .sport-stats-main .sport-stats-list {
+    padding-top: 0;
+  }
+  main.sport-home.sport-live-page .sport-stats .sport-stats-list {
+    width: 80%;
+    max-width: 40rem;
+  }
+  main.sport-home.sport-live-page .sport-live-panel .sport-stats-head h3 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-panel .sport-stats-head p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    margin-top: 0.25rem;
+  }
+  main.sport-home.sport-live-page .sport-live-panel .sport-scoreboard-score span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-panel .sport-stats-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+  }
+  main.sport-home.sport-live-page .sport-live-panel .sport-stats-side b {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+  }
+}
+@media (min-width: calc(1024px + 1px)) {
+  main.sport-home.sport-live-page .sport-stats,
+  main.sport-home.sport-live-page .sport-commentary {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4rem;
+  }
+  main.sport-home.sport-live-page .sport-stats-aside,
+  main.sport-home.sport-live-page .sport-commentary-aside {
+    flex: 0 1 auto;
+    max-width: 38%;
+  }
+  main.sport-home.sport-live-page .sport-stats-main,
+  main.sport-home.sport-live-page .sport-commentary-main {
+    flex: 0 1 40rem;
+  }
+  main.sport-home.sport-live-page .sport-stats-main .sport-stats-list {
+    width: 100%;
+    max-width: none;
+  }
+}
+main.sport-home.sport-live-page .sport-live-chat-card .sport-chat-form {
+  height: 2.75rem;
+  margin: 0.5rem 12px 14px;
+  padding: 0 0.375rem 0 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+main.sport-home.sport-live-page .sport-live-chat-card .sport-chat-form input {
+  font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  font-family: inherit;
+}
+main.sport-home.sport-live-page .sport-live-chat-card .sport-chat-form button {
+  width: 32px;
+  height: 2rem;
+}
+main.sport-home.sport-live-page .sport-live-chat-card .sport-chat-form button img {
+  width: 14px;
+  height: 1rem;
+}
+
+.sport-sf-like.is-on .sport-sf-count {
+  animation: sport-sf-count-pop 0.3s ease;
+}
+
+@keyframes sport-sf-count-pop {
+  0% {
+    transform: translateY(0.25rem);
+    opacity: 0.4;
+  }
+  60% {
+    transform: translateY(-0.125rem);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}

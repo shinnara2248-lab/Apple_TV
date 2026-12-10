@@ -1,0 +1,1920 @@
+@use "./variables" as *;
+
+// =====================================================================
+// 로그인 후 메인 (Desktop.pdf 시안) — 신규 섹션 전용 스타일
+// - .member-home 안에서만 적용되므로 기존 스타일에 영향 없음
+// - App.jsx 의 import 순서와 무관하게 MemberHome.jsx 에서 직접 불러옴
+// =====================================================================
+$mobile-edge: 1.25rem;
+
+.member-home {
+
+  // ---------- 섹션 공통 ----------
+  .member-section {
+    background-color: $gnb-bg;
+    padding: 2.5rem 0 3.5rem;
+
+    .inner {
+      @include inner-wrap;
+    }
+
+    // 회색 띠 구간 (찜한 콘텐츠 / 에코시스템)
+    &.band {
+      background-color: $bg-page;
+    }
+  }
+
+  .member-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $space-lg;
+    margin-bottom: $space-xl;
+  }
+
+  // main h2 { padding-top: 200px } 영향 제거
+  .member-title {
+    @include heading-h2;
+    color: $text-primary;
+    margin: 0 0 $space-sm;
+    padding-top: 0;
+  }
+
+  .member-desc {
+    @include body-large;
+    color: $text-tertiary;
+    margin: $space-sm 0 0;
+
+    &.small {
+      @include body-small;
+    }
+  }
+
+  .member-more {
+    @include body-small;
+    flex-shrink: 0;
+    color: $light-color-0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+
+  // ---------- 가로 슬라이드 (Swiper) ----------
+  // 이너 폭 안에서 잘리도록 overflow hidden (히어로 제외 공통 콘텐츠 폭)
+  .member-continue .inner,
+  .member-wishlist .inner,
+  .member-recommend .inner,
+  .member-mood .inner {
+    overflow: hidden;
+  }
+
+  .member-slider {
+    width: 100%;
+
+    // 카드 폭은 --rail-col 로 지정 (slidesPerView: auto)
+    .swiper-slide {
+      width: var(--rail-col, 280px);
+      height: auto;
+      min-width: 0;
+    }
+  }
+
+  // 찜한 콘텐츠: 한 화면에 최대 3개 (나머지는 슬라이드)
+  .rail-wish {
+    --rail-col: calc((100% - 48px) / 3);
+    --nav-top: 50%;
+  }
+
+  .rail-continue {
+    --rail-col: calc((100% - 72px) / 3.5);
+  }
+
+  .rail-poster {
+    --rail-col: calc((100% - 96px) / 5.5);
+  }
+
+  .rail-mood {
+    --rail-col: calc((100% - 96px) / 5.2);
+  }
+
+  // ---------- 카드 공통 ----------
+  .member-card {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+    text-decoration: none;
+    color: $text-primary;
+  }
+
+  .member-thumb {
+    position: relative;
+    overflow: hidden;
+    border-radius: $radius-xs;
+    background-color: $surface-color;
+    margin-bottom: $space-md;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    &.landscape {
+      aspect-ratio: 16 / 9;
+    }
+
+    &.portrait {
+      aspect-ratio: 282 / 400;
+    }
+
+    // 로딩 자리표시 (시안의 체크무늬)
+    &.skeleton {
+      background: repeating-conic-gradient($dark-color-800 0% 25%, $dark-color-500 0% 50%) 50% / 1.5rem 1.5rem;
+    }
+  }
+
+  .member-card:hover .member-thumb img {
+    transform: scale(1.05);
+  }
+
+  .member-card-title {
+    @include heading-h3;
+    color: $text-primary;
+    margin: 0;
+    padding-top: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .member-card-meta {
+    @include body-small;
+    color: $text-tertiary;
+  }
+
+  .member-clamp {
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: keep-all;
+  }
+
+  .member-card-link {
+    @include body-small;
+    color: $text-primary;
+    margin-top: $space-xs;
+  }
+
+  // 이어보기 진행 바 (시안: 썸네일 바로 아래 · 회색 트랙 + 흰 진행)
+  .member-continue .member-thumb {
+    margin-bottom: $space-sm;
+  }
+
+  .member-progress {
+    height: 0.25rem;
+    margin-bottom: $space-md;
+    border-radius: 0.125rem;
+    overflow: hidden;
+    background-color: $dark-color-300;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 0.125rem;
+      background-color: $light-color-0;
+    }
+  }
+
+  // 굵은 한 줄 (추천작 별점 등 · 시안 body small 2)
+  .member-card-strong {
+    @include body-small-b;
+    color: $text-primary;
+  }
+
+  .member-rating {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .member-clamp.one {
+    line-clamp: 1;
+    -webkit-line-clamp: 1;
+  }
+
+  // ---------- 버튼 ----------
+  .member-btn {
+    @include body-default;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 0.375rem; // 알림 설정됨 벨 아이콘과 글자 사이
+    height: 2.25rem;
+    margin-top: 0.375rem;
+    padding: 0 $space-lg;
+    border: 0.0625rem solid $neutral-color-400;
+    border-radius: 624.9375rem;
+    background: transparent;
+    color: $text-primary;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: $light-color-0;
+    }
+
+    // 설정 완료 상태
+    &.filled {
+      background-color: $light-color-0;
+      border-color: $light-color-0;
+      color: $text-inverse;
+      font-weight: $font-weight-bold;
+
+      &:hover {
+        background-color: $light-color-300;
+      }
+    }
+  }
+
+  // 추천작 찜 버튼 (포스터 우상단 · public/icons/heart-icon.svg)
+  .member-heart {
+    position: absolute;
+    top: $space-sm;
+    right: $space-sm;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 2.25rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.55);
+    color: $text-primary;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    // 찜한 상태: 아이콘 빨간색
+    &.on {
+      color: $live-color;
+    }
+  }
+
+  // 아이콘 파일을 마스크로 써서 상태별 색만 바꿈
+  .member-heart-icon {
+    display: block;
+    width: 22px;
+    height: 1.375rem;
+    background-color: currentColor;
+    -webkit-mask: url("/icons/heart-icon.svg") center / contain no-repeat;
+    mask: url("/icons/heart-icon.svg") center / contain no-repeat;
+  }
+
+  // 찜 버튼이 포스터 위에 놓이도록 슬라이드를 기준으로
+  .member-poster-item {
+    position: relative;
+  }
+
+
+  // ---------- 내가 찜한 콘텐츠 ----------
+
+  .member-wish-card {
+    display: flex;
+    align-items: center;
+    gap: $space-lg;
+    padding: $space-md $space-lg;
+    border-radius: $radius-card;
+    background-color: $bg-surface-raised;
+    text-decoration: none;
+    color: $text-primary;
+    min-width: 0;
+    transition: background-color 0.25s ease;
+
+    &:hover {
+      background-color: $bg-surface-hover;
+    }
+  }
+
+  .member-wish-thumb {
+    flex-shrink: 0;
+    width: 52px;
+    height: 4.5rem;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background-color: $dark-color-300;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .member-wish-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .member-wish-name {
+    @include heading-h4-b;
+    color: $text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // ---------- AI 어시스턴트 ----------
+  .member-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    margin-bottom: $space-lg;
+  }
+
+  .member-chip {
+    @include body-small;
+    height: 2rem;
+    padding: 0 $space-lg;
+    border: none;
+    border-radius: 624.9375rem;
+    background-color: $toggle-inactive-bg;
+    color: $text-primary;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+
+    &:hover {
+      background-color: $dark-color-300;
+    }
+
+    &.active {
+      background-color: $toggle-active-bg;
+      color: $toggle-active-text;
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  .member-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-lg;
+    margin-bottom: $space-xl;
+    padding: $space-md 1.25rem;
+    border-radius: $radius-card;
+    background-color: $bg-surface;
+
+    p {
+      @include body-default-b;
+      margin: 0;
+      color: $neutral-color-300;
+    }
+
+    .member-notice-text {
+      @include body-default;
+    }
+
+    // [추가] 휴대폰 전용 짧은 문구 — PC · 태블릿에서는 숨김 (mobile.scss 에서 바꿔 보임)
+    .member-notice-text--short {
+      @include body-default;
+      display: none;
+    }
+
+    .member-btn {
+      margin-top: 0;
+      height: 2rem;
+      @include body-small-b;
+    }
+  }
+
+
+  // ---------- 키보드 포커스 ----------
+  a:focus-visible,
+  button:focus-visible {
+    outline: 0.125rem solid $accent-color;
+    outline-offset: 0.125rem;
+  }
+}
+
+// (태블릿 · 모바일 규칙은 mobile.scss 로 옮김)
+
+
+// =====================================================================
+// 가로 슬라이드 좌우 네비게이터 (Swiper 기본 버튼 커스텀)
+// - 슬라이드가 모자라 Swiper 가 버튼을 숨기려 해도(lock) 항상 보이게 함
+// =====================================================================
+.member-home {
+
+  // 썸네일 중앙 높이쯤에 오도록 슬라이드별로 위치 조정
+  .rail-continue {
+    --nav-top: 30%;
+  }
+
+  .rail-poster,
+  .rail-mood {
+    --nav-top: 34%;
+  }
+
+  .member-slider {
+    --swiper-navigation-size: 1.125rem;
+    --swiper-navigation-color: #{$text-primary};
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      top: var(--nav-top, 35%);
+      margin-top: 0;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 2.75rem;
+      border-radius: 50%;
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(0.5rem);
+      transition: background-color 0.25s ease, opacity 0.25s ease;
+
+      &::after {
+        font-size: 1rem;
+        font-weight: $font-weight-bold;
+      }
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.85);
+      }
+    }
+
+    .swiper-button-prev {
+      left: 0.5rem;
+    }
+
+    .swiper-button-next {
+      right: 0.5rem;
+    }
+
+    // 끝에 도달 / 슬라이드가 적을 때: 숨기지 않고 흐리게
+    .swiper-button-disabled,
+    .swiper-button-lock {
+      display: flex;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+  }
+}
+
+// (태블릿 · 모바일 규칙은 mobile.scss 로 옮김)
+
+// =====================================================================
+// [추가] 로그인 후 메인 PC — 시안: Desktop.pdf (1920)
+// - 1025px 이상에서만 적용 (태블릿 · 모바일 규칙은 그대로)
+// - 본문 시작선 좌우 12.5%(1920 기준 240 → 콘텐츠 1440), 섹션 사이 약 256
+// =====================================================================
+$member-section-space: $space-5xl * 2; // 128 (섹션 사이 간격)
+
+@media (min-width: ($breakpoint-mobile + 1)) {
+  :is(main, div).member-home {
+
+    // ---------- 섹션 공통 ----------
+    .member-section,
+    .member-section.band,
+    .top10-section {
+      background-color: $bg-page;
+      // 위아래 64 씩 → 섹션 사이 128 (마지막 섹션 아래도 64 띄우고 기기 안내로 이어짐)
+      padding: $space-5xl 0;
+    }
+
+    // 기기 안내(DeviceGuide)는 로그인 전 홈과 똑같이 App.scss / mobile.scss 스타일만 사용 (여기서 덮어쓰지 않음)
+
+    // 히어로 · 핵심 혜택 바로 아래 첫 섹션은 조금 더 띄움
+    .member-continue {
+      padding-top: $member-section-space + $space-3xl;
+    }
+
+
+    .member-section .inner {
+      padding-left: $desktop-gutter;
+      padding-right: $desktop-gutter;
+    }
+
+    .member-head {
+      margin-bottom: $space-xl;
+    }
+
+    .member-title {
+      @include heading-h1;
+      margin: 0 0 $space-sm;
+    }
+
+    .member-desc {
+      @include body-large;
+      color: $text-secondary;
+
+      &.small {
+        @include body-small;
+      }
+    }
+
+    .member-more {
+      @include body-small;
+      color: $light-color-0;
+    }
+
+    // ---------- 슬라이드 카드 폭 (간격 24) ----------
+    .rail-continue {
+      --rail-col: calc((100% - 72px) / 3.57); // 3장 + 4번째 일부
+    }
+
+    .rail-wish {
+      --rail-col: calc((100% - 72px) / 4); // 4장
+    }
+
+    .rail-poster {
+      --rail-col: calc((100% - 96px) / 4.75); // 4장 + 5번째 일부
+    }
+
+    .rail-mood {
+      --rail-col: calc((100% - 96px) / 4.78);
+      --nav-top: 30%;
+    }
+
+    // ---------- 카드 글자 ----------
+    .member-thumb {
+      margin-bottom: $space-md;
+    }
+
+    .member-card {
+      gap: $space-xs;
+    }
+
+    .member-card-meta {
+      @include body-small;
+    }
+
+    .member-card-link {
+      @include body-small-b;
+    }
+
+    // 이어보기: 제목 굵게
+    .member-continue .member-card-title {
+      @include heading-h4-b;
+    }
+
+    // ---------- 내가 찜한 콘텐츠 (4칸 가로 카드) ----------
+    .member-wish-card {
+      gap: $space-lg;
+      padding: $space-md $space-lg;
+      border-radius: $radius-sm;
+      background-color: $bg-surface-hover;
+
+      &:hover {
+        background-color: $dark-color-300;
+      }
+    }
+
+    .member-wish-name {
+      @include body-default-b;
+    }
+
+    // ---------- AI 어시스턴트 ----------
+    .member-chips {
+      gap: $space-sm;
+      margin-bottom: $space-lg;
+    }
+
+    .member-chip {
+      @include body-small;
+      height: 2.25rem;
+      padding: 0 $space-lg;
+      border: 0.0625rem solid $light-color-0;
+      background-color: transparent;
+
+      &:hover {
+        background-color: rgba($light-color-0, 0.12);
+      }
+
+      &.active {
+        @include body-small-b;
+        border-color: $primary-color-500;
+        background-color: $primary-color-500;
+        color: $text-primary;
+      }
+    }
+
+    .member-notice {
+      margin-bottom: $space-xl;
+      padding: $space-lg $space-xl;
+      border-radius: $radius-sm;
+      background-color: $bg-surface;
+
+      p {
+        @include body-default;
+        color: $light-color-300;
+      }
+
+      .member-btn {
+        @include body-small-b;
+        height: 2.25rem;
+        padding: 0 $space-lg;
+        border-color: $light-color-0;
+      }
+    }
+
+    // 기분별 추천: 가로형(16:9) 카드
+    .member-mood .member-thumb.portrait {
+      aspect-ratio: 16 / 9;
+    }
+
+
+    // 네비게이터: 시안 아이콘(App.scss) + 어두운 원
+    .member-slider {
+
+      .swiper-button-prev,
+      .swiper-button-next {
+        background-size: 100% 100% !important;
+      }
+    }
+  }
+}
+
+
+// =====================================================================
+// [추가] 멈춘 순간부터 다시 (이어보기) · 마음에 담아둔 이야기 (찜) — 시안
+// - 이어보기: 썸네일 안 "시즌 1 · 3화 · 38분 남음" + 맨 아래 진행 바 (.member-cw-*)
+// - 찜: 배경 그라데이션 띠 + 반투명 가로 카드 · + 버튼 (.member-wl-*)
+// - 기존 .member-progress / .member-wish-card 규칙과 겹치지 않게 새 이름 사용
+// =====================================================================
+.member-home {
+
+  // ---------- 멈춘 순간부터 다시 ----------
+  .member-cw-thumb {
+    aspect-ratio: 255 / 158;
+    margin-bottom: $space-md;
+    border-radius: $radius-xs;
+
+    // 아래쪽 글자 · 진행 바가 잘 보이도록 어둡게
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+      pointer-events: none;
+    }
+  }
+
+  .member-cw-time {
+    @include label-default;
+    position: absolute;
+    left: $space-md;
+    right: $space-md;
+    bottom: $space-md;
+    z-index: 1;
+    color: $text-secondary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .member-cw-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 0.1875rem;
+    background-color: rgba($light-color-0, 0.25);
+
+    span {
+      display: block;
+      height: 100%;
+      background-color: $light-color-0;
+    }
+  }
+
+  // 썸네일 아래 글자는 살짝 안쪽에서 시작 (시안)
+  .member-cw-card {
+
+    .member-card-title,
+    .member-card-meta,
+    .member-card-link {
+      padding: 0 $space-sm;
+    }
+
+    .member-card-title {
+      @include heading-h4-b;
+    }
+
+    .member-card-meta {
+      @include label-default;
+      color: $text-secondary;
+    }
+
+    .member-card-link {
+      @include label-default-b;
+      display: inline-flex;
+      align-items: center;
+      gap: $space-xs;
+    }
+  }
+
+  // ---------- 마음에 담아둔 이야기 ----------
+  // 배경 그라데이션 띠 (_variables 의 $bg-gradient)
+  .member-section.member-wishlist {
+    background-image: $bg-gradient;
+
+    .member-desc,
+    .member-more {
+      color: $light-color-0;
+    }
+
+    .member-more:hover {
+      color: $text-primary;
+    }
+  }
+
+  .member-wl-card {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    height: 100%;
+    padding: $space-sm $space-sm $space-sm $space-md;
+    border-radius: $radius-xs;
+    background-color: rgba($dark-color-900, 0.55);
+    backdrop-filter: blur(0.75rem);
+    -webkit-backdrop-filter: blur(0.75rem);
+    color: $text-primary;
+    box-sizing: border-box;
+    transition: background-color 0.25s ease;
+
+    &:hover {
+      background-color: rgba($dark-color-900, 0.7);
+    }
+  }
+
+  .member-wl-link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .member-wl-thumb {
+    flex-shrink: 0;
+    width: 60px;
+    aspect-ratio: 2 / 3;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    background-color: $dark-color-300;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .member-wl-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+  }
+
+  .member-wl-name {
+    @include body-large-b;
+    color: $light-color-0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .member-wl-meta {
+    @include body-small;
+    color: $light-color-500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // + 버튼 (위시리스트에 추가)
+  .member-wl-add {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 2.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: $text-primary;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba($light-color-0, 0.15);
+    }
+  }
+}
+
+// PC: 이어보기 카드도 찜 카드와 같은 폭 (한 줄 4칸 · 시안)
+@media (min-width: ($breakpoint-mobile + 1)) {
+  :is(main, div).member-home .rail-continue {
+    --rail-col: calc((100% - 72px) / 4);
+  }
+}
+
+// (태블릿 · 모바일 규칙은 mobile.scss 로 옮김)
+
+
+// =====================================================================
+// [추가] Apple이 모두에게 추천하는 작품 (추천작) — 시안
+// - 포스터 카드 + 아래 그림자($card-shadow-gradient) 위에 제목 · 설명 · [재생] [★ 평점]
+// - PC 한 줄 5장 + 화살표 슬라이드 (.rail-recommend)
+// =====================================================================
+.member-home {
+  .member-rc-card {
+    position: relative;
+    aspect-ratio: 282 / 392; // 시안 282 × 392
+    border-radius: $radius-sm; // 시안 Corner radius 10
+    overflow: hidden;
+    background-color: $dark-color-300;
+  }
+
+  // 카드 전체 → 상세 페이지
+  .member-rc-link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: $text-primary;
+    text-decoration: none;
+
+    // 카드 전체 그림자 (Figma Fill: Linear 100% · 카드섹션 이미지 앞배경 그림자)
+    // - 아래 검정 86% → 위 회색 17% : 포스터 위를 덮어 제목 · 버튼이 잘 보이게
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: $card-shadow-gradient;
+      pointer-events: none;
+    }
+
+    &:hover .member-rc-poster {
+      transform: scale(1.05);
+    }
+  }
+
+  .member-rc-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .member-rc-info {
+    position: absolute;
+    left: $space-lg;
+    right: $space-lg;
+    bottom: 4.5rem; // 버튼(40) + 아래 여백(16) + 간격(16)
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+    min-width: 0;
+  }
+
+  .member-rc-title {
+    @include body-large-b;
+    color: $light-color-500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .member-rc-meta {
+    @include body-small;
+    color: $light-color-500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // [재생] [★ 평점] 같은 폭 두 칸
+  .member-rc-actions {
+    position: absolute;
+    left: $space-lg;
+    right: $space-lg;
+    bottom: $space-lg;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-sm;
+  }
+
+  .member-rc-play,
+  .member-rc-rate {
+    @include body-default-b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    height: 2.5rem; // 시안 115 × 40
+    box-sizing: border-box;
+    border-radius: 62.4375rem;
+    color: $light-color-0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  // 재생: 프라이머리
+  .member-rc-play {
+    background-color: $primary-color-500;
+
+    img {
+      width: 8px;
+      height: 0.6875rem;
+      display: block;
+    }
+
+    &:hover {
+      background-color: $primary-color-400;
+    }
+  }
+
+  // ★ 평점 (시안: Fill Sports/Opacity-w · Stroke Light/500 1px Inside) → 작품 평점으로 이동
+  .member-rc-rate {
+    border: 0.0625rem solid $light-color-500; // border-box 라 버튼 안쪽에 그려짐 (Inside)
+    background-color: $sport-opacity-w;
+
+    &:hover {
+      border-color: $light-color-0;
+      background-color: rgba($light-color-0, 0.2);
+    }
+  }
+
+  .member-rc-star {
+    width: 12px;
+    height: 0.75rem;
+    display: block;
+    flex-shrink: 0;
+  }
+}
+
+// PC: 한 줄 5장 (간격 24 × 4) · 화살표는 카드 가운데 높이
+@media (min-width: ($breakpoint-mobile + 1)) {
+  :is(main, div).member-home .rail-recommend {
+    --rail-col: calc((100% - 96px) / 5);
+    --nav-top: 50%;
+  }
+}
+
+// (태블릿 · 모바일 규칙은 mobile.scss 로 옮김)
+
+
+// =====================================================================
+// [추가] AI 어시스트 — 시안
+// - 가로형 카드: 썸네일 그림자($thumb-shadow-gradient) + 왼쪽 아래 소개 한 줄(tagline)
+// - 기분 칩 · "취향 더 반영하기": 평점 버튼과 같은 배경(Sports/Opacity-w) · 테두리(Light/500 1px Inside)
+// - PC 한 줄 4장 + 화살표 슬라이드 (.rail-ai)
+// =====================================================================
+.member-home {
+  .member-ai-thumb {
+    aspect-ratio: 285 / 178;
+    margin-bottom: $space-md;
+    border-radius: $radius-xs;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: $thumb-shadow-gradient;
+      pointer-events: none;
+    }
+
+    &.skeleton::after {
+      content: none;
+    }
+  }
+
+  .member-ai-tagline {
+    @include caption-default;
+    position: absolute;
+    left: $space-md;
+    bottom: $space-md;
+    z-index: 2;
+    max-width: calc(100% - #{$space-md * 2});
+    padding: 0.375rem $space-sm;
+    border-radius: 0.25rem;
+    background-color: $sport-opacity-b;
+    color: $text-secondary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+  }
+
+  .member-ai-card {
+
+    .member-card-title,
+    .member-card-meta,
+    .member-card-link {
+      padding: 0 $space-sm;
+    }
+
+    .member-card-title {
+      @include heading-h4-b;
+    }
+
+    .member-card-meta {
+      @include label-default;
+      color: $text-secondary;
+    }
+
+    .member-card-link {
+      @include label-default-b;
+      display: inline-flex;
+      align-items: center;
+      gap: $space-xs;
+    }
+  }
+}
+
+// 버튼형 메뉴 (기분 칩 · 취향 더 반영하기) — 기존 PC · 모바일 규칙보다 우선
+:is(main, div).member-home .member-mood {
+
+  .member-chip:not(.active),
+  .member-notice .member-btn {
+    @include body-small-b;
+    box-sizing: border-box;
+    border: 0.0625rem solid $light-color-500; // Inside
+    border-radius: 62.4375rem;
+    background-color: $sport-opacity-w;
+    color: $light-color-0;
+
+    &:hover {
+      border-color: $light-color-0;
+      background-color: rgba($light-color-0, 0.2);
+    }
+  }
+
+  // 선택된 기분: 프라이머리
+  .member-chip.active {
+    @include body-default-b;
+    box-sizing: border-box;
+    border: 0.0625rem solid $primary-color-500;
+    border-radius: 62.4375rem;
+    background-color: $primary-color-500;
+    color: $light-color-0;
+  }
+}
+
+// 슬라이드 폭: PC 4장 / 태블릿 · 모바일 고정 폭 (화살표는 썸네일 가운데 높이)
+@media (min-width: ($breakpoint-mobile + 1)) {
+  :is(main, div).member-home .rail-ai {
+    --rail-col: calc((100% - 72px) / 4);
+    --nav-top: 30%;
+  }
+}
+
+// (태블릿 · 모바일 규칙은 mobile.scss 로 옮김)
+
+
+// =====================================================================
+// [추가] 섹션 제목 · 소제목 — 시안 (PC 1025px 이상)
+// - 제목 .member-title: Heading/h1-B · Light/0 (기존 믹스인 heading-h1-b)
+// - 소제목 .member-desc: Heading/h2 · Light/500 (기존 믹스인 heading-h2)
+//   · 섹션 머리(.member-head)의 소제목만 (카드 안 설명 .member-desc.small 등은 그대로)
+// =====================================================================
+@media (min-width: ($breakpoint-mobile + 1)) {
+  :is(main, div).member-home {
+    .member-title {
+      @include heading-h1-b;
+      color: $light-color-0;
+    }
+
+    .member-head .member-desc,
+    .member-section.member-wishlist .member-head .member-desc {
+      @include heading-h2;
+      color: $light-color-500;
+    }
+  }
+}
+
+
+// =====================================================================
+// [추가] AI 어시스트 기분 칩 크기 (심심한 · 힘든 · 슬픈 · 즐거움 · 화남)
+// - 패딩까지 포함한 크기 80 × 40 (위아래 패딩 10 · 글자는 가운데)
+// - 폰트 · 색은 위에 적용된 내용 그대로 (크기만 지정)
+// =====================================================================
+:is(main, div).member-home .member-mood .member-chips .member-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 80px;
+  height: 2.5rem;
+  padding: 0.625rem 0;
+  white-space: nowrap;
+}
+
+
+// PC: 한 줄 4장 (간격 24 × 3) · 화살표는 카드 가운데 높이
+@media (min-width: ($breakpoint-mobile + 1)) {
+
+  :is(main, div).member-home .rail-release {
+    --rail-col: calc((100% - 72px) / 4);
+    --nav-top: 50%;
+  }
+}
+
+// (태블릿 · 모바일 규칙은 mobile.scss 로 옮김)
+
+
+// =====================================================================
+// [추가] 로그인 후 메인 — 태블릿 · 모바일 (시안: Apple TV 모바일 hi-fi · 1024px 이하)
+// - 섹션 제목 Display/L-B · Light/0 / 소제목 Heading/h3 · Light/500 (모든 섹션 동일 · App.scss 의 홈 섹션과 같음)
+// - 이어보기 카드: 시간 Body/small · 제목 Body/large-B · 설명 Body/small · 이어보기 Body/small-B (모두 Light/500)
+// - 찜 카드: 제목 Body/large-B · 설명 Body/small (Light/500)
+// - 태블릿(768 ~ 1024px): 슬라이드가 이너 폭 안에서 잘림 (시안 · 좌우 여백 같음)
+// - 홍보 배너(SubscribeCTA)는 페이지 배경색에 맞춤
+// =====================================================================
+:is(main, div).member-home .subscribe-cta {
+  background-color: $bg-page;
+}
+
+// (태블릿 · 모바일 규칙은 mobile.scss 로 옮김)
+
+
+// =====================================================================
+// [추가] PC 슬라이드 카드 크기 고정 — 이너가 화면의 90% 로 넓어져도 카드는 원래 크기 그대로
+// - 원래 시안(본문 1440 · 간격 24) 기준으로 계산한 픽셀 값으로 고정
+//   → 이너가 넓어진 만큼 한 화면에 보이는 카드 수가 늘어남
+// - 이어보기 · 찜 · AI 어시스트 · 신규출시 · 공개예정작: (1440 - 72) / 4 = 342
+// - 추천작: (1440 - 96) / 5 = 269
+// =====================================================================
+@media (min-width: ($breakpoint-mobile + 1)) {
+  :is(main, div).member-home {
+
+    .rail-continue,
+    .rail-wish {
+      --rail-col: 342px;
+    }
+
+    .rail-poster {
+      --rail-col: 283px;
+    }
+
+    .rail-recommend {
+      --rail-col: 269px;
+    }
+
+    .rail-mood {
+      --rail-col: 281px;
+    }
+
+    .rail-ai {
+      --rail-col: 342px;
+    }
+  }
+
+  :is(main, div).member-home .rail-release {
+    --rail-col: 342px;
+  }
+}
+
+
+// =====================================================================
+// [추가] 로그인 후 메인 PC — 시안: Apple TV 구독 hi-fi 데스크탑 (W-1720)
+// - 1025px 이상만 (태블릿 · 휴대폰은 mobile.scss 그대로)
+// - 섹션 머리: "전체 보기" Body/large · Light/0 + 화살표(nav/right-nav.svg) · 카드와 사이 27
+// - 카드: 가로형 346 (이어서 감상하기 · 찜 · AI · 신규출시 · 공개예정작) / 세로형 282 × 392 (추천작) · 간격 28 (Rail desktopGap)
+// - 버튼 테두리(스트로크) 없음: ★ 평점 · 기분 칩 · 취향 더 반영하기
+// - TOP 10 순위 숫자: Noto Sans KR Black 195 · 자간 0 · 테두리 없음 · Linear #F1F1F1(위) → #606060(아래)
+// =====================================================================
+@media (min-width: ($breakpoint-mobile + 1)) {
+  :is(main, div).member-home {
+
+    // ---------- 섹션 머리 · 전체 보기 ----------
+    // [수정] 소제목을 없애고 제목 ↔ 콘텐츠 60px (전체 보기는 제목 줄 오른쪽 · 아래 맞춤)
+    .member-head {
+      margin-bottom: 3.75rem;
+    }
+
+    .member-title {
+      margin-bottom: 0;
+    }
+
+    .member-more {
+      @include body-large;
+      color: $light-color-0;
+
+      &:hover {
+        color: $light-color-0;
+        opacity: 0.8;
+      }
+    }
+
+    // ---------- 카드 폭 ----------
+    .rail-continue,
+    .rail-wish,
+    .rail-ai,
+    .rail-release {
+      --rail-col: 346px;
+    }
+
+    .rail-recommend {
+      --rail-col: 282px;
+    }
+
+    // ---------- 버튼 테두리 없음 ----------
+    .member-rc-rate,
+    .member-rc-rate:hover {
+      border: none;
+    }
+
+    .member-mood .member-chips .member-chip,
+    .member-mood .member-notice .member-btn {
+      border: none;
+    }
+
+    // TOP 10 은 로그인 전 · 후 같은 디자인 → App.scss (PC · 태블릿) / mobile.scss (휴대폰) 공통 규칙만 사용
+  }
+}
+
+
+// =====================================================================
+// [추가] 신규출시 · 공개예정작 PC 가로형 카드 (ShowcaseCard.jsx · .member-sc-*)
+// - 기본 346 × 214 · 모서리 10 · 오른쪽 위 tv 로고
+// - 신규출시: 마우스를 올리면 450 × 280 (아래 기준 · 위로 66 · 좌우 52 씩) + 제목 · 장르 · 줄거리 · [▶ 재생] [♡ 찜]
+//   · 맨 왼쪽(첫) 카드는 오른쪽으로만 커짐 (슬라이드 밖으로 잘리지 않게)
+// - 공개예정작: 왼쪽 아래 "N월 공개" 상자 70 × 30 (패딩 10 6 · Body/small · Light/0)
+// - 커진 카드가 위로 잘리지 않도록 슬라이드는 가로만 자름 (overflow-x: clip)
+// =====================================================================
+.member-home {
+  .rail-showcase.swiper {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .member-sc-slot {
+    position: relative;
+    aspect-ratio: 346 / 214;
+  }
+
+  .member-sc-card {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: $radius-sm;
+    overflow: hidden;
+    background-color: $dark-color-300;
+    transition: inset 0.3s ease, left 0.3s ease, right 0.3s ease, top 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .member-sc-link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: $text-primary;
+    text-decoration: none;
+  }
+
+  .member-sc-thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .member-sc-logo {
+    position: absolute;
+    top: $space-sm;
+    right: $space-md;
+    z-index: 1;
+    width: 30px;
+    height: auto;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  // [수정] 카드 아래쪽 그림자: 최신작 · 공개 예정 같은 카드 (예전에는 공개 예정에만 있었음)
+  .member-sc-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, $opacity-b-55 0%, rgba($dark-color-900, 0) 45%);
+    pointer-events: none;
+  }
+
+  // ---------- 공개예정작: N월 공개 ----------
+  .member-sc-slot--soon {
+
+    // [수정] 마우스를 올리면 신규출시와 같은 커지는 카드 (아래 .member-sc-slot:hover 공용) → "N월 공개" 상자는 숨김
+    &:not(.member-sc-slot--static):hover .member-sc-month,
+    &:not(.member-sc-slot--static):focus-within .member-sc-month {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  // [수정] "N월 공개 🔔" 버튼 — 배경 Sports/Opacity-b · 글자 · 아이콘 Light/0 · Body/small-B (누르면 알림 켜고 끄기)
+  .member-sc-month {
+    @include body-small-b;
+    position: absolute;
+    left: $space-md;
+    bottom: $space-md;
+    z-index: 2; // 카드 링크 위
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: 70px;
+    height: 1.875rem;
+    padding: 0.375rem 0.625rem;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: $sport-opacity-b;
+    color: $light-color-0;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+
+    &:hover {
+      background-color: rgba($dark-color-black, 0.7);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid $light-color-0;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  .member-sc-bell {
+    display: block;
+    flex-shrink: 0;
+    width: 14px;
+    height: 0.875rem;
+  }
+
+  // ---------- 신규출시 · 공개예정작: 마우스를 올리면 커지는 카드 (ShowcaseHover 공용) ----------
+  .member-sc-hover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: $space-xl $space-xl $space-2xl;
+    background: linear-gradient(to right, rgba($dark-color-900, 0.92) 0%, rgba($dark-color-900, 0.6) 60%, rgba($dark-color-900, 0.25) 100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; // 글자 부분을 눌러도 아래 링크(상세 페이지)로
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .member-sc-slot:not(.member-sc-slot--static):hover,
+  .member-sc-slot:not(.member-sc-slot--static):focus-within {
+    z-index: 10; // [수정] 커진 카드가 옆 카드 · 화살표보다 앞에 · [수정] 공개예정작도 같은 카드
+
+    .member-sc-card {
+      inset: -4.125rem -3.25rem 0;
+      box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.5);
+    }
+
+    .member-sc-hover {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .swiper-slide-active .member-sc-slot:not(.member-sc-slot--static):hover .member-sc-card,
+  .swiper-slide-active .member-sc-slot:not(.member-sc-slot--static):focus-within .member-sc-card {
+    left: 0;
+    right: -6.5rem;
+  }
+
+  .member-sc-title {
+    @include heading-h2-b;
+    color: $light-color-100;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .member-sc-genre {
+    @include body-small;
+    margin-top: $space-xs;
+    color: $light-color-500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .member-sc-overview {
+    @include body-default;
+    margin: $space-md 0 0;
+    color: $light-color-500;
+    word-break: keep-all;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .member-sc-actions {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    margin-top: $space-lg;
+    pointer-events: auto;
+  }
+
+  // [▶ 재생]: 추천작 재생 버튼과 같은 모양 (115 × 40 · 프라이머리)
+  .member-sc-play {
+    @include body-default-b;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    width: 115px;
+    height: 2.5rem;
+    border-radius: 62.4375rem;
+    background-color: $primary-color-500;
+    color: $light-color-0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+
+    img {
+      display: block;
+      width: 8px;
+      height: 0.6875rem;
+    }
+
+    &:hover {
+      background-color: $primary-color-400;
+    }
+  }
+
+  // [추가] 공개예정작 [N월 공개예정]: 120 × 40 (패딩 14 6 포함) · Body/default · Light/0 · 프라이머리 · 누르면 상세
+  .member-sc-release {
+    @include body-default;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    height: 2.5rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 62.4375rem;
+    background-color: $primary-color-500;
+    color: $light-color-0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $primary-color-400;
+    }
+  }
+
+  // [추가] 공개예정작 [🔔]: 찜 버튼과 같은 원 40 × 40 · 벨 24 × 24 (누르면 알림 켜기 / 끄기 · 켜지면 채운 벨)
+  .member-sc-alarm {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 2.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: $sport-opacity-b;
+    color: $light-color-0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba($light-color-0, 0.2);
+    }
+
+    .member-sc-bell {
+      width: 24px;
+      height: 1.5rem;
+    }
+  }
+
+  // [♡ 찜]: 원 배경 40 × 40 · 하트 20 × 20
+  .member-sc-heart {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 2.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: $sport-opacity-b;
+    color: $light-color-0;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: rgba($light-color-0, 0.2);
+    }
+
+    &.is-on {
+      color: $live-color;
+    }
+  }
+
+  .member-sc-heart-icon {
+    display: block;
+    width: 20px;
+    height: 1.25rem;
+    background-color: currentColor;
+    -webkit-mask: url("/icons/heart-icon.svg") center / contain no-repeat;
+    mask: url("/icons/heart-icon.svg") center / contain no-repeat;
+  }
+
+  // [수정] 찜한 상태: 빨간 하트 대신 흰색으로 채운 하트 (public/icons/active-heart.svg · 모든 찜 버튼 공통)
+  .member-sc-heart.is-on {
+    color: $light-color-0;
+
+    .member-sc-heart-icon {
+      -webkit-mask-image: url("/icons/active-heart.svg");
+      mask-image: url("/icons/active-heart.svg");
+    }
+  }
+
+  // [수정] 커진 카드가 맨 앞으로 (옆 카드 · 화살표 · 위 섹션 머리보다 앞)
+  // - Swiper 는 카드 묶음(.swiper-wrapper)을 z-index 1 로, 화살표를 z-index 10 으로 그려서
+  //   카드 쪽 z-index 만 올려서는 묶음 밖으로 나오지 못함
+  //   → 카드에 마우스(또는 키보드 포커스)가 있는 동안만 묶음 · 그 슬라이드를 위로 올림
+  //   (화살표 위에 마우스가 있을 때는 원래대로라 화살표는 그대로 누를 수 있음)
+  .rail-showcase .swiper-wrapper:has(.member-sc-slot:not(.member-sc-slot--static):hover),
+  .rail-showcase .swiper-wrapper:has(.member-sc-slot:not(.member-sc-slot--static):focus-within) {
+    z-index: 11;
+  }
+
+  .rail-showcase .swiper-slide:has(.member-sc-slot:not(.member-sc-slot--static):hover),
+  .rail-showcase .swiper-slide:has(.member-sc-slot:not(.member-sc-slot--static):focus-within) {
+    z-index: 10;
+  }
+
+  // ---------- [수정] 태블릿 · 휴대폰 (1024px 이하 · ShowcaseCard 가 .member-sc-slot--static 을 붙임) ----------
+  // - 글자 · 버튼 없이 제목이 들어간 세로 포스터(2 : 3)만 · 누르면 상세 페이지 · 호버 없음
+  // - 카드 폭: 태블릿 282 (추천작 포스터와 같음) · 휴대폰 138 (mobile.scss)
+  .rail-showcase:has(.member-sc-slot--static) {
+    --nav-top: 50%; // 화살표는 포스터 가운데 높이
+  }
+
+  .member-sc-slot--static {
+    aspect-ratio: auto;
+
+    .member-sc-card {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 2 / 3;
+    }
+
+    // 포스터 위 그림자는 뺌 (포스터 글자가 어두워지지 않게)
+    .member-sc-link::after {
+      display: none;
+    }
+  }
+}
+
+
+// =====================================================================
+// [추가] 전체 보기 페이지 (pages/MemberBrowse.jsx · /browse/:key)
+// - 섹션 카드를 격자로 모두 · 카드 모양은 홈과 같음 · 태블릿 · 휴대폰은 mobile.scss
+// =====================================================================
+:is(main, div).member-home.member-browse {
+  min-height: 100vh;
+  padding-top: $header-height;
+  background-color: $bg-page;
+
+  .member-section {
+    background-color: $bg-page;
+  }
+
+  .member-browse-grid {
+    --browse-col: 346px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--browse-col), 100%), 1fr));
+    gap: 2.5rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    >li {
+      min-width: 0;
+    }
+  }
+
+  // [추가] 태블릿 · 휴대폰 최신작 · 공개 예정: 세로 포스터 → 추천작과 같은 칸 폭
+  .member-browse-grid:has(.member-sc-slot--static) {
+    --browse-col: 282px;
+  }
+
+  .member-browse-grid--recommend {
+    --browse-col: 282px;
+  }
+
+  // [추가] 포스터 목록 (추천작 · 태블릿 · 휴대폰 최신작 / 공개 예정): 한 줄 4개 격자 (모든 화면)
+  .member-browse-grid.member-browse-grid--recommend,
+  .member-browse-grid.member-browse-grid:has(.member-sc-slot--static) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+// [추가] 전체 보기 — 장르별 세로 포스터 나열 (추천 · 최신작 · 공개 예정)
+// - 포스터 폭: 스포츠 숏폼 카드와 같은 정도 (clamp 170 ~ 240) · 세로 2:3 · 휴대폰은 mobile.scss
+// =====================================================================
+$browse-poster-width: clamp(10.625rem, 14vw, 15rem); // 숏폼 카드 폭과 같음
+$browse-poster-gap: 1.375rem; // 숏폼 카드 사이 간격 (22)
+
+:is(main, div).member-home.member-browse {
+  .member-browse-genres {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4xl;
+  }
+
+  .member-browse-genre-title {
+    @include heading-h4-b;
+    margin: 0 0 $space-lg;
+    padding: 0;
+    color: $text-primary;
+  }
+
+  .member-browse-posters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, $browse-poster-width);
+    justify-content: space-between; // [수정] 남는 폭을 칸 사이에 고르게 나눔 → 포스터 줄이 왼쪽에 몰리지 않고 이너 양 끝까지 (가운데 정렬)
+    gap: $space-xl $browse-poster-gap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    >li {
+      min-width: 0;
+    }
+  }
+
+  .member-browse-poster {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+    color: $text-primary;
+    text-decoration: none;
+
+    &:hover .member-browse-poster-img img {
+      transform: scale(1.04);
+    }
+
+    &:hover .member-browse-poster-title {
+      color: $light-color-0;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid $light-color-0;
+      outline-offset: 0.25rem;
+      border-radius: $radius-card;
+    }
+  }
+
+  .member-browse-poster-img {
+    position: relative;
+    display: block;
+    aspect-ratio: 2 / 3;
+    border-radius: $radius-card;
+    overflow: hidden;
+    background: $bg-surface-hover;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+  }
+
+  // [추가] 이어보기 시청 진행 바 — 포스터 맨 아래 (숏폼 .sport-sf-progress 와 같은 모양)
+  .member-browse-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0.1875rem;
+    background: rgba($light-color-0, 0.25);
+
+    span {
+      display: block;
+      height: 100%;
+      background: $light-color-0;
+    }
+  }
+
+  .member-browse-poster-title {
+    @include body-small-b;
+    color: $text-secondary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
+  }
+}
+
+// [추가] 휴대폰: 포스터 4개 격자 사이 간격을 좁게 (위아래 16 · 좌우 12)
+@media (max-width: $breakpoint-mobile) {
+
+  :is(main, div).member-home.member-browse .member-browse-grid.member-browse-grid--recommend,
+  :is(main, div).member-home.member-browse .member-browse-grid.member-browse-grid:has(.member-sc-slot--static) {
+    gap: $space-lg $space-md;
+  }
+}
+
+// =====================================================================
+// [추가] AI 어시스트 [취향 더 반영하기] — 홍보 배너 버튼과 같은 빛나는 버튼 (MoodAssistant.jsx · .ai-glow-btn)
+// - 크기 · 글자는 기존 .member-btn 그대로 · 테두리 대신 빛줄기 · 바탕 AI 그라데이션
+// =====================================================================
+.member-notice .member-btn.ai-glow-btn.ai-glow-btn {
+  @include ai-glow-btn;
+}
+
+// =====================================================================
+// [추가] TMDB 섹션 (components/member/PosterShelves.jsx · MemberHome.jsx)
+// - 모든 영화 · 모든 시리즈 · 다큐멘터리 · 모든 다큐멘터리 · 키즈: "Apple 추천" 카드와 같은 크기 · 모서리 · 슬라이드(.rail-recommend)
+//   버튼 · 평점 · 제목 없이 포스터만 · 마우스 · 키보드(Tab)로 고르면 포스터가 살짝 커지고 흰 테두리
+// - 영화 · 시리즈 TOP 10 은 맨 위 인기 콘텐츠(Top10Section · App.scss)와 같은 디자인
+// - 장르별 모음: 가로 카드(16:9 · 이어보기 카드 크기) · 그 장르 작품 배경 + 장르 이름 · 누르면 전체 보기
+// =====================================================================
+.member-home {
+  .member-ps-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 282 / 392; // "Apple 추천" 카드와 같음
+    border-radius: $radius-sm;
+    overflow: hidden;
+    background-color: $dark-color-300;
+    color: $text-primary;
+    text-decoration: none;
+
+    &:hover .member-ps-poster,
+    &:focus-visible .member-ps-poster {
+      transform: scale(1.05);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 0.1875rem $light-color-0; // 카드 안쪽 흰 테두리 (슬라이드 끝에서 잘리지 않게)
+    }
+  }
+
+  .member-ps-poster {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  // ---------- 장르별 모음 ----------
+  .member-genre .inner {
+    overflow: hidden; // 다른 슬라이드 섹션과 같이 이너 폭 안에서 잘림
+  }
+
+  .member-genre-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 16 / 9;
+    padding: $space-xl;
+    border-radius: $radius-sm;
+    overflow: hidden;
+    background: linear-gradient(135deg, $dark-color-200, $dark-color-400);
+    color: $light-color-0;
+    text-decoration: none;
+
+    // 글자가 잘 보이게 아래쪽 어둡게
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 60%);
+      pointer-events: none;
+    }
+
+    &:hover .member-genre-bg,
+    &:focus-visible .member-genre-bg {
+      transform: scale(1.05);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 0.1875rem $light-color-0;
+    }
+  }
+
+  .member-genre-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .member-genre-name {
+    @include display-M-b;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0.125rem 0.75rem rgba(0, 0, 0, 0.5);
+  }
+
+  // 다음 묶음을 불러올 자리 (높이 1 · 보이지 않음)
+  .member-ps-sentinel {
+    height: 1px;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .member-home .member-genre-card {
+    padding: $space-lg;
+  }
+
+  .member-home .member-genre-name {
+    @include heading-h2-b;
+  }
+}
+
+// =====================================================================
+// [추가] 공개예정 "N월 공개" · "N월 공개예정" — 버튼이 아니라 표기만 (ShowcaseCard.jsx · .is-label)
+// - 누르는 모양(손가락 커서 · 마우스를 올렸을 때 색 변화) 없음 · 알림은 종 버튼(.member-sc-alarm)으로
+// =====================================================================
+.member-home,
+.member-browse {
+
+  .member-sc-month.is-label,
+  .member-sc-release.is-label {
+    cursor: default;
+    pointer-events: none; // 아래 카드 링크(상세)는 그대로 눌림
+
+    &:hover {
+      background-color: inherit;
+    }
+  }
+
+  .member-sc-month.is-label:hover {
+    background-color: $sport-opacity-b;
+  }
+
+  .member-sc-release.is-label {
+    background-color: rgba($light-color-0, 0.16);
+  }
+
+  .member-sc-month.is-label .member-sc-bell {
+    width: 14px;
+    height: 0.875rem;
+  }
+}

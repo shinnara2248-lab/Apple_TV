@@ -1,0 +1,4117 @@
+@use "sass:math";
+@use "variables" as *;
+
+$breakpoint-tablet-wide: 1194px !default; // _variables.scss 에 없을 때를 대비한 기본값 (헤더 토글 · 검색창)
+$accent-yellow: #FFCC00 !default; // [추가] 작품 상세 평점 별 (_variables.scss 에 없을 때 기본값)
+
+$mobile-edge: 1.25rem; // 모바일 좌우 여백
+$trial-gap-mobile: $space-5xl; // 64px (무료 체험 안내 모바일 · 예전 App.scss 에 있던 변수)
+
+// =====================================================================
+// 태블릿 (1024px 이하) · 모바일 (767px 이하) — 화면이 줄어드는 규칙은 모두 이 파일
+// - App.scss · member.scss 는 PC 전용
+// - App.scss 다음에 불러와야 합니다.  (App.jsx: import "./mobile.scss";)
+// - 모바일 시안이 아직 없어 태블릿 시안을 1열 구조로 줄여서 작성했어요.
+// =====================================================================
+
+// =====================================================================
+// [이동] App.scss 의 태블릿 · 모바일 규칙 (1024px 이하 · 767px 이하)
+// - App.scss 는 PC 전용으로 두고, 화면이 줄어드는 규칙은 여기에서 관리
+// - 원래 순서 그대로 옮김 (이 파일의 아래쪽 규칙이 이어서 덮어씀)
+// =====================================================================
+// ▼ App.scss 에서 옮김 — 공통 태블릿 (헤더 · 히어로 · 홈 섹션 · 푸터 등)
+// =====================================================================
+// 태블릿 (1024px 이하) — 시안: 1024 x 3304
+// 모바일(767px 이하)은 이 파일 아래쪽 규칙이 이어서 덮어씀
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+
+  // ---------- 헤더 (좌우 40 / 상하 14) ----------
+  header .inner {
+    padding: $header-pad-y $tablet-edge;
+
+    nav {
+      padding: $header-pad-y $tablet-edge;
+
+      .gnb-center-toggle button {
+        padding: 0 1.25rem;
+        font-size: 1rem;
+      }
+
+      .gnb-right ul {
+        gap: $space-xs;
+
+        .search-box {
+          width: 141px; // 시안 검색창 폭
+        }
+      }
+    }
+  }
+
+  // ---------- 푸터 (좌우 40 / 상하 14) ----------
+  .footer {
+    padding: $footer-pad-y $tablet-edge;
+  }
+
+  // ---------- 히어로 (화면 높이 100vh 유지, 텍스트는 본문 시작선) ----------
+  .hero-swiper-container {
+    height: 100vh;
+    height: 100svh; // 모바일 브라우저 주소창을 뺀 화면 높이 (지원 안 하면 위 100vh 사용)
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      display: none; // 터치 환경이라 화살표 숨김
+    }
+
+    .hero-slide-item .hero-info {
+      left: $tablet-gutter;
+      max-width: 60%;
+
+      .hero-title {
+        font-size: 3rem;
+
+      }
+    }
+  }
+
+  // ---------- 홈 섹션 공통: 본문 좌우 13% ----------
+  .top10-section .inner,
+  .subscribe-cta .inner,
+  .movie-slider-section .inner {
+    padding-left: $tablet-gutter;
+    padding-right: $tablet-gutter;
+  }
+
+
+  // ---------- TOP 10: 오른쪽 끝까지 이어지는 슬라이더 (시안: 포스터 4장 + 다음 장 살짝) ----------
+  .top10-section {
+    overflow: hidden;
+
+    .inner {
+      padding-right: 0; // 슬라이더가 화면 오른쪽으로 잘려 나가게
+    }
+
+    .top10-title {
+      @include display-l;
+      padding-right: $tablet-gutter;
+    }
+
+    .top10-slide {
+      width: 190px;
+    }
+
+    .top10-rank {
+      font-size: 6.25rem;
+      bottom: -0.625rem;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      display: none;
+    }
+  }
+
+
+  // ---------- 구독 CTA ----------
+  .subscribe-cta {
+    .subscribe-banner {
+      height: 21.25rem;
+    }
+
+    .subscribe-content {
+      left: 6%;
+    }
+  }
+
+  // ---------- 하단 플로팅 프로모션 배너 ----------
+  .promo-banner {
+    .promo-banner-inner {
+      padding-left: $tablet-edge;
+      padding-right: $tablet-edge;
+      gap: $space-xl;
+    }
+
+    .promo-banner-desc {
+      @include body-small;
+      color: rgba($text-primary, 0.75);
+    }
+
+    .promo-banner-btn {
+      min-width: 160px;
+    }
+  }
+
+}
+
+// ▼ App.scss 에서 옮김 — 이용 가능한 플랜 (구독 1단계)
+// =====================================================================
+// 태블릿 · 모바일
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .auth-page {
+    align-items: flex-start;
+    padding: calc(#{$header-height} + #{$space-lg}) $space-lg $space-4xl;
+  }
+
+  .auth-card {
+    padding: $space-5xl 1.25rem $space-2xl;
+  }
+
+  .auth-close {
+    top: $space-lg;
+    left: $space-lg;
+    height: 2.25rem;
+    padding: 0 $space-lg;
+  }
+
+  .auth-title {
+    @include display-M-b;
+  }
+
+  .auth-desc {
+    @include body-default;
+  }
+
+
+  .auth-actions--row {
+    flex-direction: column-reverse;
+    gap: $space-md;
+
+    .auth-btn:first-child,
+    .auth-btn:last-child {
+      flex: none;
+    }
+  }
+
+  .plan-opt {
+    padding: 1.25rem $space-4xl 1.25rem 1.25rem;
+  }
+
+  .plan-opt-name {
+    @include heading-h4-b;
+  }
+
+  .plan-opt-radio {
+    top: 1.375rem;
+    right: 1.25rem;
+  }
+
+  .plan-benefit-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-links {
+    gap: $space-xl;
+  }
+}
+
+// ▼ App.scss 에서 옮김 — 구독 유도 팝업 ("구독 후 이용해주세요." · SubscribeGate.jsx)
+@media (max-width: $breakpoint-mobile) {
+  .subscribe-gate-card {
+    padding: $space-xl 1.25rem 1.25rem;
+  }
+
+  .subscribe-gate-title {
+    @include heading-h3-b;
+  }
+
+  .subscribe-gate-desc {
+    @include body-small;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .trial-welcome {
+    .trial-strip {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .trial-strip-actions {
+      flex-wrap: wrap;
+      gap: $space-md;
+    }
+  }
+}
+
+
+// ▼ App.scss 에서 옮김 — 토스트 ("호러 모음에 추가되었어요." + 그룹으로 이동)
+// =====================================================================
+// 태블릿 (1024px 이하) — 시안 Tablet: 카드 2열 유지 · 탭 가로 스크롤
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .wish-page {
+    padding-top: calc(#{$header-height} + #{$space-4xl});
+    padding-bottom: $space-5xl;
+  }
+
+  .wish-title {
+    @include display-l-b;
+  }
+
+  .wish-sort {
+    margin-top: $space-2xl;
+  }
+
+  // [수정] 그룹 메뉴: 왼쪽 세로 → 위쪽 가로 스크롤 (아이콘 + 이름 + 개수 알약)
+  .wish-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-xl;
+    margin-top: $space-2xl;
+  }
+
+  .wish-side {
+    position: static;
+  }
+
+  .wish-tabs {
+    flex-direction: row;
+    gap: $space-sm;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    li {
+      flex: 0 0 auto;
+    }
+  }
+
+  .wish-tab {
+    width: auto;
+    height: 2.5rem;
+    padding: 0 $space-lg;
+    gap: $space-sm;
+    background-color: $bg-surface;
+    border-radius: $radius-pill;
+
+    strong {
+      @include body-small-b;
+      flex: none;
+    }
+
+    &--add {
+      margin-top: 0;
+    }
+  }
+
+  // [추가] 선택 삭제 버튼은 알약 줄 위 오른쪽 · 선택 버튼은 알약 안 왼쪽
+  .wish-side-head {
+    margin-bottom: $space-xs;
+  }
+
+  .wish-tab-radio {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  // [수정] 포스터 3개씩
+  .wish-genres {
+    gap: $space-2xl;
+    margin-top: $space-lg;
+  }
+
+  .wish-posters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-lg $space-md;
+  }
+
+  .wish-poster-img {
+    border-radius: $radius-card-sm;
+  }
+
+  .wish-more-btn {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1.125rem;
+  }
+}
+
+// =====================================================================
+// 모바일 (767px 이하) — 시안 Mobile: 카드 1열
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .wish-page {
+    // [수정] "← 홈으로"(헤더 아래 16 · 글자 18) 아래 12 에서 제목 시작 (영화 상세와 같은 간격)
+    padding-top: calc(#{$header-height} + #{$space-lg} + 1.125rem + #{$space-md});
+  }
+
+  .wish-inner {
+    width: calc(100% - #{$mobile-edge * 2});
+  }
+
+  .wish-title {
+    @include display-M-b;
+  }
+
+  .wish-desc {
+    @include body-small;
+  }
+
+  .wish-modal {
+    padding: 1.25rem;
+  }
+
+  .wish-icon-btn {
+    width: 44px;
+    height: 2.75rem;
+    font-size: 1.375rem;
+  }
+
+  .wish-toast {
+    gap: $space-md;
+    padding: $space-md $space-lg;
+
+    p {
+      @include body-small-b;
+    }
+  }
+
+  .wish-toast-icon {
+    width: 36px;
+    height: 2.25rem;
+    font-size: 1.125rem;
+  }
+}
+
+// ▼ App.scss 에서 옮김 — [추가] 프로필 아이콘 (components/profile/ProfileAvatar.jsx) — 헤더 · 계정 설정 공용
+// ---------- 태블릿 ----------
+@media (max-width: $breakpoint-mobile) {
+  .account-page {
+    padding-top: calc(#{$header-height} + #{$space-4xl});
+    padding-bottom: $space-5xl;
+  }
+
+  // [수정] 왼쪽 메뉴 칸 200px (예전 섹션 이름 칸과 같은 폭)
+  .account-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+
+// ---------- [수정] 휴대폰: PC 와 같은 디자인 (왼쪽 세로 메뉴 고정 + 오른쪽 항목) · 글자 크기만 줄임 ----------
+// - 메뉴 Body/small-B · 항목 제목 Body/default-B · 설명 · 링크 · 토글 Body/small · 안내 Label/default
+// - 색 · 굵기 · 메뉴 모양(보고 있는 섹션 연회색 배경 + 세로 막대)은 PC 그대로
+@media (max-width: $breakpoint-mobile) {
+  .account-page {
+    padding-top: calc(#{$header-height} + #{$space-xl});
+  }
+
+  .account-title {
+    @include display-M-b;
+    padding-bottom: $space-lg;
+  }
+
+  .account-layout {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: $space-md;
+  }
+
+  .account-nav {
+    padding: ($space-2xl - $space-sm) 0 $space-2xl;
+  }
+
+  .account-nav-list {
+    gap: 0.125rem;
+  }
+
+  .account-nav-link {
+    @include label-default; // [수정] 메뉴 글자 줄임 (보고 있는 메뉴만 굵게)
+    padding: $space-sm $space-sm $space-sm $space-md;
+    border-radius: $radius-xs;
+    word-break: keep-all;
+
+    &::before {
+      height: $space-lg;
+      width: 3px;
+    }
+  }
+
+  .account-section {
+    padding: $space-2xl 0;
+  }
+
+  // [추가] 섹션 제목 (휴대폰) — Heading/h2-B
+  .account-section-title {
+    @include heading-h2-b;
+    margin-bottom: $space-lg;
+  }
+
+  .account-section-body {
+    gap: $space-xl;
+  }
+
+  .account-item {
+    gap: $space-xs;
+  }
+
+  .account-item-title {
+    @include body-default-b;
+  }
+
+  // [수정] 파란 글자 링크(.account-link · .account-icon-link)는 PC 와 같은 Body/default 로 통일 → 여기서 뺌
+  .account-item-desc,
+  .account-toggle,
+  .account-check,
+  .account-address {
+    @include body-small;
+  }
+
+  .account-note {
+    @include label-default;
+  }
+
+  .account-profile-text strong {
+    @include body-default-b;
+  }
+
+  .account-avatar-grid {
+    grid-template-columns: repeat(4, 44px);
+    gap: $space-sm;
+  }
+
+  .account-avatar-option .profile-avatar {
+    width: 40px;
+    height: 2.5rem;
+  }
+
+  .account-channels {
+    gap: $space-sm $space-lg;
+  }
+}
+
+// ▼ App.scss 에서 옮김 — 처음 구독 · 기록을 모두 지운 계정: "아직 시청 내역이 없습니다."
+// 태블릿 · 모바일 이어보기는 오른쪽 여백 0 (슬라이드가 끝까지 이어짐) → 안내 상자만 제목과 같은 여백
+@media (max-width: $breakpoint-mobile) {
+  .member-home .member-continue .member-empty {
+    margin-right: $tablet-gutter;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .member-home .member-continue .member-empty {
+    @include body-default;
+    margin-right: 1.25rem; // mobile.scss 의 $mobile-edge
+    padding: $space-2xl $space-lg;
+  }
+}
+
+// ▼ App.scss 에서 옮김 — [추가] TOP 10 — 시안 "지금 가장 주목받는 작품" (로그인 전 홈 · 로그인 후 홈 · 무료 체험 안내 공용)
+// 태블릿: 고정 폭 슬라이드 (화살표는 기존 규칙대로 숨김)
+@media (max-width: $breakpoint-mobile) {
+  section.top10-section {
+    .top10-desc {
+      @include body-default;
+      padding-right: $tablet-gutter;
+    }
+
+    .top10-slide {
+      width: 240px;
+    }
+  }
+}
+
+// 모바일: 포스터 2장 + 다음 장 살짝
+@media (max-width: $breakpoint-mobile) {
+  section.top10-section {
+    .top10-desc {
+      @include body-small;
+      margin-bottom: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    // [수정] 로그인 전 · 후 같은 디자인 (예전 로그인 후 휴대폰 규칙과 통일)
+    // - 포스터 123 × 201 + 왼쪽 숫자 자리 52
+    //   · [수정] 순위 ↔ 포스터 간격 좁힘: 숫자 글자 끝(약 50 ~ 57)에 포스터가 거의 붙음 (조금 겹치는 부분은 포스터 뒤로)
+    .top10-slide {
+      width: 10.9375rem; // 175 = 숫자 자리 52 + 포스터 123
+    }
+
+    .top10-card {
+      padding-left: 3.25rem; // 52 (예전 60)
+    }
+
+    .top10-poster {
+      aspect-ratio: 123 / 201;
+    }
+
+    // [수정] 순위 숫자 100 (6.25rem) — SVG 높이 140 = viewBox 140 → 글자 크기 그대로 100px
+    .top10-num {
+      height: 8.75rem;
+      bottom: 0.5rem;
+
+      .top10-num-glyph {
+        font-size: 6.25rem; // 100
+        letter-spacing: $top10-num-letter-spacing-mobile; // 10위 1 · 0 이 겹치지 않게 (_variables.scss)
+      }
+    }
+  }
+}
+
+// ▼ App.scss 에서 옮김 — [추가] 히어로 — 정보 칩 · 재생 · 찜 버튼 (HeroSection.jsx · 로그인 전 / 후 홈 공통)
+@media (max-width: $breakpoint-mobile) {
+  .hero-swiper-container .hero-slide-item .hero-info {
+    .hero-chip {
+      @include caption-default;
+      height: 1.5rem;
+      padding: 0 $space-sm;
+    }
+
+    .hero-play {
+      @include body-small-m;
+      min-width: 4.375rem;
+      height: 1.875rem;
+    }
+
+    .hero-wish {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-swiper-container.movie-home-hero {
+    height: min(46.25rem, calc(100svh - 3.75rem));
+    min-height: 30rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-swiper-container.movie-home-hero {
+    height: min(36.25rem, calc(100svh - 3.5rem));
+    min-height: 25rem;
+  }
+}
+
+// ▼ App.scss 에서 옮김 — [추가] TV 홈(로그인 전) 홍보 배너 — 시안 (SubscribeCTA.jsx · .subscribe-cta--tv)
+// 태블릿: 배너 높이 · 문구 · 포스터를 줄여서 그대로 보여줌
+@media (max-width: $breakpoint-mobile) {
+  .subscribe-cta.subscribe-cta--tv {
+    .subscribe-banner {
+      height: 21.25rem;
+    }
+
+    .subscribe-content {
+      left: 6%;
+    }
+
+    .subscribe-title {
+      @include heading-h2-b;
+    }
+  }
+}
+
+// 모바일: 문구 위 · 포스터 아래 (포스터는 작게, 오른쪽 끝에서 잘림)
+@media (max-width: $breakpoint-mobile) {
+  .subscribe-cta.subscribe-cta--tv {
+    .subscribe-banner {
+      height: auto;
+      padding: $space-2xl 0;
+      border-radius: $radius-md;
+    }
+
+    .subscribe-content {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      transform: none;
+      padding: 0 1.25rem;
+    }
+
+    .subscribe-logo {
+      width: 58px;
+      height: 2.75rem;
+    }
+
+    .subscribe-title {
+      @include heading-h3-b;
+      margin-top: $space-md;
+    }
+
+    .subscribe-btn {
+      margin-top: 1.25rem;
+    }
+  }
+}
+
+// ▼ App.scss 에서 옮김 — [추가] TOP 10 — 10위(두 자리 순위)만 숫자 자리 넓히기 (Top10Section.jsx · .top10-slide--wide)
+@media (max-width: $breakpoint-mobile) {
+  section.top10-section .top10-slide.top10-slide--wide {
+    width: 240px * 1.3; // 312
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  section.top10-section .top10-slide.top10-slide--wide {
+    width: 14.0625rem; // 225 = "10" 자리 102 + 포스터 123 · [수정] 간격 좁힘 (예전 231)
+
+    .top10-card {
+      padding-left: 6.375rem; // 102 (예전 108)
+    }
+  }
+}
+
+// ▼ App.scss 에서 옮김 — [추가] 기기 안내 — 시안 "TV 화면에서도 시청하세요." (DeviceGuide.jsx · .device-guide--watch)
+// 태블릿
+@media (max-width: $breakpoint-mobile) {
+  section.device-guide.device-guide--watch {
+    --logo-scale: 0.75;
+
+    padding: $space-5xl 0;
+
+    .inner {
+      padding-left: $tablet-edge;
+      padding-right: $tablet-edge;
+    }
+
+    .watch-logo-main {
+      height: 3rem;
+    }
+
+    .watch-title {
+      @include display-l-b;
+    }
+
+    .watch-subtitle {
+      @include display-M-b;
+    }
+
+    .watch-devices {
+      gap: $space-xl $space-2xl;
+    }
+  }
+}
+
+// 모바일
+@media (max-width: $breakpoint-mobile) {
+  section.device-guide.device-guide--watch {
+    --logo-scale: 0.6;
+    --icon-scale: 0.8;
+
+    padding: $space-4xl 0;
+
+    .inner {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    .watch-logo-main {
+      height: 2.5rem;
+    }
+
+    .watch-title {
+      @include display-M-b;
+      margin-top: $space-lg;
+    }
+
+    .watch-desc {
+      @include body-small;
+    }
+
+    .watch-marquee {
+      margin-top: $space-2xl;
+    }
+
+    .watch-logo-list {
+      gap: $space-xl;
+      padding-right: $space-xl;
+    }
+
+    .watch-mobile {
+      margin-top: $space-2xl;
+    }
+
+    .watch-subtitle {
+      @include heading-h2-b;
+    }
+
+    .watch-link {
+      @include body-default-b;
+    }
+
+    .watch-devices {
+      gap: $space-lg $space-xl;
+      margin-top: $space-2xl;
+    }
+
+  }
+}
+
+// ▼ App.scss 에서 옮김 — [추가] 로그인 — 가족 프로필 선택 (Login.jsx step "profile")
+@media (max-width: $breakpoint-mobile) {
+  .auth-profiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-lg;
+  }
+
+  .auth-profile-avatar {
+    width: 72px;
+    height: 4.5rem;
+
+    img {
+      width: 26px;
+      height: 1.625rem;
+    }
+  }
+}
+
+// ▼ App.scss 에서 옮김 — [추가] 로그인 플로우 — 시안 (Login.jsx · .auth-card--login)
+// 모바일
+@media (max-width: $breakpoint-mobile) {
+  .auth-card.auth-card--login {
+    min-height: 0;
+    padding: 4.75rem 1.25rem $space-2xl;
+
+    .auth-title {
+      @include display-M;
+    }
+
+    .auth-desc {
+      @include body-default;
+    }
+
+    .auth-login-input {
+      height: 3.25rem;
+    }
+
+    .auth-code {
+      gap: 0.375rem;
+    }
+
+    .auth-code-box {
+      @include heading-h2-b;
+      width: auto;
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 52px;
+      height: 3.5rem;
+    }
+
+    .auth-login-links-row {
+      gap: $space-sm $space-xl;
+    }
+
+    .auth-done {
+      padding: $space-xl 0 $space-lg;
+    }
+  }
+}
+
+// ▼ App.scss 에서 옮김 — [수정] 히어로 제목 — 모든 화면에서 작품 로고 이미지 (HeroSection.jsx · TMDB 공식 타이틀 이미지)
+// =====================================================================
+// [추가] TV 메인 홈 — 태블릿 · 모바일 글자 위계 (시안: Apple TV 모바일 hi-fi · 1024px 이하)
+// - 섹션 제목 Display/L-B · Light/0 / 소제목 Heading/h3 · Light/500 — 모든 섹션 동일 (로그인 전 · 후 홈 공통)
+// - 히어로: 칩 Body/small · Light/0 / 소개 Heading/h4 · Light/0 / 재생 Body/default-B · Light/0
+// - 핵심 혜택: 제목 Body/large-B · Light/0 / 설명 Body/small · Light/500
+// - 로그인 후 홈 카드(이어보기 · 찜)는 member.scss
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+
+  // ---------- 섹션 제목 · 소제목 ----------
+  section.top10-section .top10-title {
+    @include display-l-b;
+    margin: 0 0 $space-sm;
+    padding-top: 0;
+    color: $light-color-0;
+    word-break: keep-all;
+  }
+
+  section.top10-section .top10-desc {
+    @include heading-h3;
+    color: $light-color-500;
+    word-break: keep-all;
+  }
+
+  // ---------- 히어로 ----------
+  .hero-swiper-container .hero-slide-item .hero-info {
+    .hero-chip.hero-chip {
+      @include body-small;
+    }
+
+
+    .hero-overview.hero-overview {
+      @include heading-h4;
+      color: $light-color-0;
+    }
+
+    .hero-play.hero-play {
+      @include body-small-m;
+      color: $light-color-0;
+    }
+
+    .hero-title-logo {
+      margin-bottom: 0;
+    }
+  }
+
+
+}
+
+@media (max-width: $breakpoint-mobile) {
+
+  // ---------- 헤더 ----------
+  header .inner {
+    padding: $header-pad-y $mobile-edge;
+
+    .logo a img {
+      height: 1.25rem;
+    }
+
+    nav {
+      padding: $header-pad-y $mobile-edge;
+
+      .gnb-center-toggle {
+        button {
+          height: 2.125rem;
+          padding: 0 0.875rem;
+          font-size: 0.875rem;
+        }
+      }
+
+      .gnb-right ul {
+        .search-box {
+          display: none; // 모바일에서는 검색창 숨김
+        }
+
+        .profile-box {
+          width: 36px;
+          height: 2.25rem;
+          font-size: 0.875rem;
+        }
+
+        // 로그인 버튼: PC 와 같은 크기 (App.scss .header-login-btn)
+      }
+    }
+  }
+
+  // ---------- 푸터 ----------
+  .footer {
+    padding: $footer-pad-y $mobile-edge;
+
+    .footer-main-menu {
+      gap: 0.625rem 1.25rem;
+    }
+  }
+
+  // ---------- 히어로 ----------
+  .hero-swiper-container {
+    // 화면이 줄어도 히어로는 화면 높이 그대로
+    height: 100vh;
+    height: 100svh;
+
+    // 모바일: 좌우 네비게이션 아이콘은 숨기고 아래 페이지네이션(점)만 표시
+    // (로그인 후 메인 member.scss 에서 태블릿용으로 보이게 한 규칙보다 우선)
+    .swiper-button-prev,
+    .swiper-button-next {
+      display: none !important;
+    }
+
+    // 모바일: 배경 이미지를 가로 · 세로 정가운데 기준으로 채움
+    .hero-slide-item .hero-media-bg {
+      background-size: cover;
+      background-position: center center !important;
+
+      // 예고편 영상도 화면 가운데를 기준으로 꽉 채움 (좌우가 같은 양만큼 잘림)
+      iframe {
+        top: 50%;
+        left: 50%;
+        width: calc(100vh * 16 / 9);
+        width: calc(100svh * 16 / 9);
+        min-width: 100%;
+        height: 100%;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    // PC 용 왼쪽 어두운 그라데이션은 빼고 아래쪽만 (이미지가 한쪽으로 치우쳐 보이지 않게)
+    .hero-slide-item .hero-overlay {
+      background: linear-gradient(to top,
+          $bg-color 0%,
+          rgba($bg-color, 0.55) 45%,
+          rgba($bg-color, 0) 100%);
+    }
+
+    .hero-slide-item .hero-info {
+      left: $mobile-edge;
+      right: $mobile-edge;
+      width: auto;
+      max-width: none;
+
+      .hero-title {
+        font-size: 2.125rem;
+        margin-bottom: $space-lg;
+      }
+
+      // [수정] 모바일 히어로: 제목 + [재생] [찜] 만 (칩 · 줄거리 숨김)
+      .hero-chips,
+      .hero-overview {
+        display: none;
+      }
+    }
+  }
+
+  // ---------- 홈 섹션 공통 좌우 여백 ----------
+  .top10-section .inner,
+  .subscribe-cta .inner,
+  .movie-slider-section .inner {
+    padding-left: $mobile-edge;
+    padding-right: $mobile-edge;
+  }
+
+
+  // ---------- TOP 10 (시안: 포스터 2장 + 다음 장 살짝) ----------
+  .top10-section {
+    padding: 2.5rem 0;
+
+    .inner {
+      padding-right: 0;
+    }
+
+    .top10-title {
+      @include display-M;
+      padding-right: $mobile-edge;
+    }
+
+    .top10-slide {
+      width: 135px;
+    }
+
+    .top10-rank {
+      font-size: 5rem;
+      bottom: -0.375rem;
+    }
+  }
+
+
+  // ---------- 구독 CTA: 이미지 위에 텍스트 ----------
+  .subscribe-cta {
+    padding: $space-xl 0;
+
+    .subscribe-banner {
+      height: 18.75rem;
+      border-radius: 1rem;
+    }
+
+    .subscribe-content {
+      left: 5%;
+      right: 5%;
+      gap: $space-md;
+    }
+
+    .subscribe-title {
+      span {
+        font-size: 1.0625rem;
+      }
+
+    }
+
+    .subscribe-btn {
+      height: 2.625rem;
+      padding: 0 $space-xl;
+    }
+
+    // 모바일은 텍스트가 이미지 전체에 걸치므로 그라데이션을 더 넓게
+    .subscribe-banner::after {
+      background: linear-gradient(to right,
+          rgba($dark-color-900, 0.92) 0%,
+          rgba($dark-color-900, 0.7) 60%,
+          rgba($dark-color-900, 0.2) 100%);
+    }
+  }
+
+  // 스포츠 홈 반응형은 sport-member.scss 에서 관리
+
+}
+
+// =====================================================================
+// [이동] member.scss (로그인 후 메인) 의 태블릿 규칙 (1024px 이하)
+// - member.scss 는 이 파일보다 나중에 불러오므로 :is(main, div).member-home 으로
+//   우선순위를 한 단계 높여, 옮기기 전과 똑같이 적용되게 함
+// =====================================================================
+// ▼ member.scss 에서 옮김 — 로그인 후 메인 (Desktop.pdf 시안) — 신규 섹션 전용 스타일
+// ---------------------------------------------------------------------
+// 태블릿 (1024px 이하) — 시안 1024 x 3304
+// 좌우 여백 13%, 카드 레일은 오른쪽 끝까지 이어짐 (카드 간격 24)
+// 모바일(767px 이하)은 mobile.scss 에서 이어서 덮어씀
+// ---------------------------------------------------------------------
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home {
+    .member-section {
+      overflow: hidden;
+
+      .inner {
+        padding-left: $tablet-gutter;
+        padding-right: $tablet-gutter;
+      }
+    }
+
+    // ---------- 레일 섹션: 오른쪽 끝까지 이어지는 슬라이더 ----------
+    .member-continue .inner,
+    .member-wishlist .inner,
+    .member-recommend .inner,
+    .member-mood .inner {
+      padding-right: 0;
+    }
+
+    .member-continue,
+    .member-wishlist,
+    .member-recommend,
+    .member-mood {
+
+      .member-head,
+      .member-chips,
+      .member-notice {
+        margin-right: $tablet-gutter;
+      }
+    }
+
+    .rail-continue {
+      --rail-col: 286px;
+    }
+
+    // 찜: 오른쪽 끝까지 이어짐 (시안: 4장 + 다음 장 일부)
+    .rail-wish {
+      --rail-col: 210px;
+    }
+
+    .rail-poster {
+      --rail-col: 200px;
+    }
+
+    // 기분별 추천: 가로형 카드 3장 (시안)
+    .rail-mood {
+      --rail-col: 286px;
+
+      .member-thumb.portrait {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    // ---------- 칩 / 안내 바 ----------
+    .member-chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      .member-chip {
+        flex-shrink: 0;
+      }
+    }
+
+    // ---------- 찜 / 신규 출시 / 공개예정작 ----------
+
+
+    // ---------- 섹션 제목 (시안: 크게) ----------
+    .member-title {
+      @include display-l;
+    }
+
+
+  }
+}
+
+// ▼ member.scss 에서 옮김 — 가로 슬라이드 좌우 네비게이터 (Swiper 기본 버튼 커스텀)
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home {
+
+    // 태블릿 기분별 추천은 가로형 카드라 버튼 위치가 더 위쪽
+    .rail-mood {
+      --nav-top: 30%;
+    }
+
+    // 기존 랜딩 슬라이더(히어로 / TOP 10)의 태블릿 화살표 숨김 규칙을
+    // 로그인 후 메인에서는 덮어써서 항상 보이게 함 (App.scss 는 수정하지 않음)
+    .hero-swiper-container .swiper-button-next,
+    .hero-swiper-container .swiper-button-prev,
+    .top10-section .swiper-button-next,
+    .top10-section .swiper-button-prev {
+      display: flex;
+    }
+  }
+}
+
+// ▼ member.scss 에서 옮김 — [추가] 멈춘 순간부터 다시 (이어보기) · 마음에 담아둔 이야기 (찜) — 시안
+// 태블릿: 찜 가로 카드가 좁아지지 않게
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home .rail-wish {
+    --rail-col: 300px;
+  }
+}
+
+// ▼ member.scss 에서 옮김 — [추가] Apple이 모두에게 추천하는 작품 (추천작) — 시안
+// 태블릿 · 모바일: 버튼 두 개가 들어가는 폭
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home .rail-recommend {
+    --rail-col: 220px;
+    --nav-top: 50%;
+  }
+}
+
+// ▼ member.scss 에서 옮김 — [추가] AI 어시스트 — 시안
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home .rail-ai {
+    --rail-col: 286px;
+    --nav-top: 30%;
+  }
+}
+
+// ▼ member.scss 에서 옮김 — [추가] 신규출시 · 공개예정작 — 시안 (ReleaseCard.jsx 공용)
+@media (max-width: $breakpoint-mobile) {
+
+  :is(main, div).member-home .rail-release {
+    --rail-col: 360px;
+    --nav-top: 50%;
+  }
+}
+
+// ▼ member.scss 에서 옮김 — [추가] 로그인 후 메인 — 태블릿 · 모바일 (시안: Apple TV 모바일 hi-fi · 1024px 이하)
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home {
+
+    // ---------- 섹션 제목 · 소제목 ----------
+    .member-section .member-title.member-title {
+      @include display-l-b;
+      margin: 0 0 $space-sm;
+      padding-top: 0;
+      color: $light-color-0;
+      word-break: keep-all;
+    }
+
+    .member-section .member-head .member-desc.member-desc {
+      @include heading-h3;
+      color: $light-color-500;
+      word-break: keep-all;
+    }
+
+    // ---------- 이어보기 ----------
+    .member-continue {
+      .member-cw-time {
+        @include body-small;
+        color: $light-color-500;
+      }
+
+      .member-cw-card .member-card-title {
+        @include body-large-b;
+        color: $light-color-500;
+      }
+
+      .member-cw-card .member-card-meta {
+        @include body-small;
+        color: $light-color-500;
+      }
+
+      .member-cw-card .member-card-link {
+        @include body-small-b;
+        color: $light-color-500;
+      }
+    }
+
+    // ---------- 찜 (배경 그라데이션 띠) ----------
+    .member-wishlist {
+      .member-wl-name {
+        @include body-large-b;
+        color: $light-color-500;
+      }
+
+      .member-wl-meta {
+        @include body-small;
+        color: $light-color-500;
+      }
+    }
+  }
+}
+
+// [삭제] 태블릿 전용 규칙 (768 ~ 1024px) — 태블릿도 PC 규칙을 따름 (이너 90% · PC 텍스트 위계)
+
+// =====================================================================
+// [추가] 로그인 후 메인 (member) 모바일 — 시안: Mobile.pdf (390 폭)
+// - member.scss 의 태블릿 규칙을 덮어쓰므로 :is(main, div).member-home 으로 우선순위를 높임
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home {
+    .member-section {
+      padding: $space-2xl 0 2.5rem;
+
+      .inner {
+        padding-left: $mobile-edge;
+        padding-right: $mobile-edge;
+      }
+    }
+
+    // AI 어시스턴트(2장 나란히)는 좌우 여백 유지
+    .member-mood .inner {
+      padding-right: $mobile-edge;
+    }
+
+    // 이어보기 · 찜 · 추천작은 슬라이드: 오른쪽 끝까지 이어지고 이너 안에서 잘림 (시안)
+    .member-continue .inner,
+    .member-wishlist .inner,
+    .member-recommend .inner {
+      padding-right: 0;
+    }
+
+    .member-continue .member-head,
+    .member-wishlist .member-head,
+    .member-recommend .member-head {
+      margin-right: $mobile-edge;
+    }
+
+    .member-head {
+      margin-right: 0;
+    }
+
+    .member-title {
+      @include heading-h1;
+      font-size: 1.75rem;
+      line-height: 2.125rem;
+    }
+
+    .member-desc {
+      @include body-small;
+    }
+
+    // ---------- 이어보기 / 찜: 가로 스크롤 유지 ----------
+    .rail-continue {
+      --rail-col: 240px;
+    }
+
+    // 찜한 콘텐츠: 카드 1장 + 다음 카드 살짝 보이게 (슬라이드)
+    .rail-wish {
+      --rail-col: calc((100% - 16px) / 1.15);
+    }
+
+    // 추천작: 포스터 2장 + 다음 장 일부 (시안)
+    .rail-poster {
+      --rail-col: 138px;
+    }
+
+    // AI 어시스턴트: 가로형 카드 2장 나란히 (시안)
+    .rail-mood {
+      --rail-col: calc((100% - 16px) / 2);
+    }
+
+    // ---------- AI 어시스턴트 (시안: 칩 → 안내 → 카드 2장) ----------
+    .member-mood {
+      .member-chips {
+        margin-right: -$mobile-edge; // 칩이 화면 오른쪽으로 이어짐
+        padding-right: $mobile-edge;
+      }
+
+      .member-notice {
+        margin-right: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: $space-lg;
+        padding: 1.25rem $space-lg;
+        text-align: center;
+
+        p {
+          @include body-default;
+        }
+
+        .member-btn {
+          align-self: center;
+          height: 2.5rem;
+          padding: 0 $space-xl;
+          @include body-default;
+        }
+      }
+
+      .member-thumb.portrait {
+        aspect-ratio: 16 / 9; // 시안: 가로형 카드
+        margin-bottom: $space-sm;
+      }
+
+      .member-card {
+        gap: 0.125rem;
+      }
+
+      .member-card-title {
+        @include body-default;
+      }
+
+      .member-card-meta,
+      .member-card-link {
+        @include caption-default;
+      }
+    }
+
+    // ---------- 추천작 (시안: 포스터 가로 슬라이드) ----------
+    .member-recommend {
+      .member-head {
+        align-items: flex-end;
+      }
+
+      .member-thumb.portrait {
+        margin-bottom: $space-sm;
+      }
+
+      .member-card-title {
+        @include body-default;
+      }
+
+      .member-card-meta,
+      .member-card-strong,
+      .member-card-link {
+        @include caption-default;
+      }
+
+      .member-card-strong {
+        font-weight: $font-weight-bold;
+      }
+
+      .member-heart {
+        width: 30px;
+        height: 1.875rem;
+      }
+
+      .member-heart-icon {
+        width: 18px;
+        height: 1.125rem;
+      }
+    }
+
+
+  }
+}
+
+// =====================================================================
+// 영화 상세페이지 (MovieDetail) — 태블릿 / 모바일
+// PC 스타일은 App.scss 의 .movie-detail-page
+// =====================================================================
+
+// ---------- [수정] 태블릿 · 모바일 (64rem 이하): 좌우 2단 → 위아래로 쌓기 (오른쪽 정보 박스를 아래로) ----------
+// - 태블릿은 나머지(이너 90% · 글자 위계)는 PC 그대로, 배치만 위아래로
+@media (max-width: $breakpoint-tablet) {
+  .movie-detail-page {
+    .content-layout {
+      flex-direction: column;
+      align-items: stretch;
+      gap: $space-2xl;
+    }
+
+    .left-section,
+    .right-section {
+      width: 100%;
+      flex: none;
+    }
+
+    // 오른쪽 패널: 고정(sticky) 해제, 높이 고정
+    .right-section {
+      position: static;
+      height: 40rem;
+      min-height: 0;
+      max-height: none;
+    }
+  }
+}
+
+// 모바일 (47.9375rem 이하): 좌우 여백 · 제목 크기 (예전 태블릿 규칙 그대로)
+@media (max-width: $breakpoint-mobile) {
+  .movie-detail-page {
+    .inner {
+      padding-left: $tablet-edge;
+      padding-right: $tablet-edge;
+    }
+
+    .player-box .title {
+      @include display-M;
+      font-weight: $font-weight-bold;
+    }
+  }
+}
+
+// ---------- 모바일 (47.9375rem 이하) ----------
+@media (max-width: $breakpoint-mobile) {
+  .movie-detail-page {
+    padding-top: calc(#{$header-height} + 1rem);
+    padding-bottom: 3.5rem;
+
+    .inner {
+      padding-left: $mobile-edge;
+      padding-right: $mobile-edge;
+    }
+
+    .content-layout {
+      gap: $space-xl;
+    }
+
+    // 정보 바: 글 → 버튼 순으로 세로 배치
+    .player-box {
+      .player-info {
+        flex-direction: column;
+        align-items: stretch;
+        gap: $space-lg;
+        padding: $space-lg;
+      }
+
+      .title-logo {
+        max-width: 10rem;
+        max-height: 2.75rem;
+      }
+
+      .title {
+        @include heading-h2;
+        font-weight: $font-weight-bold;
+      }
+
+      .original-title {
+        @include body-small;
+      }
+
+      // [수정] 줄거리 전체 보이기 (예전: 4줄에서 자름)
+
+      // 재생하기(가득) + 찜/공유 아이콘 한 줄
+      .info-actions {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+        gap: $space-md;
+      }
+
+      .btn-play {
+        width: auto;
+        flex: 1;
+      }
+    }
+
+    // 작품 평점
+    .rating-section {
+      padding: 0;
+
+      .rating-header h3 {
+        @include heading-h4-b;
+      }
+
+      .rating-desc {
+        @include body-small;
+      }
+
+      .star-picker {
+        gap: $space-xs;
+      }
+    }
+
+    // 탭 패널
+    .right-section {
+      height: 35rem;
+      padding: $space-lg;
+
+      .tabs .tab-btn {
+        @include body-default;
+      }
+
+      .filter-bar {
+        gap: $space-sm;
+      }
+
+      .season-label {
+        @include body-small;
+      }
+
+      .episode-card .thumb {
+        width: 8rem;
+      }
+
+      .cast-photo {
+        width: 3.75rem;
+        height: 3.75rem;
+      }
+    }
+  }
+}
+
+// =====================================================================
+// 스포츠 — 관심있는 구단 (홈 슬라이드) + 구단 전체 페이지  태블릿 / 모바일
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+
+  // 카드 공용
+  .sport-team-card {
+    height: 6rem;
+    gap: $space-lg;
+    padding: 0 1.25rem 0 $space-lg;
+
+    .sport-team-logo {
+      width: 56px;
+      height: 3.5rem;
+    }
+  }
+
+  // 홈 슬라이드
+  .sport-teams {
+    padding: 3.5rem 0;
+
+    .inner {
+      padding-left: $tablet-edge;
+      padding-right: $tablet-edge;
+    }
+
+    .sport-team-slide {
+      width: 320px;
+    }
+  }
+
+  // 구단 전체 페이지
+  .sport-teams-page {
+    .inner {
+      padding-left: $tablet-edge;
+      padding-right: $tablet-edge;
+    }
+
+    .sport-teams-page-title {
+      @include display-l;
+      font-weight: $font-weight-bold;
+    }
+
+    .sport-teams-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .sport-team-search {
+      width: 100%;
+    }
+
+    .sport-team-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-lg;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+
+  // 카드 공용
+  .sport-team-card {
+    height: 5rem;
+    gap: $space-md;
+    padding: 0 $space-md;
+
+    .sport-team-logo {
+      width: 48px;
+      height: 3rem;
+      border-radius: $radius-xs;
+    }
+
+    .sport-team-name {
+      @include heading-h4-b;
+    }
+
+    .sport-team-meta {
+      @include label-default;
+    }
+  }
+
+  // 탭 공용: 화면 오른쪽 끝까지 가로 스크롤
+  .sport-team-filter {
+    overflow-x: auto;
+    margin-right: -$mobile-edge;
+    padding-right: $mobile-edge;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    li {
+      flex-shrink: 0;
+    }
+
+    button {
+      @include body-small;
+      height: 2.125rem;
+      padding: 0 0.875rem;
+    }
+  }
+
+  // 홈 슬라이드
+  .sport-teams {
+    padding: 2.5rem 0;
+
+    .inner {
+      padding-left: $mobile-edge;
+      padding-right: $mobile-edge;
+    }
+
+    .sport-teams-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $space-sm;
+    }
+
+    .sport-teams-title {
+      @include heading-h2;
+      font-weight: $font-weight-bold;
+    }
+
+    .sport-teams-desc,
+    .sport-teams-count {
+      @include body-small;
+    }
+
+    .sport-team-slide {
+      width: 260px;
+    }
+
+    .sport-team-more {
+      @include body-small;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  // 구단 전체 페이지
+  .sport-teams-page {
+    .inner {
+      padding-left: $mobile-edge;
+      padding-right: $mobile-edge;
+    }
+
+    .sport-teams-hero {
+      padding: $space-xl 0 $space-2xl;
+    }
+
+    .sport-teams-page-title {
+      @include display-M;
+      font-weight: $font-weight-bold;
+    }
+
+    .sport-teams-page-desc {
+      @include body-small;
+    }
+
+    .sport-teams-body {
+      padding-top: $space-xl;
+    }
+
+    .sport-teams-toolbar {
+      margin-bottom: $space-xl;
+    }
+
+    .sport-team-group+.sport-team-group {
+      margin-top: $space-2xl;
+    }
+
+    .sport-team-group-title {
+      @include heading-h4-b;
+      margin-bottom: $space-md;
+    }
+
+    .sport-team-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $space-md;
+    }
+  }
+}
+
+// =====================================================================
+// 하단 LIVE 배너 (로그인 후 스포츠) — 태블릿 / 모바일
+// 높이는 PC 와 동일 (97px)
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .promo-banner.is-live {
+    .live-title {
+      @include heading-h4-b;
+      gap: 0.625rem;
+    }
+
+    .live-dot {
+      width: 14px;
+      height: 0.875rem;
+    }
+
+    .promo-banner-btn {
+      min-width: 140px;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .promo-banner.is-live {
+    .promo-banner-inner {
+      padding-left: $mobile-edge;
+      padding-right: $mobile-edge;
+      gap: $space-md;
+    }
+
+    .live-title {
+      @include body-default;
+      font-weight: $font-weight-bold;
+      gap: $space-sm;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 0.625rem;
+    }
+
+    .live-score {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .promo-banner-desc {
+      @include label-default;
+      white-space: normal;
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .promo-banner-btn {
+      @include body-small;
+      min-width: 0;
+      height: 2rem;
+      padding: 0 0.875rem;
+    }
+
+    .promo-banner-note {
+      @include caption-default;
+    }
+  }
+}
+
+// =====================================================================Tk
+// 로그인 + 구독 (태블릿 / 모바일)
+// - PC 스타일: App.scss(.login-page / .login-card) · subscribe.scss(.plan-card) 는 그대로 두고 여기서만 덮어씀
+// - .login-page.login-page : subscribe.scss 와 불러오는 순서가 달라도 이 규칙이 우선되도록 우선순위를 한 단계 높임
+// - 공통 껍데기(시안): 회색 카드 · 흰 원형 닫기(좌상단) · 아이콘 50 · 제목 · 회색 설명
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .login-page.login-page {
+    // 화면 높이를 꽉 채워서 푸터 아래로 빈 흰 여백이 생기지 않게 (모바일 주소창 제외 높이)
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(#{$header-height} + 1.5rem) $tablet-edge 4rem;
+    align-items: center;
+
+    // ---------- 카드 공통 ----------
+    .login-card,
+    .login-card.login-card--signin,
+    .login-card.login-card--confirm,
+    .login-card.plan-card {
+      max-width: 560px;
+      min-height: 0;
+      padding: 4.75rem $space-xl $space-2xl;
+      background-color: $light-color-100;
+      border-radius: $radius-card;
+      box-shadow: none;
+    }
+
+    // .login-card.login-card : PC 단계별 규칙(--signin / --confirm / .plan-card)보다 우선
+    .login-card.login-card {
+      .login-card-close {
+        top: 1.25rem;
+        left: 1rem;
+        width: 44px;
+        height: 2.75rem;
+        background-color: $light-color-0;
+        color: $text-inverse;
+
+        svg {
+          width: 20px;
+          height: 1.25rem;
+        }
+      }
+
+      .login-logo-area {
+        margin-bottom: 0;
+
+        .login-app-icon {
+          width: 50px;
+          height: 3.125rem;
+          border-radius: $radius-card;
+          background-color: $light-color-400;
+        }
+      }
+
+      .login-title {
+        @include heading-h2;
+        margin: 1.25rem 0 0.625rem;
+        font-size: 1.5rem;
+        line-height: 1.875rem;
+        color: $text-inverse;
+        word-break: keep-all;
+      }
+
+      .login-desc {
+        @include body-default;
+        margin: 0 0 $space-xl;
+        font-weight: $font-weight-bold;
+        color: $neutral-color-600;
+        word-break: keep-all;
+      }
+
+      .login-form {
+        max-width: none;
+      }
+
+      .login-form .login-btn,
+      .plan-submit {
+        @include body-default;
+        width: 100%;
+        max-width: none;
+        height: 3rem;
+        border-radius: 0.375rem;
+      }
+    }
+
+    // ---------- 로그인 (1단계) ----------
+    .login-card.login-card--signin {
+      .login-desc {
+        font-weight: $font-weight-regular;
+      }
+
+      .login-form .input-field input {
+        @include body-default;
+        height: 3.125rem;
+      }
+
+      .login-links-row {
+        flex-wrap: wrap;
+        gap: $space-sm $space-lg;
+      }
+    }
+
+    // ---------- 인증번호 (2단계): 6칸이 카드 폭 안에 들어오게 ----------
+    .login-card .login-form .code-input-group {
+      gap: 0.375rem;
+
+      .code-box {
+        width: auto;
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 52px;
+        height: 3.375rem;
+      }
+    }
+
+    // ---------- 인증 완료 (3단계): PC 의 큰 여백 줄이기 ----------
+    .login-card.login-card--confirm {
+      .login-title {
+        margin: 1.25rem 0 0.625rem;
+      }
+
+      .login-desc {
+        margin-bottom: $space-2xl;
+        font-weight: $font-weight-regular;
+      }
+
+      .login-links.row-links {
+        gap: 2.5rem;
+      }
+    }
+
+    // ---------- 구독 플랜 선택 (시안) ----------
+    .login-card.plan-card {
+      .plan-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1.25rem $space-lg;
+        border-radius: $radius-card;
+      }
+
+      // 이름 / 가격 / 안내 왼쪽 세로 배치 + 라디오는 오른쪽 가운데
+      .plan-option {
+        grid-template-columns: minmax(0, 1fr) 20px;
+        grid-template-areas:
+          "name radio"
+          "price radio"
+          "note radio";
+        column-gap: $space-lg;
+        row-gap: $space-sm;
+        height: auto;
+        padding: 0;
+
+        &+.plan-option {
+          border-top: none;
+        }
+
+        .plan-name {
+          grid-area: name;
+          @include heading-h3;
+          font-weight: $font-weight-bold;
+        }
+
+        .plan-price {
+          grid-area: price;
+          @include body-default;
+        }
+
+        .plan-note {
+          grid-area: note;
+          @include label-default;
+          word-break: keep-all;
+        }
+
+        .plan-radio-mark {
+          grid-area: radio;
+          align-self: center;
+        }
+      }
+
+      .plan-section-title {
+        @include heading-h3;
+        font-weight: $font-weight-bold;
+        margin: $space-2xl 0 $space-md;
+      }
+
+      // 포함 혜택: 1열 카드
+      .plan-benefits {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $space-md;
+      }
+
+      .plan-benefit {
+        gap: 0.625rem;
+        padding: 1.375rem 1.25rem;
+        border-radius: $radius-card;
+
+        strong {
+          @include body-default;
+          font-weight: $font-weight-bold;
+        }
+
+        span {
+          @include body-default;
+          word-break: keep-all;
+        }
+      }
+
+      .plan-submit {
+        margin-top: $space-xl;
+      }
+
+      // 2. 내용 확인
+      .plan-links {
+        grid-template-columns: 1fr;
+        row-gap: $space-lg;
+        margin: $space-xl 0;
+      }
+
+      // 3. 처리 중 / 4. 완료
+      &.plan-card--processing,
+      &.plan-card--done {
+        padding-top: 4.75rem;
+
+        .login-title {
+          margin: 1.25rem 0 $space-md;
+          font-size: 1.5rem;
+          line-height: 1.875rem;
+          font-weight: $font-weight-regular;
+        }
+
+        .login-desc {
+          @include body-large;
+          margin-bottom: 1.25rem;
+          font-weight: $font-weight-regular;
+        }
+      }
+
+      &.plan-card--processing .plan-submit--wait {
+        max-width: none;
+      }
+    }
+  }
+}
+
+// ---------- 휴대폰 (767px 이하): 화면 좌우 16px 까지 카드 확장 ----------
+@media (max-width: $breakpoint-mobile) {
+  .login-page.login-page {
+    padding: calc(#{$header-height} + 1rem) 1rem 2.5rem;
+    background-color: $bg-color;
+
+    .login-card,
+    .login-card.login-card--signin,
+    .login-card.login-card--confirm,
+    .login-card.plan-card {
+      max-width: none;
+      padding: 4.75rem 1.25rem $space-xl;
+    }
+
+    .login-card.login-card .login-title {
+      font-size: 1.375rem;
+      line-height: 1.75rem;
+    }
+
+    .login-card.plan-card {
+      .plan-list {
+        gap: $space-xl;
+      }
+
+      .plan-option .plan-name {
+        @include heading-h4-b;
+        font-size: 1.125rem;
+        line-height: 1.5rem;
+      }
+
+      .plan-section-title {
+        margin-top: 1.75rem;
+      }
+
+      .plan-benefit {
+        padding: 1.25rem;
+      }
+
+      .plan-summary-row dd {
+        max-width: 55%;
+      }
+    }
+  }
+}
+
+// =====================================================================
+// [추가] 헤더 검색: 모바일에서는 검색창 대신 검색 아이콘만 (프로필 옆)
+// - PC · 태블릿: 기존 검색창 그대로, 아이콘 버튼은 숨김
+// - 모바일: 검색창 숨김(기존 규칙) · 프로필과 같은 36px 원형 아이콘 버튼 표시 → /search 로 이동
+// =====================================================================
+header .inner nav .gnb-right ul .search-icon-item {
+  display: none;
+}
+
+@media (max-width: $breakpoint-mobile) {
+  header .inner nav .gnb-right ul {
+    gap: $space-xs; // 검색 아이콘 ↔ 프로필 사이 8px (가운데 토글과 겹치지 않게 오른쪽 묶음을 좁힘)
+  }
+}
+
+// [수정] 태블릿(~1194px)도 휴대폰처럼 검색창 대신 검색 아이콘만
+@media (max-width: $breakpoint-tablet-wide) {
+  header .inner nav .gnb-right ul {
+    .search-box {
+      display: none;
+    }
+
+    .search-icon-item {
+      display: flex;
+    }
+
+    // 프로필(36px)보다 작은 32px → 가운데 토글과 붙지 않게
+    .search-icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background-color: $input-bg;
+      transition: background-color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        background-color: $input-focus-bg;
+      }
+
+      &:focus-visible {
+        outline: 0.125rem solid $light-color-0;
+        outline-offset: 0.125rem;
+      }
+
+      img {
+        width: 0.875rem;
+        height: 0.875rem;
+        display: block;
+        filter: invert(0.7); // 검색창 안 아이콘과 같은 색
+      }
+    }
+  }
+}
+
+// =====================================================================
+// [추가] 헤더 프로필 버튼 (로그인 후) 모바일 — 검색 아이콘 버튼과 같은 지름 32 원형
+// - 배경 프라이머리 · 기본 아이콘 14px 은 App.scss 규칙 그대로
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  header .inner nav .gnb-right ul .profile-box.profile-box {
+    width: 32px;
+    height: 2rem;
+  }
+}
+
+// =====================================================================
+// [추가] 히어로 제목 (작품 로고) 크기 — 태블릿 · 모바일 (PC 규칙은 App.scss)
+// - 태블릿: PC 와 같은 390 × 162 / 모바일: 195 × 80
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .hero-swiper-container .hero-slide-item .hero-info .hero-title.has-logo .hero-title-logo {
+    width: 390px;
+    height: 10.125rem;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .hero-swiper-container .hero-slide-item .hero-info .hero-title.has-logo .hero-title-logo {
+    width: 195px;
+    height: 5rem;
+  }
+}
+
+// =====================================================================
+// [이동] member.scss (로그인 후 메인) 의 모바일 규칙 (767px 이하)
+// - member.scss 는 이 파일보다 나중에 불러오므로 :is(main, div).member-home 으로
+//   우선순위를 한 단계 높여, 옮기기 전과 똑같이 적용되게 함
+// =====================================================================
+// ▼ member.scss 에서 옮김 — [추가] 멈춘 순간부터 다시 (이어보기) · 마음에 담아둔 이야기 (찜) — 시안
+// 모바일
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home {
+    .rail-wish {
+      --rail-col: calc((100% - 16px) / 1.15);
+    }
+
+    .member-wl-thumb {
+      width: 48px;
+    }
+
+    .member-wl-name {
+      @include body-default-b;
+    }
+  }
+}
+
+// ▼ member.scss 에서 옮김 — [추가] Apple이 모두에게 추천하는 작품 (추천작) — 시안
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home .rail-recommend {
+    --rail-col: 176px;
+  }
+
+  :is(main, div).member-home {
+    .member-rc-info {
+      left: $space-md;
+      right: $space-md;
+      bottom: 3.5rem;
+    }
+
+    .member-rc-actions {
+      left: $space-md;
+      right: $space-md;
+      bottom: $space-md;
+      gap: 0.375rem;
+    }
+
+    .member-rc-play,
+    .member-rc-rate {
+      @include caption-default-b;
+      height: 1.875rem;
+      gap: $space-xs;
+    }
+  }
+}
+
+// ▼ member.scss 에서 옮김 — [추가] AI 어시스트 — 시안
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home .rail-ai {
+    --rail-col: 240px;
+  }
+}
+
+// ▼ member.scss 에서 옮김 — [추가] 신규출시 · 공개예정작 — 시안 (ReleaseCard.jsx 공용)
+@media (max-width: $breakpoint-mobile) {
+
+  :is(main, div).member-home .rail-release {
+    --rail-col: 86%;
+  }
+
+
+}
+
+// [삭제] 태블릿 전용 규칙 (768 ~ 1024px) — 태블릿도 PC 규칙을 따름 (이너 90% · PC 텍스트 위계)
+
+// =====================================================================
+// [추가] 휴대폰 (767px 이하) 글자 위계 · 버튼 크기 — 시안 (Apple TV 모바일 hi-fi · 390)
+// - 섹션 제목 Heading/h3-B · Light/0 / 소제목 Heading/h5 · Light/500 — 모든 섹션 (로그인 전 · 후 홈 공통)
+// - 히어로: 칩 Body/small · 소개 Heading/h4 · 재생 Body/default-B (Light/0) → 위 태블릿 규칙과 같아서 그대로
+// - 이어보기: 제목 Body/default-B · Light/0 / 이어보기 Caption/default · Light/500
+// - 찜: 카드 340 × 70 · 배경 Sports/Opacity-b · 포스터 60 × 50 / 제목 Body/default-B · Light/500
+// - 추천작: 버튼 글자 Label/default · Light/0 · 버튼 높이 25 (재생 아이콘 7 × 9)
+// - AI 어시스트: 기분 칩 Body/small · Light/0 · 56 × 30 (패딩 10 20)
+//   · 한 줄 소개 Body/small · Light/500 · 높이 30 (패딩 6 10) / 제목 Body/default-B · 상세 보기 Caption/default-B (Light/500)
+// - 신규출시 · 공개예정작: 글자 없이 포스터 + 버튼 ([재생] [찜] 25 × 25 · 아이콘 7 × 9 / [N월 공개예정 🔔] 105 × 25 Label/default)
+// - 이어보기 · 찜 · AI 카드 · 추천작: 시안에 없는 설명 줄 · 남은 시간 · 제목 숨김
+// - 홍보 배너: 로고 73 × 56 / 제목 Display/M-B · Light/0 / 버튼 200 × 40 (패딩 7 36) Body/large-B · Light/0 / 안내 Label/default · Light/500
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+
+  // ---------- 섹션 제목 · 소제목 (로그인 전 홈) ----------
+  section.top10-section .top10-title {
+    @include heading-h3-b;
+    color: $light-color-0;
+  }
+
+  section.top10-section .top10-desc {
+    @include heading-h5;
+    color: $light-color-500;
+  }
+
+  // ---------- 홍보 배너 ----------
+  // 시안: 비스듬한 포스터 없이 배경 사진(어둡게) 위에 로고 · 문구 · 버튼 · 안내
+  .subscribe-cta.subscribe-cta--tv {
+
+    .subscribe-content {
+      padding: 0 $space-3xl;
+    }
+
+    .subscribe-logo {
+      width: 73px;
+      height: 3.5rem;
+    }
+
+    .subscribe-title {
+      @include display-M-b;
+      color: $light-color-0;
+    }
+
+    .subscribe-btn {
+      @include body-large-b;
+      width: 200px;
+      height: 2.5rem;
+      padding: 0.4375rem 2.25rem;
+      color: $light-color-0;
+    }
+
+    .subscribe-note {
+      @include label-default;
+      color: $light-color-500;
+    }
+  }
+
+  // ---------- 신규출시 · 공개예정작 (로그인 전 · 후 홈 공통 카드) ----------
+  // 시안: 글자 없이 포스터만 + 아래 가운데 버튼 (포스터 폭 130 · 다음 장 일부 보임)
+  :is(main, div).member-home .rail-release.rail-release {
+    --rail-col: 130px;
+  }
+
+
+  :is(main, div).member-home {
+
+    // ---------- 섹션 제목 · 소제목 (로그인 후 홈) ----------
+    .member-section .member-title.member-title {
+      @include heading-h3-b;
+      color: $light-color-0;
+    }
+
+    .member-section .member-head .member-desc.member-desc {
+      @include heading-h5;
+      color: $light-color-500;
+    }
+
+    // ---------- 이어보기 ----------
+    .member-continue {
+      .member-cw-card .member-card-title {
+        @include body-default-b;
+        color: $light-color-0;
+      }
+
+      .member-cw-card .member-card-link {
+        @include caption-default;
+        color: $light-color-500;
+      }
+    }
+
+    // ---------- 찜 (휴대폰: 세로 3줄 목록 · WishlistSection.jsx .member-wl-list) ----------
+    .member-wishlist {
+      .member-wl-list {
+        display: flex;
+        flex-direction: column;
+        gap: $space-sm;
+        margin: 0;
+        padding: 0 $mobile-edge 0 0; // 이너 오른쪽 여백 0 → 제목과 같은 오른쪽 끝선
+        list-style: none;
+
+        li {
+          min-width: 0;
+        }
+      }
+
+      .member-wl-card {
+        width: 100%;
+        max-width: 340px; // 시안 340 × 70
+      }
+
+      .member-wl-card {
+        height: 4.375rem;
+        background-color: $sport-opacity-b;
+      }
+
+      .member-wl-thumb {
+        width: 60px;
+        height: 3.125rem;
+        aspect-ratio: auto;
+      }
+
+      .member-wl-name {
+        @include body-default-b;
+        color: $light-color-500;
+      }
+    }
+
+    // ---------- 추천작 (시안: 제목 · 설명 없이 포스터 + [재생] [★ 평점]) ----------
+    .member-recommend {
+      .rail-recommend {
+        --rail-col: 130px;
+      }
+
+      .member-rc-info {
+        display: none;
+      }
+
+      .member-rc-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: $space-sm;
+      }
+
+      .member-rc-play,
+      .member-rc-rate {
+        @include label-default;
+        height: 1.5625rem;
+        color: $light-color-0;
+      }
+
+      // 재생: 25 × 25 원형 · 아이콘 7 × 9 ("재생" 글자는 화면에서만 숨김)
+      .member-rc-play {
+        width: 25px;
+        padding: 0;
+        font-size: 0;
+        line-height: 0;
+        gap: 0;
+
+        img {
+          width: 7px;
+          height: 0.5625rem;
+        }
+      }
+
+      .member-rc-rate {
+        padding: 0 0.625rem;
+      }
+    }
+
+    // ---------- 글자 빼기 (시안) ----------
+    // 이어보기: 남은 시간 · 설명 줄 없이 제목 + 이어보기
+    .member-continue {
+
+      .member-cw-time,
+      .member-cw-card .member-card-meta {
+        display: none;
+      }
+    }
+
+    // 찜: 제목만
+    .member-wishlist .member-wl-meta {
+      display: none;
+    }
+
+    // AI 어시스트: 설명 줄 없이 제목 + 상세 보기
+    .member-mood .member-ai-card .member-card-meta {
+      display: none;
+    }
+
+    // ---------- AI 어시스트 ----------
+    .member-mood {
+      .member-chips .member-chip.member-chip {
+        @include body-small;
+        width: 56px;
+        height: 1.875rem;
+        padding: 0.625rem 0;
+        color: $light-color-0;
+      }
+
+      .member-ai-tagline {
+        @include body-small;
+        display: inline-flex;
+        align-items: center;
+        height: 1.875rem;
+        padding: 0.375rem 0.625rem;
+        color: $light-color-500;
+      }
+
+      .member-ai-card {
+        .member-card-title {
+          @include body-default-b;
+          color: $light-color-500;
+        }
+
+        .member-card-link {
+          @include caption-default-b;
+          color: $light-color-500;
+        }
+      }
+    }
+  }
+}
+
+// =====================================================================
+// [추가] 헤더 로그인 버튼 (로그인 전) 휴대폰 — 시안
+// - 40 × 32 (패딩 좌우 8 포함) · 글자 Caption/default-B · Light/0 · 사람 아이콘 없음
+// - 가운데 토글(Apple TV / Sport)과 겹치지 않게 작게 (PC · 태블릿은 기존 버튼 그대로)
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  header .inner nav .gnb-right ul .header-login-btn.header-login-btn {
+    @include caption-default-b;
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 0;
+    width: 2.65rem;
+    height: 1.65rem;
+    padding: 0 0.5rem;
+    color: $light-color-0;
+
+    img {
+      display: none;
+    }
+  }
+}
+
+// =====================================================================
+// [추가] 스포츠 관심있는 구단 — 휴대폰: "전체 구단 보기" 를 제목 줄 오른쪽 끝에 고정
+// - 제목 · 구단 카드 위치는 그대로 (absolute 로 띄워서 다른 내용을 밀지 않음)
+// - 이너(좌우 20) 기준 맨 위 · 오른쪽 20 / 높이 28 = 제목 한 줄 높이 → 제목과 세로 가운데가 맞음
+// - 제목 오른쪽 120px 은 기존처럼 비워 둬서 버튼과 겹치지 않음
+// - main.sport-home.sport-home section.sport-teams : sport-member.scss 가 나중에 불러와져도 이 규칙이 우선
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  main.sport-home.sport-home section.sport-teams {
+    .inner {
+      position: relative;
+    }
+
+    .sport-team-more {
+      position: absolute;
+      top: 0;
+      right: 1.25rem;
+      left: auto;
+      display: flex;
+      align-items: center;
+      width: auto;
+      height: 1.75rem;
+      margin: 0;
+      white-space: nowrap;
+    }
+  }
+}
+
+// =====================================================================
+// [추가] 오른쪽 아래 TV · TOP 버튼 — 휴대폰: 50 × 50 (TOP 화살표: 좌우 패딩 16 → 18 × 10) · 화면 끝 여백 16 (PC 규칙은 App.scss)
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .floating-actions {
+    right: $space-lg;
+    bottom: $space-lg;
+  }
+
+  .floating-btn {
+    width: 50px;
+    height: 3.125rem;
+
+    &.floating-btn--tv img {
+      width: 50px;
+      height: 3.125rem;
+    }
+
+    // TOP: 화살표는 작게 두고 원 안쪽 여백(패딩)으로 크기를 맞춤 → 화살표 폭 18
+    &.floating-btn--top {
+      padding: 0 1rem;
+
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  body.has-promo-banner .floating-actions {
+    bottom: calc(6.0625rem + #{$space-md});
+  }
+}
+
+// [삭제] 태블릿 전용 규칙 (768 ~ 1024px) — 태블릿도 PC 규칙을 따름 (이너 90% · PC 텍스트 위계)
+
+
+// [추가] 프로필 고르기 · 추가 (ProfilePicker) — 휴대폰: 원 72 · 아이콘 6칸 → 4칸
+@media (max-width: $breakpoint-mobile) {
+  .profile-picker-list {
+    gap: $space-lg;
+  }
+
+  .profile-picker-item {
+    width: 80px;
+  }
+
+  .profile-picker-avatar {
+    width: 72px;
+    height: 4.5rem;
+  }
+
+  .profile-picker-icons {
+    grid-template-columns: repeat(4, 52px);
+    justify-content: space-around;
+  }
+}
+
+// [추가] 자동 재생 안내 (AutoNext.jsx) — 폰: 썸네일 숨기고 화면 아래 가득
+@media (max-width: $breakpoint-mobile) {
+
+  .auto-next,
+  .auto-next--inline {
+    right: $space-sm;
+    bottom: $space-sm;
+    left: $space-sm;
+    width: auto;
+    gap: $space-md;
+    padding: $space-md;
+  }
+
+  .auto-next-thumb {
+    display: none;
+  }
+
+  .auto-next-actions {
+    flex-direction: row;
+  }
+}
+
+
+// =====================================================================
+// [추가] 전체 보기 페이지 (pages/MemberBrowse.jsx · /browse/:key) — 태블릿 · 휴대폰
+// - 격자 칸 폭만 줄임 (카드 모양은 홈과 같음)
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home.member-browse {
+    .member-section .inner {
+      padding-right: $tablet-gutter;
+    }
+
+    .member-head {
+      margin-right: 0;
+    }
+
+    .member-browse-grid {
+      --browse-col: 280px;
+      gap: $space-2xl $space-xl;
+    }
+
+    .member-browse-grid--recommend {
+      --browse-col: 200px;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home.member-browse {
+
+    // [추가] "← 홈으로"(헤더 아래 16 · 글자 18) 아래 12 에서 제목 시작 (영화 상세와 같은 간격)
+    .member-section {
+      padding-top: calc(#{$space-lg} + 1.125rem + #{$space-md});
+    }
+
+    .member-section .inner {
+      padding-right: $mobile-edge;
+    }
+
+    .member-browse-grid {
+      --browse-col: 100%;
+      gap: $space-xl $space-lg;
+    }
+
+    .member-browse-grid--recommend {
+      --browse-col: 140px;
+    }
+  }
+}
+
+
+// [추가] 기기 안내: PC 전체 높이 838px(App.scss)은 PC 에만 — 태블릿 · 휴대폰은 내용 높이 그대로 (잘리지 않게)
+@media (max-width: $breakpoint-mobile) {
+  section.device-guide.device-guide--watch {
+    height: auto;
+  }
+}
+
+// =====================================================================
+// [수정] 최신작 · 공개 예정 — 태블릿 · 휴대폰 (ShowcaseCard .member-sc-slot--static · 제목이 들어간 세로 포스터만)
+// - 카드 폭: 태블릿 282 (추천작 포스터와 같음) / 휴대폰 138 (추천작 포스터와 같음)
+// - member.scss 가 이 파일보다 나중에 불러와지므로 :is(main, div).member-home · 클래스 두 번으로 우선순위를 높임
+// =====================================================================
+@media (max-width: $breakpoint-tablet) {
+  :is(main, div).member-home .rail-release.rail-showcase.rail-showcase {
+    --rail-col: 282px;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home .rail-release.rail-showcase.rail-showcase {
+    --rail-col: 138px;
+  }
+
+  :is(main, div).member-home .member-browse-grid.member-browse-grid:has(.member-sc-slot--static) {
+    --browse-col: 140px;
+  }
+}
+
+// =====================================================================
+// [추가] 휴대폰 (767px 이하) — 시안: Apple TV 모바일 hi-fi (390 폭) · OTT 화면 (스포츠 제외)
+// - 이너: 화면 폭의 90% (PC · 태블릿과 같음 · 좌우 5%) — 스포츠(main.sport-home) 안은 그대로
+// - 로그인 후 홈: 섹션 사이 60 · 제목 ↔ 콘텐츠 16 · 카드 사이 12 (Rail.jsx) · "전체 보기" 있음
+// - 글자 위계(크기 · 굵기 · 색)는 기존 그대로 — 배치 · 크기 · 간격만 시안에 맞춤
+// - member.scss 가 이 파일보다 나중에 불러와지므로 :is(main, div).member-home.member-home 으로 우선순위를 높임
+// =====================================================================
+$m-section-gap: 3.75rem; // 60 · 섹션 사이
+$m-hero-action-gap: 0.375rem; // [추가] 히어로 [재생] ↔ [찜] 사이 6 (시안 사진 기준)
+$m-hero-inset: 10%; // 히어로 · 홍보 배너 글자 시작선 (시안 390 기준 39 ~ 40)
+
+@media (max-width: $breakpoint-mobile) {
+
+  // ---------- 이너 90% ----------
+  .inner:not(.sport-home .inner),
+  .account-inner,
+  .search-inner,
+  .wish-inner {
+    box-sizing: border-box !important;
+    width: 90% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  // 헤더: 메뉴도 이너 끝선에 맞춤
+  header .inner nav {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  // ---------- 푸터 (이너 90% · 위아래 36 · [수정] 로고 → 메뉴 → 정책 → 저작권 → 사업자 정보 · PC 와 같은 순서) ----------
+  // [수정] 좌우는 다른 이너와 같은 화면 폭의 90% (예전: 좌우 64)
+  .footer.footer.footer {
+    padding: 0;
+
+    .inner {
+      padding-top: $space-3xl !important;
+      padding-bottom: $space-3xl !important;
+      gap: $space-3xl;
+    }
+
+    // [수정] 순서를 PC · 태블릿과 같게: 로고 → 메뉴 → 정책 → 저작권 → 사업자 정보
+    .footer-main-menu {
+      order: 2;
+      flex-wrap: nowrap;
+      gap: $space-xl;
+
+      a {
+        white-space: nowrap;
+      }
+    }
+
+    .footer-logo {
+      order: 1;
+
+      img {
+        height: 1.1875rem; // 19
+      }
+    }
+
+    .footer-policy-menu {
+      order: 3;
+      gap: $space-xs $space-md;
+
+    }
+
+    .footer-copyright {
+      order: 4;
+      margin-top: -$space-md; // 정책 ↔ 저작권 24
+    }
+
+    // [추가] 사업자 정보: 저작권 바로 아래 (PC · 태블릿과 같은 자리)
+    .footer-business {
+      order: 5;
+      margin-top: -$space-xl; // 저작권 ↔ 사업자 정보 12
+    }
+  }
+
+  // =================================================================
+  // 로그인 후 홈
+  // =================================================================
+  :is(main, div).member-home.member-home {
+
+    // ---------- 히어로 (시안: 540 · 제목 로고 + [▶ 재생] [♡] · 칩 · 소개 없음) ----------
+    .hero-swiper-container.movie-home-hero {
+      height: 33.75rem;
+      min-height: 0;
+    }
+
+    .hero-swiper-container .hero-slide-item .hero-info {
+      top: auto;
+      bottom: 3.25rem;
+      left: $m-hero-inset;
+      right: $m-hero-inset;
+      transform: none;
+
+      .hero-chips,
+      .hero-overview {
+        display: none;
+      }
+
+      .hero-title {
+        margin-bottom: $space-xl;
+      }
+
+      .hero-actions {
+        gap: $m-hero-action-gap; // [수정] 사진 기준 6
+      }
+
+      .hero-play {
+        min-width: 0;
+        width: 4.375rem;
+        height: 1.875rem;
+        padding: 0;
+      }
+
+      .hero-wish {
+        width: 1.875rem;
+        height: 1.875rem;
+      }
+    }
+
+    // ---------- 섹션 공통: 사이 60 · 제목 ↔ 콘텐츠 16 ----------
+    .member-section,
+    section.top10-section,
+    .subscribe-cta {
+      padding: $m-section-gap 0;
+    }
+
+    .member-section .member-head {
+      margin: 0 0 $space-lg;
+    }
+
+    // 소제목 없음 · [수정] "전체 보기"는 그대로 보임
+    .member-desc,
+    section.top10-section .top10-desc {
+      display: none;
+    }
+
+    // 나의 목록 (배경 띠): 띠 안 위 36 · 아래 32
+    // - 띠 위 60 은 바로 앞 섹션의 아래 여백으로 (margin 을 쓰면 띠 위로 페이지 바깥 배경이 비쳐 보임)
+    .member-section.member-wishlist {
+      padding: $space-3xl 0 $space-2xl;
+    }
+
+    .member-section:has(+ .member-wishlist) {
+      padding-bottom: $m-section-gap;
+    }
+
+    // ---------- 이어보기 · AI 어시스트: 한 줄 2장 (사이 12) ----------
+    .rail-continue,
+    .rail-mood {
+      --rail-col: calc((100% - 12px) / 2);
+    }
+
+    .member-cw-card,
+    .member-ai-card {
+      .member-thumb {
+        margin-bottom: $space-sm;
+      }
+
+      .member-card-title,
+      .member-card-link {
+        padding: 0;
+      }
+    }
+
+    // AI 어시스트 썸네일 168 × 104
+    .member-mood .member-thumb.portrait {
+      aspect-ratio: 168 / 104;
+    }
+
+    .member-mood .member-ai-tagline {
+      left: $space-md;
+      bottom: $space-md;
+    }
+
+    // ---------- 나의 목록: 세로 목록 (카드 350 × 70 · 썸네일 60 × 50) ----------
+    .member-wl-list {
+      gap: 0.375rem;
+    }
+
+    .member-wl-card {
+      padding: 0.625rem $space-lg;
+    }
+
+
+    // 인기 콘텐츠(TOP 10)는 로그인 전 · 후 같은 디자인 → 아래 공통 section.top10-section 휴대폰 규칙만 사용
+
+    // ---------- Apple 추천: 포스터 130 × 204 · 가운데 [▶] 원 25 + [★ 8.7] (글자 없음) ----------
+    .rail-recommend {
+      --rail-col: 130px;
+    }
+
+    .member-rc-card {
+      aspect-ratio: 130 / 204;
+    }
+
+    .member-rc-info {
+      display: none;
+    }
+
+    .member-rc-actions {
+      left: 0;
+      right: 0;
+      bottom: $space-md;
+      display: flex;
+      justify-content: center;
+      gap: 0.375rem;
+    }
+
+    .member-rc-play,
+    .member-rc-rate {
+      height: 1.5625rem; // 25
+    }
+
+    .member-rc-play {
+      width: 25px;
+      padding: 0;
+      font-size: 0; // "재생" 글자는 숨기고 ▶ 만
+
+      img {
+        width: 8px;
+        height: 0.6875rem;
+      }
+    }
+
+    // [수정] 버튼 테두리(스트로크) 없음 (PC · 태블릿과 같음)
+    .member-rc-rate,
+    .member-rc-rate:hover {
+      padding: 0 0.625rem;
+      border: none;
+    }
+
+    // ---------- AI 어시스트: 기분 칩 56 × 30 (테두리 없음) · 안내 줄 (짧은 문구 + [취향 설정]) ----------
+    .member-mood .member-chips {
+      margin-bottom: $space-md;
+    }
+
+    .member-mood .member-chips .member-chip.member-chip {
+      border: none;
+    }
+
+    .member-mood .member-notice.member-notice {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: $space-md;
+      min-height: 3.125rem; // 50 (안내 문구가 두 줄이면 늘어남)
+      margin: 0 0 $space-md;
+      padding: $space-sm 1.25rem;
+      border-radius: 0;
+      background-color: $sport-opacity-b;
+      text-align: left;
+
+      // [수정] 휴대폰: 안내 문구 Body/small(13) · 짧은 문구 "기분에 맞춰 추천해요" 만 보임
+      p {
+        @include body-small;
+      }
+
+      .member-notice-text {
+        display: none;
+      }
+
+      .member-notice-text--short {
+        display: inline;
+      }
+
+      .member-btn {
+        align-self: center;
+        height: 1.875rem;
+        padding: 0 $space-lg;
+        border: none;
+      }
+    }
+
+    // ---------- 최신작 · 공개 예정: 포스터 130 × 204 + 포스터 아래 가운데 버튼 ----------
+    .rail-release.rail-showcase.rail-showcase {
+      --rail-col: 130px;
+    }
+
+    .member-sc-slot--static .member-sc-card {
+      aspect-ratio: 130 / 204;
+    }
+
+    .member-sc-poster-actions {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: $space-md;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 0.375rem;
+    }
+
+    // [▶] 원 25 (프라이머리)
+    .member-sc-poster-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 25px;
+      height: 1.5625rem;
+      border-radius: 50%;
+      background-color: $primary-color-500;
+
+      img {
+        display: block;
+        width: 8px;
+        height: 0.6875rem;
+      }
+    }
+
+    // [♡] 원 25
+    .member-sc-poster-actions .member-sc-heart {
+      width: 25px;
+      height: 1.5625rem;
+
+      .member-sc-heart-icon {
+        width: 14px;
+        height: 0.875rem;
+      }
+    }
+
+    // [12월 공개예정 🔔] 배경 Sports/Opacity-b (글자는 PC "N월 공개" 상자와 같음)
+    // [수정] 휴대폰 공개예정 안내 — 시안 105 × 25, 좌우 13 / 상하 8
+    .member-sc-slot--soon .member-sc-poster-actions .member-sc-month {
+      @include body-small-m;
+      box-sizing: border-box;
+      position: static;
+      width: 6.5625rem;
+      min-width: 6.5625rem;
+      height: 1.5625rem;
+      padding: 0.5rem 0.8125rem;
+      gap: 0.125rem;
+      border-radius: 0.3125rem;
+      color: $light-color-0;
+      white-space: nowrap;
+    }
+
+    // [수정] 휴대폰 공개예정 포스터에만 하단 그림자 복원
+    .member-sc-slot--soon.member-sc-slot--static .member-sc-link::after {
+      display: block;
+      background: linear-gradient(to top,
+          rgba($dark-color-900, 0.85) 0%,
+          rgba($dark-color-900, 0.35) 34%,
+          rgba($dark-color-900, 0) 68%);
+    }
+
+    // ---------- 홍보 배너: 화면 폭 가득 · 높이 357 · 포스터 줄 없음 ----------
+    .subscribe-cta.subscribe-cta--tv {
+      .inner {
+        width: 100% !important;
+      }
+
+      .subscribe-banner {
+        position: relative;
+        height: 22.3125rem; // 357
+        padding: 0;
+        border-radius: 0;
+      }
+
+      .subscribe-content {
+        position: absolute;
+        top: 50%;
+        left: $m-hero-inset;
+        right: 5%; // 제목 한 줄 ("Apple TV 오리지널 콘텐츠,") 이 줄바꿈되지 않게 오른쪽은 이너 끝선까지
+        transform: translateY(-50%);
+        padding: 0;
+      }
+
+      .subscribe-logo {
+        width: 71px;
+        height: 2.375rem; // 38
+      }
+
+      .subscribe-title {
+        margin-top: $space-lg;
+      }
+
+      .subscribe-btn {
+        width: 200px;
+        height: 2.5rem;
+        margin-top: $space-xl;
+      }
+
+      .subscribe-note {
+        width: 200px;
+        margin-top: $space-sm;
+        text-align: center;
+      }
+    }
+  }
+
+  // ---------- 기기 안내 (로그인 전 · 후 홈 공통 · 시안: 모바일 hi-fi) ----------
+  section.device-guide.device-guide--watch.device-guide--watch {
+    --icon-scale: 0.5;
+
+    height: auto;
+
+    .watch-logo-main {
+      height: 2.8125rem; // 45
+    }
+
+    .watch-title {
+      margin-top: $space-xl;
+    }
+
+    .watch-marquee {
+      margin-top: $space-4xl;
+    }
+
+    .watch-mobile {
+      margin-top: 2.5rem;
+    }
+
+    .watch-subtitle {
+      display: none
+    }
+
+    .watch-subtitle-mobile {
+      @include body-small;
+      display: block;
+      color: $light-color-0;
+      margin-bottom: $space-md;
+    }
+
+    // 시안: 위 3개 (iPhone · iPad · Mac 및 Windows) / 아래 4개 → 줄 폭 280 안에서 줄바꿈
+    .watch-devices {
+      max-width: 280px;
+      gap: $space-xl;
+      margin: $space-3xl auto 0;
+    }
+  }
+
+  // 태블릿에서 숨기는 포스터 버튼 (아래) 은 휴대폰에서 보임
+}
+
+// 태블릿 (768 ~ 1024px): 최신작 · 공개 예정 포스터는 글자 · 버튼 없이 (휴대폰 전용 버튼 숨김)
+@media (min-width: ($breakpoint-mobile + 1)) {
+  .member-sc-poster-actions {
+    display: none;
+  }
+}
+
+// =====================================================================
+// [추가] 전체 보기 페이지 — 휴대폰 (767px 이하): 포스터 목록은 한 줄 4장 격자
+// - 대상: Apple 추천 (/browse/recommend) · 최신작 (/browse/new) · 공개 예정 (/browse/soon)
+// - 이어보기 (가로형 카드) 는 그대로
+// - 칸이 좁아(약 80px) 포스터 위 버튼은 작게: 공개 예정 "N월 공개예정 🔔" 은 벨 아이콘만 (누르면 알림)
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home.member-browse {
+
+    .member-browse-grid.member-browse-grid--recommend,
+    .member-browse-grid.member-browse-grid:has(.member-sc-slot--static) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: $space-lg $space-sm;
+    }
+
+    // Apple 추천 [★ 8.7]: 좁은 칸에 들어가게 좌우 여백만 줄임
+    .member-browse-grid--recommend .member-rc-rate {
+      padding: 0 0.375rem;
+    }
+
+    // 공개 예정: 벨 아이콘만 (원 25)
+    .member-browse-grid .member-sc-poster-actions .member-sc-month {
+      width: 25px;
+      min-width: 0;
+      height: 1.5625rem;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 0;
+    }
+  }
+}
+
+// =====================================================================
+// [추가] AI 어시스트 홍보 배너 — 휴대폰 (components/ai/AiAssistantPromo.jsx · PC 스타일은 App.scss .ai-banner)
+// =====================================================================
+// - 위아래 여백만 줄이고 글 → 상자 세로 배치 (상자는 이너 폭 가득)
+@media (max-width: $breakpoint-mobile) {
+  .ai-banner {
+    padding: 2.5rem 0;
+
+    .ai-banner-content {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .ai-banner-box {
+      width: 100%;
+    }
+
+    .ai-banner-chip {
+      width: 4.375rem;
+      height: 2.375rem; // 38
+    }
+
+    .ai-banner-title {
+      @include display-M-b
+    }
+  }
+}
+
+
+
+// =====================================================================
+// [추가] 헤더 가운데 토글 (Apple TV · Sport) · 검색창 크기 — 태블릿 · 휴대폰
+// - 태블릿 (768 ~ 1194px · 아이패드 미니 · 에어 · 프로 11 세로 · 가로): 토글 버튼 7.5rem × 2rem (120 × 32 · 패딩은 그대로)
+// - [수정] 태블릿 검색: 검색창 대신 휴대폰과 같은 검색 아이콘만 (위 검색 아이콘 블록)
+// - 휴대폰 (767px 이하): 토글 버튼 5rem × 1.625rem (80 × 26 · 패딩은 그대로)
+// - [수정] 토글 글자: 태블릿 Body/default-B · 휴대폰 Label/default-B
+// - 선택 표시(파란 알약)는 Header.jsx 가 버튼 크기를 재서 맞춤
+// =====================================================================
+@media (max-width: $breakpoint-tablet-wide) {
+  header .inner nav .gnb-center-toggle button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: ($breakpoint-mobile + 1)) and (max-width: $breakpoint-tablet-wide) {
+  header .inner nav {
+    .gnb-center-toggle button {
+      @include body-default-b;
+      width: 7.5rem;
+      height: 2rem;
+    }
+
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  header .inner nav .gnb-center-toggle button {
+    @include label-default-b;
+    width: 5rem;
+    height: 1.625rem;
+  }
+}
+
+// =====================================================================
+// [추가] 로그인 전 홈 히어로 (휴대폰): 제목 · 버튼 위치를 로그인 후 히어로(시안 사진)와 같게
+// - 글자 시작선 10% · 아래에서 52 · 제목 ↔ 버튼 24 · [재생] 70 × 30 · [찜] 30 × 30 · 사이 6
+// - 히어로 높이(화면 높이)는 그대로
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  main:not(.member-home) .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info {
+    top: auto;
+    bottom: 3.25rem;
+    left: $m-hero-inset;
+    right: $m-hero-inset;
+    transform: none;
+
+    .hero-title {
+      margin-bottom: $space-xl;
+    }
+
+    .hero-actions {
+      gap: $m-hero-action-gap;
+    }
+
+    .hero-play {
+      min-width: 0;
+      width: 4.375rem;
+      height: 1.875rem;
+      padding: 0;
+    }
+
+    .hero-wish {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+  }
+}
+
+// =====================================================================
+// [추가] 계정 설정 — 구독 관리 · 지불 방법 (휴대폰)
+// - 지불 유형 · 청구 주소 · 국가/지역: 위아래로 · 지불 방법 카드 화면 폭 가득
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .account-item-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-xl;
+  }
+
+  .account-sub-body {
+    gap: $space-xl;
+    padding: $space-2xl 0;
+  }
+
+  .account-sub-app-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .account-pay-layout {
+    flex-direction: column;
+    gap: $space-lg;
+  }
+
+  .account-pay-card {
+    min-height: 0;
+    padding: $space-lg;
+  }
+
+  // [추가] 상세 글자 위계 — 계정 설정 휴대폰과 같음 (제목 Body/default-B · 설명 · 링크 · 뒤로 Body/small · 안내 Label/default)
+  .account-sub-body:not(.account-pay) {
+    gap: $space-xl;
+    padding: $space-2xl 0;
+  }
+
+  .account-sub-body:not(.account-pay)>.account-item {
+    gap: $space-sm;
+  }
+
+  .account-back-row {
+    margin-bottom: $space-xs;
+  }
+
+  .account-back {
+    @include body-small;
+    gap: $space-xs;
+  }
+
+  .account-sub-heading {
+    @include heading-h5-b;
+  }
+
+  // 지불 방법: 제목 위 여백은 구독 관리와 같게 (상자 위 여백만)
+  .account-pay>.account-sub-heading {
+    margin: 0 0 $space-lg;
+  }
+
+  .account-pay .account-pay-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .account-sub-canceled,
+  .account-plan-name,
+  .account-pay .account-pay-brand {
+    @include body-default-b;
+  }
+
+  .account-sub-facts li,
+  .account-plan-price {
+    @include body-small;
+  }
+
+  .account-sub-facts .account-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .account-plan-tag {
+    @include label-default;
+  }
+
+  .account-plan {
+    padding: $space-md;
+    border-radius: $radius-card-sm;
+  }
+
+  .account-sub-empty {
+    padding: $space-lg;
+    border-radius: $radius-card-sm;
+  }
+
+  .account-fill-btn,
+  .account-outline-btn {
+    @include body-small-b;
+    height: 2.25rem;
+    padding: 0 $space-lg;
+  }
+}
+
+// =====================================================================
+// [추가] 작품 상세 (MovieDetail.jsx) — 휴대폰 글자 위계 (767px 이하)
+// - PC(App.scss 맨 아래)와 같은 구성 · 색 그대로, 크기만 한 단계씩 작게
+//   · 원제 Heading/h3 → Heading/h5 · 장르 · 줄거리 Body/default → Body/small · [재생하기] Heading/h4-B → Body/default-B
+//   · 찜 · 공유 원 50 → 40 · 아이콘 20 → 16
+//   · "작품 평점" Display/L-B → Heading/h2-B · 질문 Heading/h3 → Body/default · 별 35 → 28 · "N점" → Body/small
+//   · 평균 점수 Heading/h3-B → Body/default-B (별 20 → 16) · [평점 남기기] Heading/h4-B · 180 × 62 → Body/default-B · 144 × 48
+//   · 탭 Heading/h2-B → Heading/h5-B · 정렬 상자 Body/small-B → Label/default-B · 높이 50 → 40
+//   · 시즌 Heading/h3 → Body/default · 회차 · 시간 Label/default → Caption/default · 회차 제목 Body/small → Label/default
+// - 간격: 플레이어 ↔ 작품 평점 16 · 평점 버튼 ↔ 푸터 32
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .movie-detail-page.movie-detail-page {
+    padding-bottom: $space-2xl;
+
+    .left-section {
+      gap: $space-lg;
+    }
+
+    // ---------- 정보 바 ----------
+    .player-box {
+      .original-title {
+        @include heading-h5;
+        color: $light-color-0;
+      }
+
+      .genres,
+      .overview {
+        @include body-small;
+        color: $light-color-0;
+      }
+
+      .icon-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+
+        svg,
+        .icon-heart {
+          width: $space-lg;
+          height: $space-lg;
+        }
+      }
+
+      .btn-play {
+        @include body-default-b;
+        color: $dark-color-900;
+      }
+    }
+
+    // ---------- 작품 평점 ----------
+    .rating-section {
+      .rating-header {
+        h3 {
+          @include heading-h2-b;
+          color: $light-color-0;
+        }
+
+        .score-display {
+          @include body-default-b;
+          color: $light-color-0;
+
+          .score-star {
+            width: $space-lg;
+            height: $space-lg;
+            color: $accent-yellow;
+          }
+
+          .max-score {
+            color: $dark-color-100;
+          }
+        }
+      }
+
+      .rating-desc {
+        @include body-default;
+        color: $light-color-0;
+      }
+
+      .star-picker .star-item {
+        width: 2.75rem;
+
+        .star svg {
+          width: 1.75rem;
+          height: 1.75rem;
+        }
+
+        .label {
+          @include body-small;
+          color: $light-color-0;
+        }
+      }
+
+      .btn-submit-rating {
+        @include body-default-b;
+        width: 9rem;
+        height: $space-4xl;
+        padding: 0;
+      }
+    }
+
+
+    // ---------- 오른쪽(아래) 탭 ----------
+    .right-section {
+      .tabs .tab-btn {
+        @include heading-h5-b;
+        color: $dark-color-100;
+
+        &.active {
+          color: $light-color-0;
+        }
+      }
+
+      .filter-bar select {
+        @include label-default-b;
+        height: 2.5rem;
+        color: $dark-color-900;
+      }
+
+      .season-label {
+        @include body-default;
+        color: $light-color-0;
+      }
+
+      .episode-card .info {
+
+        .ep-num,
+        .runtime {
+          @include caption-default;
+          color: $light-color-0;
+        }
+
+        .ep-title {
+          @include label-default;
+          color: $light-color-0;
+        }
+      }
+    }
+  }
+}
+
+// =====================================================================
+// [추가] 공개예정 카드 — 태블릿 전용 (768~1024)
+// - 휴대폰(767 이하) 기존 디자인은 수정하지 않음
+// - 공개예정 안내 155 × 40 / padding X 13, Y 9
+// - Body Large Bold / Light 0 / 포스터 하단 그림자
+// =====================================================================
+@media (min-width: ($breakpoint-mobile + 1)) and (max-width: $breakpoint-tablet) {
+  :is(main, div).member-home .rail-release.rail-showcase {
+    .member-sc-slot--soon {
+      .member-sc-card {
+        position: relative;
+      }
+
+      // member.scss의 static 카드 그림자 숨김을 공개예정에 한해 복원
+      .member-sc-link::after {
+        display: block;
+        background: linear-gradient(to top,
+            rgba($dark-color-900, 0.85) 0%,
+            rgba($dark-color-900, 0.38) 32%,
+            rgba($dark-color-900, 0) 65%);
+      }
+
+      // 태블릿에서 공통 숨김 처리된 포스터 액션 중 공개예정만 표시
+      .member-sc-poster-actions {
+        display: flex;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: $space-md;
+        z-index: 2;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .member-sc-month,
+      .member-sc-poster-actions .member-sc-month {
+        @include body-large-b;
+        box-sizing: border-box;
+        position: static;
+        width: 9.6875rem;
+        min-width: 9.6875rem;
+        height: 2.5rem;
+        padding: 0.5625rem 0.8125rem;
+        color: $light-color-0;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+// =====================================================================
+// [추가] 메인 히어로 — 태블릿 시안(Hero.png) 위치 맞춤
+// 768~1024 범위에만 적용. 휴대폰/PC/스포츠 히어로는 변경하지 않음.
+// =====================================================================
+@media (min-width: ($breakpoint-mobile + 1)) and (max-width: $breakpoint-tablet) {
+  .hero-swiper-container.movie-home-hero {
+    // 시안의 정사각형에 가까운 히어로 비율 (1024 × 955 기준)
+    height: 59.6875rem;
+    min-height: 0;
+    max-height: none;
+
+    .hero-slide-item {
+      .hero-media-bg {
+        background-size: cover;
+        // 인물과 우산의 중앙 구도를 유지
+        background-position: center center;
+      }
+
+      // 시안처럼 아래쪽 텍스트를 읽을 수 있는 그림자
+      .hero-overlay {
+        background: linear-gradient(to top,
+            rgba($bg-color, 0.8) 0%,
+            rgba($bg-color, 0.28) 30%,
+            rgba($bg-color, 0) 66%);
+      }
+
+      .hero-info {
+        top: auto;
+        bottom: 6.875rem;
+        left: 6%;
+        right: 6%;
+        width: auto;
+        max-width: 48rem;
+        transform: none;
+        text-align: left;
+
+        .hero-title {
+          margin-bottom: 1.5rem;
+        }
+
+        .hero-chips,
+        .hero-overview {
+          display: flex;
+        }
+
+        .hero-overview {
+          display: -webkit-box;
+        }
+      }
+    }
+  }
+}
+
+
+// [추가] 모바일 히어로: 페이지네이션 숨김, SVG 네비게이션만 유지
+@media (max-width: $breakpoint-mobile) {
+  .hero-swiper-container.movie-home-hero {
+    .swiper-pagination {
+      display: none !important;
+    }
+
+    .hero-nav {
+      display: flex;
+      width: 2.5rem;
+      height: 3.75rem;
+    }
+
+    .hero-nav img {
+      width: 1.5rem;
+      height: 2.8125rem;
+    }
+
+    .hero-nav--prev {
+      left: 5%;
+    }
+
+    .hero-nav--next {
+      right: 5%;
+    }
+  }
+}
+
+
+// [수정] 태블릿 히어로 — 빨간 박스 기준으로 정보 위치·줄거리 폭 조정
+// 이 블록만 기존 태블릿 정보 영역 규칙에서 변경. PC·휴대폰·다른 섹션은 유지.
+@media (min-width: ($breakpoint-mobile + 1)) and (max-width: $breakpoint-tablet) {
+  .hero-swiper-container.movie-home-hero .hero-slide-item {
+    .hero-info {
+      top: auto;
+      left: 12.5%;
+      right: auto;
+      bottom: 9rem;
+      width: 60%;
+      max-width: 38rem;
+      transform: none;
+      text-align: left;
+
+      .hero-title.has-logo {
+        width: 100%;
+        max-width: 15.625rem; // 250px 기준
+        margin-bottom: 1.25rem;
+      }
+
+      .hero-title.has-logo .hero-title-logo {
+        display: block;
+        width: 100%;
+        max-width: 15.625rem; // 250px 기준
+        height: auto;
+        object-fit: contain;
+        object-position: left center;
+      }
+
+      .hero-overview {
+        display: -webkit-box;
+        width: 100%;
+        max-width: 35rem;
+        margin-left: 0;
+        margin-right: 0;
+        -webkit-box-orient: vertical;
+        line-clamp: 2;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
+
+
+// [추가] 홍보 배너 문구: PC/태블릿 기존 문구 유지, 휴대폰 문구만 교체
+// 텍스트 디자인은 기존 모바일 .subscribe-title 의 display-M-b / light-0 그대로 적용
+.subscribe-cta--tv:not(.subscribe-cta--sport) {
+  .subscribe-title-desktop {
+    display: contents;
+  }
+
+  .subscribe-title-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .subscribe-cta--tv:not(.subscribe-cta--sport) {
+    .subscribe-title-desktop {
+      display: none;
+    }
+
+    // 휴대폰 홍보 배너 제목: 시안의 display-m-b (28 / 34, Bold)
+    // 다른 텍스트 및 PC·태블릿 타이포그래피는 변경하지 않음
+    .subscribe-title-mobile {
+      display: inline;
+      @include heading-h2-b;
+      color: $light-color-0;
+    }
+  }
+
+  .ai-banner-box {
+    .ai-banner-chip {
+      width: 3.8rem;
+      height: 2.375rem; // 38
+    }
+  }
+
+}
+
+
+// =====================================================================
+// [추가] 구독 팝업 (pages/Subscribe.jsx · .sub-pop-*) — 휴대폰 (767px 이하)
+// - PC 와 같은 글자 위계 · 색, 여백 · 크기만 줄임 / 설명 Body/small → Label/default · 혜택 Body/large → Body/default
+// - 지불 방법 등록: 확인 코드 버튼은 PC 와 같이 팝업 맨 아래에 붙어 있음
+// - [수정] 휴대폰도 팝업 형태: 화면 가장자리 12 띄우고 바깥 모서리 둥글게 (PC 와 같은 $radius-lg)
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .sub-pop-backdrop {
+    padding: $space-md;
+  }
+
+  // [수정] 화면 폭 가득 · 높이는 내용만큼 (길면 창 안에서 스크롤)
+  .sub-pop {
+    width: 100%;
+  }
+
+  // 창 기준 여백 (스크롤 영역 위 · 아래 12 · 오른쪽 8 은 빼고)
+  .sub-pop-body {
+    padding: ($space-4xl + $space-sm - $space-md) ($space-xl - $space-sm) ($space-2xl - $space-md) $space-xl;
+  }
+
+  .sub-pop-nav {
+    top: 0;
+    left: $space-sm;
+    right: 0;
+  }
+
+  .sub-pop-head {
+    margin-bottom: $space-3xl;
+  }
+
+  .sub-pop-desc {
+    @include label-default;
+  }
+
+  .sub-plan {
+    padding: $space-lg $space-xl;
+  }
+
+  .sub-benefit-title {
+    margin: $space-2xl 0 $space-lg;
+  }
+
+  .sub-benefits li {
+    @include body-default;
+  }
+
+  // [수정] 지불 방법 등록: 확인 코드 버튼은 팝업 아래 (휴대폰 안쪽 여백에 맞춤)
+  .sub-pay-footer {
+    padding: $space-md $space-xl $space-lg;
+
+    .sub-btn {
+      width: 100%; // 휴대폰: 폭 가득
+    }
+  }
+
+  .sub-pop--payment .sub-pop-head {
+    margin-bottom: $space-2xl;
+  }
+
+  .sub-section+.sub-section {
+    margin-top: $space-2xl;
+  }
+
+  .sub-note {
+    margin-top: $space-2xl;
+  }
+
+  // 구독 확인 · 완료
+  .sub-confirm-card {
+    padding: $space-xl $space-xl $space-lg;
+  }
+}
+
+// =====================================================================
+// [추가] 전체 보기 장르별 포스터 — 휴대폰 (숏폼 카드 휴대폰 폭 160 정도 · 한 줄 2개)
+// - member.scss 가 이 파일보다 나중에 불러와지므로 클래스 두 번으로 우선순위를 높임
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home.member-browse {
+    .member-browse-genres.member-browse-genres {
+      gap: $space-2xl;
+    }
+
+    .member-browse-genre-title.member-browse-genre-title {
+      @include body-large-b;
+      margin-bottom: $space-md;
+    }
+
+    .member-browse-posters.member-browse-posters {
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+      gap: $space-lg $space-md;
+    }
+
+    .member-browse-poster-title.member-browse-poster-title {
+      @include caption-default-b;
+    }
+  }
+}
+
+// =====================================================================
+// [수정] 하단 무료 체험 배너 — 휴대폰 (LIVE 배너는 위 .is-live 규칙 그대로)
+// - 왼쪽은 타이틀만 (서브 텍스트 숨김) · 타이틀은 잘리지 않게 두 줄까지 · 오른쪽 버튼 강조
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .promo-banner:not(.is-live) {
+
+    // 타이틀이 두 줄로 들어가도록 버튼과의 사이를 좁힘
+    .promo-banner-inner {
+      gap: $space-md;
+    }
+
+    .promo-banner-text {
+      flex: 1 1 auto;
+    }
+
+    .promo-banner-desc {
+      display: none;
+    }
+
+    .promo-banner-title {
+      @include heading-h4-b;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      word-break: keep-all; // "1주일" 처럼 단어 중간에서 줄이 바뀌지 않게
+    }
+  }
+}
+
+// =====================================================================
+// [수정] 나의 목록 (휴대폰 세로 목록) — 박스 폭을 섹션 이너 폭에 맞춤
+// - 예전: 카드 최대 340 → 화면이 넓으면 오른쪽이 비고 아래 섹션 콘텐츠와 끝선이 안 맞음
+// - 이너 좌우 여백(20) 안을 꽉 채움 → 제목 줄 [전체 보기] 끝 · 아래 섹션 콘텐츠와 같은 폭 · 어떤 폭에서도 가운데
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home .member-wishlist.member-wishlist {
+
+    // [수정] 카드는 지금 크기 그대로 화면 가운데로 (좌우 여백 같게)
+    // - 휴대폰 목록은 슬라이드가 아니라 이너 좌우 여백을 같게 (예전: 오른쪽 0 → 카드가 왼쪽으로 치우침)
+    .inner {
+      padding-right: $mobile-edge;
+    }
+
+    .member-head {
+      margin-right: 0;
+    }
+
+    .member-wl-list {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      align-items: center;
+
+      li {
+        width: calc(100% - 1.25rem); // 지금 카드 폭 (화면 390 기준 약 330) · 좌우 같은 여백으로 가운데
+      }
+    }
+
+    // [수정] 마우스를 올리면 오른쪽에 어두운 덩어리가 생기던 문제
+    // - 원인: 카드의 배경 흐림(backdrop-filter) 위에서 [+] 버튼 · 카드 배경색이 바뀌는 효과가 겹치면
+    //   브라우저가 흐림을 다시 그리며 버튼 주변만 따로 어둡게 그림
+    // - 휴대폰 카드는 흐림 없이 반투명 배경만 · 카드 전체를 한 층으로 그림 · 마우스 효과는 마우스가 있는 기기에서만
+    .member-wl-card {
+      width: 100%;
+      max-width: none;
+      box-sizing: border-box;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      isolation: isolate;
+      transition: none;
+
+      &:hover {
+        background-color: $sport-opacity-b;
+      }
+    }
+
+    // [+] 버튼: 마우스를 올려도 배경 덩어리 없이 아이콘만 살짝 흐려짐
+    .member-wl-add {
+      background: transparent;
+      transition: opacity 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        background: transparent;
+        opacity: 0.7;
+      }
+    }
+  }
+}
+
+// =====================================================================
+// [수정] 관심 구단 전체 페이지 — 휴대폰: 긴 가로 상자 → 정사각 카드 2열 (SportTeamsPage.jsx · SportTeamCard.jsx)
+// - 배경: 구단 대표색(--team-color) · 글자 · 별: 대표색 위에서 잘 보이는 색(--team-ink · 밝은 색이면 검정)
+// - 왼쪽 위 팔로우 별 · 가운데 엠블럼 · 아래 구단 이름(굵게) · 전체 이름은 숨김
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .sport-teams-page .sport-team-list.sport-team-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-md;
+  }
+
+  .sport-teams-page .sport-team-card.sport-team-card {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: $space-md;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: $space-xl $space-md $space-lg;
+    border-width: 0.125rem;
+    border-radius: $radius-card;
+    background-color: var(--team-color, #{$bg-surface-raised});
+    color: var(--team-ink, #{$light-color-0});
+
+    &:hover {
+      background-color: var(--team-color, #{$bg-surface-hover});
+      filter: brightness(1.05);
+    }
+
+    &.on {
+      border-color: var(--team-ink, #{$light-color-0});
+    }
+
+    .sport-team-logo {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+    }
+
+    .sport-team-info {
+      flex: 0 0 auto;
+      width: 100%;
+      align-items: center;
+      text-align: center;
+    }
+
+    .sport-team-name {
+      @include heading-h4-b;
+      max-width: 100%;
+      color: var(--team-ink, #{$light-color-0});
+    }
+
+    .sport-team-meta {
+      display: none;
+    }
+
+    // 팔로우 별: 왼쪽 위
+    .sport-team-add {
+      position: absolute;
+      top: $space-sm;
+      left: $space-sm;
+      width: 2.25rem;
+      height: 2.25rem;
+      color: var(--team-ink, #{$light-color-0});
+    }
+  }
+}
+
+// [수정] 관심 구단 전체 페이지 — 휴대폰: 한 줄 4팀 (정사각 카드 크기 줄임 · 디자인은 위 규칙 그대로)
+@media (max-width: $breakpoint-mobile) {
+  .sport-teams-page .sport-team-list.sport-team-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $space-sm;
+  }
+
+  .sport-teams-page .sport-team-card.sport-team-card {
+    gap: 0.375rem;
+    padding: $space-lg $space-xs $space-sm;
+    border-radius: $radius-card-sm;
+
+    .sport-team-logo {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .sport-team-name {
+      @include caption-default-b;
+    }
+
+    .sport-team-add {
+      top: 0.125rem;
+      left: 0.125rem;
+      width: 1.5rem;
+      height: 1.5rem;
+
+      svg {
+        width: 0.875rem;
+        height: 0.875rem;
+      }
+    }
+  }
+}
+
+// =====================================================================
+// [수정] 관심 구단 전체 페이지 — 휴대폰: "← 스포츠 홈" 을 그라데이션 띠 아래 · 탭 위 왼쪽으로
+// - PC · 태블릿은 예전처럼 띠 안 위 (.is-top) · 휴대폰만 띠 아래 버튼(.is-below)
+// =====================================================================
+.sport-teams-page .sport-teams-back.is-below {
+  display: none;
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .sport-teams-page {
+    .sport-teams-back.is-top {
+      display: none;
+    }
+
+    .sport-teams-back.is-below {
+      display: inline-block;
+      margin: 0 0 $space-lg;
+      color: $light-color-0;
+    }
+  }
+}
+
+// =====================================================================
+// [수정] 하단 LIVE 배너 — 휴대폰: 서브 문구 없앰 · "LIVE" 는 위 줄 · "내슈빌 3 : 3 토론토" 는 아래 줄
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .promo-banner.is-live {
+    .promo-banner-desc {
+      display: none;
+    }
+
+    .live-title.live-title {
+      flex-wrap: wrap;
+      row-gap: $space-xs;
+      white-space: normal;
+    }
+
+    .live-badge {
+      flex: 0 0 100%;
+    }
+  }
+}
+
+// [수정] 나의 목록 (휴대폰) — 카드 목록을 화면 가운데로
+// - 이너 좌우 여백을 같게(20 · 20) 두고 목록은 가운데 정렬 → 제목 줄 [전체 보기] 끝선과도 같음
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home .member-wishlist.member-wishlist {
+    .inner {
+      padding-left: $mobile-edge;
+      padding-right: $mobile-edge;
+    }
+
+    .member-head,
+    .member-wl-list {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .member-wl-list {
+      width: 100%;
+      padding: 0;
+    }
+  }
+}
+
+// =====================================================================
+// [수정] 작품 상세 정보 바 글자 위계 (휴대폰) — 장르 · 시즌 줄은 한 단계 죽이고 줄거리는 덜 밝게 · 작게
+// - 장르 · 연도 · 시즌: Caption/default (11) · Light/500
+// - 줄거리: Label/default (12) · Light/100
+// =====================================================================
+@media (max-width: $breakpoint-mobile) {
+  .movie-detail-page.movie-detail-page .player-box {
+    .genres.genres {
+      @include caption-default;
+      color: $light-color-500;
+    }
+
+    .overview.overview {
+      @include label-default;
+      color: $light-color-100;
+    }
+  }
+}
+
+// [추가] 휴대폰 공개예정 포스터 아래: "N월 공개예정"(표기) + 종 버튼(알림) — ShowcaseCard.jsx
+@media (max-width: $breakpoint-mobile) {
+  :is(main, div).member-home .member-sc-poster-actions .member-sc-alarm {
+    width: 1.5625rem;
+    height: 1.5625rem;
+
+    .member-sc-bell {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+}
+
+
+// =====================================================================
+// [수정] 공개예정 "N월 공개예정" 표기와 종(알림) 버튼 사이가 너무 멀던 문제
+// - 표기 상자 폭을 고정(105 · 155)에서 글자 길이에 맞춤 → 종 버튼이 바로 옆 (사이 6)
+// - 휴대폰 · 태블릿 공통 · 전체 보기 격자(종만 보이는 칸)는 그대로
+// =====================================================================
+@media (max-width: $breakpoint-tablet) {
+  :is(main, div).member-home:not(.member-browse) .member-sc-slot--soon .member-sc-poster-actions {
+    justify-content: center;
+    align-items: center;
+    gap: 0.175rem;
+
+    .member-sc-month {
+      width: auto;
+      min-width: 0;
+    }
+
+    .member-sc-alarm {
+      flex-shrink: 0;
+      margin: 0;
+    }
+  }
+}

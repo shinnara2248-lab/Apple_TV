@@ -1,0 +1,3584 @@
+@use "./variables" as *;
+@use "sass:meta";
+@use "sass:list";
+@use "sass:string";
+@use "sass:map";
+@use "sass:math";
+
+// [추가] TV 화면 좌우 여백 (예전 80 → 120) — 제목 · 카드 줄 · 헤더 로고 시작선 통일 · 너무 꽉 차 보이지 않게
+$tv-pad-x: 7.5rem;
+
+// =====================================================================
+// [추가] TV 디자인 글자 위계 — 태블릿 · 휴대폰(눕혀서 보기)만 한두 단계 큰 글자 변수로 (PC 는 그대로)
+// - TV 화면은 1920 기준으로 그린 뒤 창 크기에 맞춰 통째로 줄여서(scale) 보여 줌
+//   → 태블릿 · 휴대폰에서는 글자가 너무 작아져 읽기 어려움
+// - @include tv-type(body-default) = PC 는 body-default 그대로 · 태블릿 +2단계 · 휴대폰 +3단계 큰 변수
+//   (단계: _variables.scss 글자 변수 크기 순서 · 굵기(-b · -m)는 그대로 · H1(48) 이상 큰 제목은 그대로)
+// - 기기 구분: pages/TvPreview.jsx 가 .tv-preview 에 is-tablet / is-phone 클래스 (터치 기기 + 화면 크기)
+// - TV 화면(.tv-preview-stage) 안에만 적용 · 왼쪽 메뉴(실제 크기)는 그대로
+// =====================================================================
+$tv-type-ladder: (
+  caption-small,
+  caption-default,
+  label-default,
+  body-small,
+  body-default,
+  heading-h5,
+  body-large,
+  heading-h3,
+  heading-h2,
+  display-M,
+  display-l
+);
+$tv-type-alias: (
+  heading-h4: body-large
+); // 같은 크기 변수
+$tv-type-step-tablet: 2;
+$tv-type-step-phone: 3;
+
+@function tv-type-split($name) {
+  @each $suffix in ("-b", "-m") {
+    $len: string.length($name);
+
+    @if $len >2 and string.slice($name, $len - 1)==$suffix {
+      @return (string.slice($name, 1, $len - 2), $suffix);
+    }
+  }
+
+  @return ($name, "");
+}
+
+@function tv-type-bump($name, $steps) {
+  $parts: tv-type-split($name);
+  $base: list.nth($parts, 1);
+  $suffix: list.nth($parts, 2);
+
+  @if map.has-key($tv-type-alias, $base) {
+    $base: map.get($tv-type-alias, $base);
+  }
+
+  $i: list.index($tv-type-ladder, $base);
+
+  @if not $i {
+    @return $name;
+  }
+
+  // 큰 제목 · TV 전용 변수는 그대로
+  $next: list.nth($tv-type-ladder, math.min($i + $steps, list.length($tv-type-ladder)));
+  $candidate: "#{$next}#{$suffix}";
+
+  @if meta.mixin-exists($candidate) {
+    @return $candidate;
+  }
+
+  @if $suffix =="-m" and meta.mixin-exists("#{$next}-b") {
+    @return "#{$next}";
+  }
+
+  @return "#{$next}";
+}
+
+// 단계별 글자 크기 · 줄 높이 (_variables.scss 글자 변수와 같은 값)
+$tv-type-sizes: (
+  caption-small: (0.5625rem, normal),
+  caption-default: (0.6875rem, 0.8125rem),
+  label-default: (0.75rem, 1rem),
+  body-small: (0.8125rem, 1.125rem),
+  body-default: (0.9375rem, 1.25rem),
+  heading-h5: (1rem, 1.3125rem),
+  body-large: (1.0625rem, 1.375rem),
+  heading-h3: (1.25rem, 1.5625rem),
+  heading-h2: (1.375rem, 1.75rem),
+  display-M: (1.65rem, 2.125rem),
+  display-l: (2.125rem, 2.5625rem),
+);
+
+// [수정] TV 글자 축소 — 섹션 제목(행 제목)만 빼고 TV 화면 안 글자 전부
+// - 60% 는 너무 작아서 80% 로 · 아무리 작아도 16px($tv-type-min) 아래로는 안 내려감
+// - 태블릿 · 휴대폰(is-tablet · is-phone): 줄이지 않음($tv-type-scale-touch: 1) → 원래 큰 글자 그대로
+//   (TV 화면을 통째로 줄여 보여 주는 기기라 더 줄이면 작게 느껴짐)
+// - 줄 높이도 같은 비율 · 굵기 · 색은 원래 변수 그대로
+// - 섹션 제목: tv-type($name, $scale: false) (.tv-sport-title · .tv-team-row-title · .tv-end-row-title)
+// - 크기 조절은 아래 세 값만 바꾸면 됨 (1 = 원래 크기)
+$tv-type-scale: 0.8; // TV · PC
+$tv-type-scale-touch: 1; // 태블릿 · 휴대폰
+$tv-type-min: 1rem; // 최소 16px
+
+// _variables.scss 글자 변수와 같은 값 (굵게(-b)만 크기가 다른 변수는 따로)
+// [수정] 올려 주신 _variables.scss 값에 맞춤 (display-M 1.65 · heading-h2-b 1.2/1.55 · heading-h3 1.25/1.5625)
+// - _variables.scss 글자 크기를 바꾸면 여기도 같이 바꿔 주세요 (Sass 는 믹스인 안 값을 읽을 수 없음)
+$tv-type-real-sizes: (
+  display-xl: (4rem, 6rem),
+  display-xl-b: (3.75rem, 6rem),
+  display-TV-b: (2.2rem, 5rem),
+  display-l: (2.125rem, 2.5625rem),
+  display-M: (1.75rem, 2.125rem),
+  heading-h1: (3rem, 3.5rem),
+  heading-h2: (1.2rem, 1.5rem),
+  heading-h2-b: (1.2rem, 1.55rem),
+  heading-h3: (1.25rem, 1.5625rem),
+  heading-h4: (1.0625rem, 1.375rem),
+  heading-h5: (1rem, 1.3125rem),
+  body-large: (1.0625rem, 1.375rem),
+  body-default: (0.9375rem, 1.25rem),
+  body-small: (0.8125rem, 1.125rem),
+  label-default: (0.75rem, 1rem),
+  caption-default: (0.6875rem, 0.8125rem),
+  caption-small: (0.5625rem, normal),
+);
+
+@function tv-type-lookup($name) {
+  @if map.has-key($tv-type-real-sizes, $name) {
+    @return map.get($tv-type-real-sizes, $name);
+  }
+
+  $base: list.nth(tv-type-split($name), 1);
+
+  @if map.has-key($tv-type-real-sizes, $base) {
+    @return map.get($tv-type-real-sizes, $base);
+  }
+
+  @return map.get($tv-type-sizes, $base);
+}
+
+@mixin tv-type-scaled($name, $k: $tv-type-scale) {
+  $v: tv-type-lookup($name);
+  $fs: list.nth($v, 1);
+  $lh: list.nth($v, 2);
+  $next: math.max($fs * $k, math.min($fs, $tv-type-min)); // 원래 16 보다 작던 글자는 원래 크기보다 키우지 않음
+  font-size: $next;
+
+  @if $lh !=normal {
+    line-height: $lh * math.div($next, $fs);
+  }
+}
+
+@mixin tv-type-size($name, $scale: false) {
+  @if $scale {
+    @include tv-type-scaled($name);
+  }
+
+  @else {
+    $base: list.nth(tv-type-split($name), 1);
+    $v: map.get($tv-type-sizes, $base);
+    font-size: list.nth($v, 1);
+    line-height: list.nth($v, 2);
+  }
+}
+
+// [수정] TV 글자 — 3m 거리 가이드 (1920 기준 · 실제 TV 에서 검증 필요)
+// - 예전 60% 축소 규칙은 뺌
+// - 대표 · 상세 제목 48~64 · 섹션 제목 32~36 · 카드 제목 · 본문 · 버튼 24~28 · 연도 · 등급 · 시간 20~24
+// - 그래서 TV 화면 안에서는 20 보다 작은 글자 변수를 쓰지 않음 → Heading/h3(20) 으로 올림 (굵기 -b 는 그대로)
+// - 카드 제목(tv-card-title 32) → Display/M(28) · Medium
+// - tv-type($name, false): 바꾸지 않고 그 변수 그대로 (왼쪽 메뉴처럼 TV 화면 밖 · 이미 가이드 크기로 고른 변수)
+// [수정] 글자가 너무 커서 한 단계씩 낮춤 — 섹션 · 대표 · 상세 제목(display-l 이상 · heading-h1)은 그대로
+// - 본문 · 설명 · 빈 화면 문구(display-M 28) → Heading/h2 22 · 카드 제목 → Heading/h2 22 (Medium)
+// - 20 이하 글자: 16 보다 작은 것만 Heading/h5 16 으로 올림 (17 · 20 은 원래 변수 그대로)
+$tv-type-shrink: (
+  tv-card-title: heading-h2,
+  display-M: heading-h2,
+  body-default: heading-h5,
+  body-small: heading-h5,
+  label-default: heading-h5,
+  caption-default: heading-h5,
+  caption-small: heading-h5,
+);
+
+@function tv-type-shrunk($name) {
+  $parts: tv-type-split($name);
+  $base: list.nth($parts, 1);
+  $suffix: list.nth($parts, 2);
+
+  @if not map.has-key($tv-type-shrink, $base) {
+    @return $name;
+  }
+
+  $next: map.get($tv-type-shrink, $base);
+
+  @if meta.mixin-exists("#{$next}#{$suffix}") {
+    @return "#{$next}#{$suffix}";
+  }
+
+  @if $suffix =="-m" and meta.mixin-exists("#{$next}-b") {
+    @return "#{$next}";
+  }
+
+  @return $next;
+}
+
+@mixin tv-type($name, $shrink: true, $scale: true) {
+  $source: $name;
+
+  @if $shrink {
+    $name: tv-type-shrunk($name);
+  }
+
+  @include meta.apply(meta.get-mixin($name));
+
+  // [수정] 80% 축소 (섹션 제목 제외)
+  @if $scale {
+    @include tv-type-scaled($name);
+  }
+
+  // 카드 제목(tv-card-title)은 Medium 굵기 그대로
+  @if $shrink and $source =="tv-card-title" {
+    font-weight: $font-weight-medium;
+  }
+
+  $tablet: tv-type-bump($name, $tv-type-step-tablet);
+  $phone: tv-type-bump($name, $tv-type-step-phone);
+
+  // [추가] 축소하는 글자: 태블릿 · 휴대폰은 항상 따로 크기를 적음 (PC 축소 크기를 물려받지 않게)
+  @if $scale {
+    :where(.tv-preview.is-tablet .tv-preview-stage) & {
+      @include tv-type-scaled($tablet, $tv-type-scale-touch);
+    }
+
+    :where(.tv-preview.is-phone .tv-preview-stage) & {
+      @include tv-type-scaled($phone, $tv-type-scale-touch);
+    }
+  }
+
+  // 줄이지 않는 글자(섹션 제목): 큰 변수의 글자 크기 · 줄 높이만 (굵기 · 색 등 원래 규칙은 그대로)
+  @if not $scale and $tablet !=$name {
+    :where(.tv-preview.is-tablet .tv-preview-stage) & {
+      @include tv-type-size($tablet);
+    }
+  }
+
+  @if not $scale and $phone !=$name {
+    :where(.tv-preview.is-phone .tv-preview-stage) & {
+      @include tv-type-size($phone);
+    }
+  }
+}
+
+
+// =====================================================================
+// TV 디자인 (1920 × 1080) — 시안: 재생 오류 안내 · 이용 안내 · Apple 계정 로그인 · 계정 정보 입력
+// - 웹(App.scss · mobile.scss)과 따로 관리하는 TV 전용 스타일
+// - 모든 화면은 .tv-screen 안에서만 적용 (다른 화면에 영향 없음)
+// - 색 · 버튼 토큰은 _variables.scss 의 "TV 1920 × 1080 — 컴포넌트 토큰"
+//
+// 화면 구조 예시 (JSX 를 만들 때 이 클래스 이름을 그대로 사용)
+//
+//   <main class="tv-screen tv-error">                      재생 오류 안내 (가운데 정렬)
+//     <h1 class="tv-title">영상을 재생할 수 없습니다</h1>
+//     <p class="tv-desc">네트워크 연결을 확인한 후 다시 시도해주세요.</p>
+//     <div class="tv-actions tv-actions--column">
+//       <button class="tv-btn tv-btn--primary">다시 시도</button>
+//       <button class="tv-btn tv-btn--secondary">닫기</button>
+//     </div>
+//   </main>
+//
+//   <main class="tv-screen tv-terms">                      이용 안내 (제목 위 · 버튼 아래)
+//     <h1 class="tv-title tv-title--xl">Apple TV 이용 안내</h1>
+//     <p class="tv-desc">Apple TV에서 콘텐츠를 시청하려면 …</p>
+//     <div class="tv-actions">
+//       <button class="tv-btn tv-btn--primary">동의</button>
+//       <button class="tv-btn tv-btn--secondary">취소</button>
+//     </div>
+//   </main>
+//
+//   <main class="tv-screen tv-keyboard">                   Apple 계정 로그인 · 계정 정보 입력
+//     <h1 class="tv-title tv-title--xl">Apple 계정으로 로그인</h1>
+//     <p class="tv-desc">사용 중인 Apple 계정의 암호를 입력하세요.<br />계정 정보는 안전하게 보호됩니다.</p>
+//     <p class="tv-guide">리모컨의 마이크 버튼을 길게 눌러 검색</p>
+//     <div class="tv-keys">
+//       <div class="tv-key-row">
+//         <button class="tv-key-space">공백</button>
+//         <button class="tv-key">a</button> … <button class="tv-key">z</button>
+//         <button class="tv-key tv-key--delete" aria-label="지우기"><img src="/icons/tv/tv-delet-btn.svg" alt="" /></button>
+//       </div>
+//       <div class="tv-key-row"> <button class="tv-key">1</button> … </div>
+//     </div>
+//     <div class="tv-key-modes">                           3칸 (ABC · abc · #+-) / 4칸이면 tv-key-modes--4
+//       <button class="tv-key-mode is-active">ABC</button> …
+//     </div>
+//     <div class="tv-actions">
+//       <button class="tv-btn tv-btn--secondary">취소</button>
+//       <button class="tv-btn tv-btn--secondary">로그인</button>
+//     </div>
+//   </main>
+//
+// - 리모컨으로 고른 버튼: :focus-visible 또는 .is-focused (살짝 커지고 그림자)
+// =====================================================================
+
+// ---------- 화면 공통 ----------
+.tv-screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 $space-5xl;
+  background-color: $bg-page;
+  color: $light-color-0;
+  text-align: center;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button {
+    margin: 0;
+    border: none;
+    font-family: $font-family-base;
+    cursor: pointer;
+  }
+}
+
+// ---------- 제목 · 설명 ----------
+// 기본 제목: Display/L · Light/0 (재생 오류 안내)
+.tv-screen .tv-title {
+  @include tv-type(display-l);
+  margin: 0;
+  padding: 0;
+  color: $light-color-0;
+  word-break: keep-all;
+
+  // 큰 제목: Display/XL · Light/0 (이용 안내 · 로그인 · 계정 정보 입력)
+  &.tv-title--xl {
+    @include tv-type(display-xl);
+    font-weight: 600;
+  }
+}
+
+// 설명: Display/M · Light/0
+.tv-screen .tv-desc {
+  @include tv-type(display-l);
+  max-width: 860px;
+  margin: 0;
+  color: $light-color-300;
+  word-break: keep-all;
+  // [삭제] line-height 2.525rem → 글자 변수 줄 높이 그대로 (TV 글자 60%)
+}
+
+// ---------- 버튼 ----------
+// 글자 Display/L · 모서리 12 · 크기는 화면별로 지정
+.tv-screen .tv-btn {
+  @include tv-type(display-l);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  height: 4.875rem;
+  padding: 0.75rem 0;
+  border-radius: $tv-btn-radius;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+  // 다시 시도 · 동의: 흰 배경 + 어두운 글자
+  &.tv-btn--primary {
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+  }
+
+  // 닫기 · 취소 · 로그인 · 계속: Light/100 40% + 흰 글자
+  &.tv-btn--secondary {
+    background-color: $tv-btn-secondary-bg;
+    color: $tv-btn-secondary-text;
+  }
+
+  // 리모컨 포커스
+  &:focus-visible,
+  &.is-focused {
+    outline: none;
+    transform: scale(1.05);
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+  }
+}
+
+// 버튼 묶음 (기본: 가로 · 가운데)
+.tv-screen .tv-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.75rem;
+
+  .tv-btn {
+    width: 340px; // 시안 340 × 78 (패딩 12 147)
+  }
+
+  // 세로 묶음 (재생 오류 안내)
+  &.tv-actions--column {
+    flex-direction: column;
+    align-items: center;
+    gap: $space-md;
+
+    .tv-btn {
+      width: 500px; // 시안 500 × 72 (패딩 12 172 / 12 219)
+      height: 4.5rem;
+    }
+  }
+}
+
+
+// =====================================================================
+// 1. 재생 오류 안내 — 화면 가운데
+// =====================================================================
+.tv-screen.tv-error {
+  justify-content: center;
+
+  .tv-desc {
+    margin-top: 3.25rem;
+  }
+
+  .tv-actions {
+    margin-top: 5.1875rem;
+  }
+}
+
+
+// =====================================================================
+// 2. 이용 안내 — 제목 · 설명은 위, 버튼은 화면 아래
+// =====================================================================
+.tv-screen.tv-terms {
+  padding-top: 7.375rem;
+  padding-bottom: 9.25rem;
+
+  .tv-desc {
+    margin-top: 3.875rem;
+    max-width: none; // [추가] 860 폭 제한을 풀어서 한 문장이 중간에 또 꺾이지 않게
+
+    // [추가] 안내 문장마다 한 줄씩 끊어서 (TvScreens.jsx 의 <span> 하나 = 한 문장)
+    span {
+      display: block; // [수정] 줄 높이는 글자 변수 그대로 (예전 2.6rem)
+      font-family: "SF Pro", sans-serif;
+    }
+  }
+
+  .tv-actions {
+    margin-top: auto; // 남는 공간만큼 내려서 화면 아래에 붙임
+  }
+}
+
+
+// =====================================================================
+// [추가] 가족 프로필 선택 (아빠 · 엄마 · 아들 · 딸) — PC 로그인과 같은 순서 · 같은 색
+// =====================================================================
+.tv-screen.tv-profiles {
+  justify-content: center;
+
+  .tv-desc {
+    margin-top: 2.25rem;
+  }
+}
+
+.tv-profile-list {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin: 6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tv-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-xl;
+  padding: 0;
+  border: none;
+  background: none;
+  color: $light-color-0;
+  cursor: pointer;
+
+  // 프로필마다 배경색 (PC .auth-profile 과 같음)
+  &--1 .tv-profile-avatar {
+    background-color: $primary-color-500;
+  }
+
+  &--2 .tv-profile-avatar {
+    background-color: $sports-color;
+  }
+
+  &--3 .tv-profile-avatar {
+    background-color: $accent-color;
+  }
+
+  &--4 .tv-profile-avatar {
+    background-color: $success-color;
+  }
+
+  // 리모컨 포커스 · 마우스: 조금 커지고 흰 테두리
+  &:focus-visible,
+  &:hover {
+    outline: none;
+
+    .tv-profile-avatar {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 0.375rem $light-color-0;
+    }
+  }
+
+  // 지금 쓰는 프로필: 이름 굵게
+  &.is-current .tv-profile-name {
+    font-weight: 600;
+  }
+}
+
+.tv-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 9.5rem;
+  border-radius: 50%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  img {
+    display: block;
+    width: 50%;
+    height: 50%;
+  }
+}
+
+.tv-profile-name {
+  @include tv-type(display-l);
+}
+
+
+// =====================================================================
+// 3. Apple 계정 로그인 · 계정 정보 입력 — 리모컨 자판
+// =====================================================================
+.tv-screen.tv-keyboard {
+  padding-top: 7.375rem;
+  padding-bottom: 9.25rem;
+
+  .tv-desc {
+    margin-top: 2.25rem;
+  }
+
+  // 리모컨 안내 박스: 715 × 66 (패딩 12 93) · Display/L · Light/0
+  .tv-guide {
+    @include tv-type(display-l);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 715px;
+    height: 4.125rem;
+    margin: 4.75rem 0 0;
+    padding: 0.75rem 5.8125rem;
+    border-radius: $tv-btn-radius;
+    background-color: $tv-guide-bg;
+    color: $light-color-0;
+    white-space: nowrap;
+  }
+
+  // [추가] 로그인: 아이디 · 비밀번호 칸 — 리모컨 안내 박스와 같은 크기 · 글자 (715 × 66 · Display/L · Light/0)
+  // - 입력 전에는 PC · 모바일 로그인과 같은 지정 계정 안내 (hi1234@naver.com / 123456)
+  // - 고른 칸(자판으로 입력할 칸)은 안쪽 흰 테두리 · 리모컨 포커스는 다른 TV 버튼처럼 흰 배경
+  .tv-fields {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    margin-top: 4.75rem;
+
+    .tv-guide {
+      margin: 0;
+      border: none;
+      cursor: pointer;
+    }
+
+    .tv-field.is-active {
+      box-shadow: inset 0 0 0 0.125rem $light-color-0;
+    }
+
+    .tv-field:focus-visible,
+    .tv-field.is-focused {
+      outline: none;
+      background-color: $tv-btn-primary-bg;
+      color: $tv-btn-primary-text;
+    }
+  }
+
+  // [추가] 로그인 실패 안내: 설명 문구 자리 · 같은 글자 (색만 Light/0 그대로)
+  .tv-desc--alert {
+    white-space: pre-line;
+  }
+
+  // [추가] 계정 정보 입력: 안내 문구는 오류일 때만 보임 (자리는 남겨 두어 아래 자판 위치 고정)
+  .tv-desc--error {
+    visibility: hidden;
+
+    &.is-visible {
+      visibility: visible;
+    }
+  }
+
+  // 자판 (글자 줄 · 숫자 줄)
+  .tv-keys {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-lg;
+    margin-top: 2.75rem;
+  }
+
+  .tv-key-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // 글자 · 숫자 한 칸: 54 × 64 (패딩 포함)
+  .tv-key {
+    @include tv-type(heading-h1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 4rem;
+    padding: 0;
+    border-radius: $radius-xs;
+    background: transparent;
+    color: $light-color-0;
+
+    &:focus-visible,
+    &.is-focused {
+      outline: none;
+      background-color: $tv-btn-primary-bg;
+      color: $tv-btn-primary-text;
+    }
+
+    // 지우기: 아이콘 칸도 54 × 64 (public/icons/tv/tv-delet-btn.svg)
+    &.tv-key--delete {
+      margin-left: 1.25rem;
+
+      img {
+        display: block;
+        width: 52px;
+        height: 2.75rem;
+      }
+
+      &:focus-visible img,
+      &.is-focused img {
+        filter: invert(1);
+      }
+    }
+  }
+
+  // [공백]: 90 × 40 · Heading/h3-B · Dark/900 · 흰 배경
+  .tv-key-space {
+    @include tv-type(heading-h2-b, false); // [수정] 글자 한 단계 낮춤 → Heading/h2-B 22
+    width: 90px;
+    height: 3.2rem;
+    margin-right: 1.75rem;
+    padding: 0;
+    border-radius: $radius-xs;
+    background-color: $tv-key-space-bg;
+    color: $tv-key-space-text;
+  }
+
+  // 자판 모드 (ABC · abc · 123 · #+-): 묶음 432 × 66 · Display/M-B · Light/0 · 사이 선 Dark/900
+  .tv-key-modes {
+    display: flex;
+    width: 432px;
+    height: 4.125rem;
+    margin-top: 1.375rem;
+    border-radius: $tv-btn-radius;
+    overflow: hidden;
+    background-color: $tv-key-mode-bg;
+
+    // 4칸 (계정 정보 입력: ABC · abc · 123 · #+-)
+    &.tv-key-modes--4 {
+      width: 514px;
+    }
+  }
+
+  .tv-key-mode {
+    @include tv-type(display-M-b);
+    flex: 1;
+    padding: 0;
+    background: transparent;
+    color: $light-color-0;
+
+    &+.tv-key-mode {
+      border-left: 0.125rem solid $tv-key-mode-divider;
+    }
+
+    &:focus-visible,
+    &.is-focused {
+      outline: none;
+      background-color: $tv-btn-primary-bg;
+      color: $tv-btn-primary-text;
+    }
+  }
+
+  // 취소 · 로그인 / 계속: 크기 · 글자는 이용 안내 버튼과 같음 (340 × 78)
+  .tv-actions {
+    margin-top: auto;
+  }
+}
+
+
+
+// =====================================================================
+// [추가] TV 디자인 미리보기 페이지 (/tv · pages/TvPreview.jsx)
+// - 왼쪽: 화면 메뉴 (이용 안내 · Apple 계정 로그인 · 홈 · 스포츠 · 웹 화면으로) · 화살표로 닫고 열기
+// - TV 화면은 메뉴를 뺀 나머지를 꽉 채움 (메뉴를 닫으면 창 전체)
+// =====================================================================
+.tv-preview {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0; // [수정] 여백 없이 화면 가득
+  background-color: #000000;
+  color: $light-color-0;
+  overflow: hidden;
+
+  button {
+    font-family: $font-family-base;
+  }
+}
+
+// [수정] 화면 메뉴 — 아래 바 대신 왼쪽 사이드 메뉴 (Apple TV 사이드 메뉴 시안 형태)
+// - 기본 열림 · 왼쪽 위 화살표로 닫기 (public/icons/nav/left-nav.svg)
+// - 닫으면 TV 화면이 창 전체 · 왼쪽 위 화살표로 다시 열기 (right-nav.svg)
+// - 메뉴 폭: 시안 466 / 1920 비율 (창 크기에 맞춰 220 ~ 466px) · TV 화면은 남은 폭에 맞춰 비율 조정
+// - 영상 재생 중에는 메뉴 · 화살표 모두 숨김 (TvPreview.jsx)
+.tv-preview {
+  flex-direction: row;
+}
+
+.tv-side {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: clamp(220px, 24.27vw, 466px);
+  height: 100%;
+  padding: $space-xl $space-lg $space-xl;
+  background-color: $sport-opacity-w; // 시안 Fill: Sports/Opacity-w
+  overflow-y: auto;
+}
+
+// 위쪽: 로고(맨 왼쪽) · 프로필 아이콘 · 닫기 화살표
+.tv-side-head {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  margin-bottom: $space-3xl;
+}
+
+.tv-side-logo {
+  display: block;
+  width: auto;
+  height: 1.5rem;
+  margin-right: auto; // 로고는 맨 왼쪽, 나머지는 오른쪽으로
+  margin-left: 12px;
+}
+
+// 프로필 아이콘 (헤더와 같은 ProfileAvatar) — 로그인 전에는 눌러서 TV 로그인 화면으로
+.tv-side-profile {
+  flex-shrink: 0;
+  display: block;
+  width: 40px;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: transparent;
+
+  &:is(button) {
+    cursor: pointer;
+  }
+
+  &:is(button):focus-visible {
+    outline: 0.1875rem solid $tv-btn-primary-bg;
+    outline-offset: 0.125rem;
+  }
+}
+
+// 닫기 · 열기 화살표 (아이콘 51 × 51 · 파일 그대로)
+.tv-side-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: $radius-xs;
+  background: transparent;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 40px;
+    height: 2.5rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background-color: $dark-color-300;
+  }
+
+  // 메뉴가 닫혔을 때: TV 화면 위 왼쪽 위에 떠 있음
+  &.tv-side-open {
+    position: absolute;
+    top: $space-lg;
+    left: $space-lg;
+    z-index: 5;
+    background-color: rgba(0, 0, 0, 0.55);
+  }
+}
+
+// [추가] 검색창 — 시안: 회색 둥근 칸 · 왼쪽 검색 아이콘(public/icons/search.svg) · "Search"
+// - 배경: TV 보조 버튼 색 (Light/100 · 40%) · 글자: 메뉴와 같은 17 / 19 · Text/Primary
+// - 아이콘 색: Light/0 흰색 (아이콘 파일 모양을 mask 로 사용)
+.tv-side-search {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  height: 3.25rem;
+  margin-bottom: $space-3xl;
+  padding: 0 $space-lg;
+  border-radius: $tv-btn-radius;
+  background-color: $tv-btn-secondary-bg;
+  cursor: text;
+
+  &:focus-within {
+    box-shadow: inset 0 0 0 0.125rem $light-color-0;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: $text-primary;
+    font-family: $font-family-base;
+    font-size: 1.0625rem;
+    font-weight: $font-weight-regular;
+    line-height: 1.1875rem;
+    letter-spacing: -0.025rem;
+
+    &::placeholder {
+      color: $text-primary;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+}
+
+.tv-side-search-icon {
+  flex-shrink: 0;
+  width: 1rem; // [수정] 22 → 16 (너무 커 보여서)
+  height: 1rem;
+  background-color: $light-color-0; // [수정] 흰색
+  -webkit-mask: url("/icons/search.svg") center / contain no-repeat;
+  mask: url("/icons/search.svg") center / contain no-repeat;
+}
+
+.tv-side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+// 메뉴 글자
+.tv-side-item {
+  @include heading-h4;
+  display: flex;
+  align-items: center;
+  gap: $space-xl;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 $space-md;
+  border: none;
+  border-radius: $radius-xs;
+  background: transparent;
+  color: $text-primary;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $dark-color-400;
+  }
+
+  // 지금 보고 있는 화면
+  &.is-active {
+    background-color: $dark-color-300;
+  }
+
+  // 리모컨 포커스: TV 버튼과 같은 흰 배경
+  &:focus-visible {
+    outline: none;
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+  }
+
+  .tv-side-label {
+    @include heading-h4;
+  }
+
+
+}
+
+// 메뉴 아이콘 칸 (30 × 28 · 아이콘 파일 그대로 · 가운데 정렬)
+.tv-side-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 1.75rem;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+// [추가] 로그인 전: 프로필 자리에 "로그인" 글자 버튼 (메뉴 글자와 같은 17 / 19)
+.tv-side-login {
+  flex-shrink: 0;
+  height: 2.15rem;
+  padding: 0 $space-lg;
+  margin-bottom: $space-md;
+  border: none;
+  border-radius: 62.4375rem;
+  background-color: $tv-btn-secondary-bg;
+  color: $text-primary;
+  font-family: $font-family-base;
+  font-size: 1.0625rem;
+  font-weight: $font-weight-regular;
+  line-height: 1.1875rem;
+  letter-spacing: -0.025rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $dark-color-200;
+  }
+
+  &:focus-visible {
+    outline: none;
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+  }
+}
+
+// [추가] 로그아웃 — 설정 묶음 맨 아래 (아이콘 없이 · 다른 메뉴 글자와 줄 맞춤)
+.tv-side-logout {
+  padding-left: calc(#{$space-md} + 1.875rem + #{$space-lg}); // 아이콘 칸만큼 들여서 글자 줄 맞춤
+}
+
+// [수정] AI 아이콘 — 공용 AI 아이콘으로 교체 (components/ai/AiLogo.jsx · AiLogo.scss)
+// - 원본: components/ai/assets/ai-logo.svg · 그라데이션 색이 흐르며 바깥 보라 빛이 숨 쉬듯 빛남
+// - 예전 별 모양 mask(public/icons/tv/tv-ai-icon.svg) · tv-ai-flow · tv-ai-glow 는 뺌
+
+// [추가] 관심구단 — 메인 메뉴 아래 팔로우한 팀 이름
+// - 별 아이콘: public/icons/tv/tv-star-icon.svg 모양 · 색 Primary/500 (mask)
+.tv-side-star-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 28px;
+  height: 1.75rem;
+  background-color: $primary-color-500;
+  -webkit-mask: url("/icons/tv/tv-star-icon.svg") center / contain no-repeat;
+  mask: url("/icons/tv/tv-star-icon.svg") center / contain no-repeat;
+}
+
+// [추가] 보관함 메뉴 아이콘 — public/icons/heart-icon.svg 모양 · 다른 메뉴 아이콘과 같은 Primary/500
+.tv-side-heart-icon {
+  display: block;
+  width: 26px;
+  height: 1.625rem;
+  background-color: $primary-color-500;
+  -webkit-mask: url("/icons/heart-icon.svg") center / contain no-repeat;
+  mask: url("/icons/heart-icon.svg") center / contain no-repeat;
+}
+
+// [추가] 메뉴 묶음 (시안: Library · Apps) — 제목 Heading/h2-B · Light/0 + 오른쪽 접기 화살표
+.tv-side-group {
+  margin-top: 3rem;
+}
+
+.tv-side-group-head {
+  @include tv-type(heading-h2-b, false); // 왼쪽 메뉴(TV 화면 밖)는 원래 크기
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 $space-md;
+  border: none;
+  border-radius: $radius-xs;
+  background: transparent;
+  color: $light-color-0;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $dark-color-400;
+  }
+
+  &:focus-visible {
+    outline: none;
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+
+    .tv-side-group-arrow {
+      background-color: $tv-btn-primary-text;
+    }
+  }
+}
+
+// 화살표: public/icons/nav/left-nav.svg 모양 (흰색) · 펼침 ↓ / 접힘 →
+.tv-side-group-arrow {
+  flex-shrink: 0;
+  width: 24px;
+  height: 1.5rem;
+  background-color: $light-color-0;
+  -webkit-mask: url("/icons/nav/left-nav.svg") center / contain no-repeat;
+  mask: url("/icons/nav/left-nav.svg") center / contain no-repeat;
+  transform: rotate(180deg);
+  transition: transform 0.2s ease;
+
+  .tv-side-group.is-open & {
+    transform: rotate(-90deg);
+  }
+}
+
+.tv-side-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  margin-top: $space-lg;
+}
+
+
+// 리모컨 안내 — 메뉴 맨 아래
+.tv-side-guide {
+  @include tv-type(body-small-b, false); // 왼쪽 메뉴(TV 화면 밖)는 원래 크기
+  margin: auto 0 0;
+  padding-top: $space-xl;
+  color: $light-color-0;
+
+  span {
+    @include tv-type(body-small, false);
+    display: block;
+    margin-top: $space-xs;
+    color: $text-tertiary;
+  }
+}
+
+// [수정] TV 화면이 창 전체를 꽉 채움 (테두리 · 모서리 · 바깥 여백 없음)
+// - 가로: 1920 을 창 폭에 맞춰 비율대로 줄임 (TvPreview.jsx 의 scale)
+// - 세로: 창 높이만큼 (TvPreview.jsx 가 1920 기준 높이를 계산해 넣음)
+.tv-preview-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tv-preview-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: $tv-screen-width;
+  height: $tv-screen-height; // JSX 에서 창 높이에 맞게 덮어씀
+  transform-origin: top left;
+
+  // 미리보기 안에서는 TV 화면 = 무대 크기 (화면 높이 100vh 대신)
+  .tv-screen {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  // 마우스로 볼 때도 리모컨 포커스와 같은 모양
+  .tv-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+  }
+
+  .tv-key:hover,
+  .tv-key-mode:hover {
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+  }
+
+  .tv-key.tv-key--delete:hover img {
+    filter: invert(1);
+  }
+}
+
+
+
+// =====================================================================
+// [추가] TV 스포츠 화면 (components/tv/TvSportHome.jsx) — 시안: 03 · 스포츠 · 하이라이트
+// - 헤더 높이 157 · 로고 68 × 56
+// - 메뉴 바 632 × 68 · Dark/Black · 배경 흐림 30 / 메뉴 글자 Display/M-B · Light/0
+//   · 선택(스포츠) 197 × 56 · 모서리 28 · Dark/200
+// - 섹션 제목 Display/L-B · Light/0
+// - 카드: 포커스 있는 줄 560 × 315 / 나머지 줄 410 × 230 · 모서리 30 · 카드 사이 40
+// - 카드 제목 SF Pro Medium 32 / 46 · 자간 0% · 카드와 제목 사이 12
+// =====================================================================
+.tv-screen.tv-sport {
+  position: relative;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  background-color: #000000;
+  text-align: left;
+
+  // 경기장 배경 — 시안 Fill: 아래 이미지 58% · 위 #000000 80%
+  // - 이미지 경로는 TvSportHome.jsx 에서 --tv-sport-bg 로 넘김 (data/tvSportData.js)
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    background: var(--tv-sport-bg) center / cover no-repeat;
+    opacity: 0.58;
+  }
+
+  &::after {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+
+  >* {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ---------- 헤더 ----------
+.tv-sport .tv-header {
+  position: relative;
+  flex-shrink: 0;
+  height: 9.8125rem;
+}
+
+.tv-sport .tv-header-logo {
+  position: absolute;
+  top: 2.75rem;
+  left: $tv-pad-x;
+  width: 68px;
+  height: 3.5rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.tv-sport .tv-header-nav {
+  position: absolute;
+  top: 2.375rem;
+  left: calc(50% - 18.5rem); // 1920 기준 664 (가운데에서 296 왼쪽) · 화면이 넓어져도 같은 자리
+  display: flex;
+  align-items: center;
+  width: 600px;
+  height: 4rem;
+  padding: 0.375rem;
+  border-radius: 2.125rem;
+  background-color: $tv-header-bg;
+  backdrop-filter: blur(1.875rem);
+  -webkit-backdrop-filter: blur(1.875rem);
+}
+
+.tv-sport .tv-header-tab {
+  @include tv-type(display-l);
+  flex: 1;
+  height: 3.5rem;
+  padding: 0;
+  border-radius: 1.75rem;
+  background: transparent;
+  color: $light-color-0;
+  transition: background-color 0.2s ease;
+
+  // 선택된 메뉴: 197 × 56 · Dark/200
+  &.is-active {
+    flex: 0 0 197px;
+    background-color: $tv-header-tab-active-bg;
+  }
+
+  &:focus-visible,
+  &:hover {
+    outline: none;
+    background-color: rgba($light-color-0, 0.2);
+  }
+}
+
+// ---------- 섹션 ----------
+.tv-sport-body {
+  flex: 1;
+  min-height: 0;
+  padding-top: 4.5rem;
+  overflow: hidden;
+}
+
+// 줄 사이 64 = 52 + 카드 줄 아래 여백 12
+.tv-sport-row+.tv-sport-row {
+  margin-top: 3.25rem;
+}
+
+.tv-sport-title {
+  @include tv-type(display-TV-b, $scale: false); // [수정] 섹션 제목은 60% 축소에서 제외
+  margin: 0 0 0.8125rem; // 25 = 13 + 카드 줄 위 여백 12
+  padding: 0 $tv-pad-x;
+  color: $light-color-0;
+  font-weight: 600;
+}
+
+// 카드 줄: 왼쪽 80 에서 시작해 오른쪽 화면 끝에서 잘림 (리모컨 이동 시 옆으로 밀림)
+// - 위아래 12 여백: 포커스 카드가 커져도(4%) 잘리지 않게
+.tv-sport-track {
+  display: flex;
+  gap: 2.5rem;
+  padding: 0.75rem $tv-pad-x;
+  overflow: hidden;
+  scroll-padding: 0 $tv-pad-x;
+}
+
+.tv-sport-card {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 410px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  transition: width 0.3s ease;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.tv-sport-thumb {
+  display: block;
+  width: 100%;
+  height: 14.375rem;
+  border-radius: $tv-card-radius;
+  overflow: hidden;
+  background-color: $dark-color-400;
+  transition: height 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.tv-sport-card-title {
+  @include tv-type(heading-h2, false); // [수정] 카드 제목 한 단계 낮춤 → Heading/h2 22
+  font-weight: $font-weight-medium;
+  max-width: 100%;
+  color: $tv-card-title-color;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// 포커스 있는 줄: 카드 560 × 315
+.tv-sport-row.is-active {
+  .tv-sport-card {
+    width: 560px;
+  }
+
+  .tv-sport-thumb {
+    height: 19.6875rem;
+  }
+}
+
+// 리모컨으로 고른 카드: 살짝 커지고 그림자 · 제목 밝게
+.tv-sport-card:focus-visible,
+.tv-sport-card:hover {
+  .tv-sport-thumb {
+    transform: scale(1.04);
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.6);
+  }
+
+  .tv-sport-card-title {
+    color: $light-color-0;
+  }
+}
+
+// [추가] 리모컨(키보드)으로 고른 카드: 상세 화면 카드와 같은 흰 테두리 4 (TV 홈 · 스포츠 홈 · 관심구단 공통)
+// - 예전: 커지고 그림자만 있어서 어떤 카드가 선택됐는지 잘 안 보였음
+.tv-sport-card:focus-visible .tv-sport-thumb {
+  box-shadow: 0 0 0 0.25rem $light-color-0, 0 1rem 2.5rem rgba(0, 0, 0, 0.6);
+}
+
+
+// 관심있는 구단 카드: 구단 배경 위 가운데에 로고
+.tv-sport-thumb {
+  position: relative;
+}
+
+.tv-sport .tv-sport-thumb .tv-sport-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 6rem;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+
+// 데이터를 받기 전 안내 (홈 · 스포츠 공통)
+.tv-sport-empty {
+  @include tv-type(display-M);
+  margin: 0;
+  padding: 0 $tv-pad-x;
+  color: $light-color-500;
+}
+
+
+// [추가] TV 화면 안 요소가 높이가 모자라도 줄어들어 겹치지 않게 (제목 · 설명 · 안내 박스 · 자판 · 버튼)
+.tv-screen>* {
+  flex-shrink: 0;
+}
+
+// 스포츠 · 홈의 섹션 영역은 남은 높이만 채우고 안에서 위아래로 이동 (줄어들 수 있어야 함)
+.tv-screen>.tv-sport-body {
+  flex-shrink: 1;
+}
+
+
+// =====================================================================
+// [추가] 관심구단 화면 (TvTeam.jsx) — 시안: 구단 히어로 + 그 팀 영상
+// - 구단명 Heading/h1-B · 전적 Heading/h4 · 설명 Heading/h2 (모두 Light/0)
+// - 팀 팔로우: 167 × 52 (패딩 포함) · 별 ↔ 글자 8 · SF Pro Bold 15 / 20
+// - LIVE: PC 라이브 표시와 같은 크기 (별표한 팀이 경기 중일 때만)
+// - 뱃지: 배경 없이 402 × 402 · 히어로 정가운데
+// - 영상 카드: 제목 Body/default-B Light/0 · 설명 Caption/default Light/500 · 정보 Caption/small Light/0
+// =====================================================================
+.tv-screen.tv-team {
+  align-items: stretch;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: $dark-color-900;
+  text-align: left;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ---------- 히어로 ----------
+.tv-team-hero {
+  position: relative;
+  flex-shrink: 0;
+  height: 48.5rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tv-team-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+}
+
+// PC 구단 히어로와 같은 어둡게 (왼쪽 글자 · 아래쪽)
+.tv-team-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0) 45%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 70%, rgba($dark-color-900, 0.6) 100%);
+  pointer-events: none;
+}
+
+.tv-team-info {
+  position: absolute;
+  top: 50%;
+  left: 11.9375rem;
+  width: 520px;
+  transform: translateY(-50%);
+}
+
+.tv-team-name {
+  @include tv-type(heading-h1-b);
+  margin: 0;
+  padding: 0;
+  color: $light-color-0;
+}
+
+.tv-team-record {
+  @include tv-type(heading-h4);
+  margin: 0.75rem 0 0;
+  color: $light-color-0;
+}
+
+.tv-team-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.tv-team-follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 210px; // [수정] 글자를 키워서 167 → 210
+  height: 3.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 624.9375rem;
+  background: $light-color-100;
+  color: $text-inverse;
+  @include tv-type(heading-h3-b, false); // [수정] 버튼 한 단계 낮춤 → Heading/h3-B 20
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &.is-on svg {
+    color: $rating-color;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background: $light-color-0;
+    transform: scale(1.05);
+    box-shadow: 0 0 0 0.25rem rgba($light-color-0, 0.35);
+  }
+}
+
+// LIVE — PC 라이브 카드 표시와 같은 크기 (14 · 위아래 8 · 좌우 15)
+.tv-team-live {
+  @include tv-type(body-large-b, false); // [수정] 정보 한 단계 낮춤 → Body/large-B 17
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.9375rem;
+  border-radius: 624.9375rem;
+  background-color: $sports-color;
+  color: $light-color-0;
+  line-height: 1;
+
+  img {
+    display: block;
+    width: 1.1em;
+    height: 1.1em;
+  }
+}
+
+.tv-team-desc {
+  @include tv-type(heading-h2);
+  margin: 2.5rem 0 0;
+  color: $light-color-0;
+  word-break: keep-all;
+}
+
+// 뱃지: 배경 없이 402 × 402 · 히어로 정가운데
+.tv-team-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 402px;
+  height: 25.125rem;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+
+  &.sport-badge-initial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @include tv-type(display-xl-b);
+    color: $light-color-0;
+  }
+}
+
+// ---------- 그 팀 영상 ----------
+.tv-team-body {
+  padding: 2.5rem 0 5rem;
+}
+
+.tv-team-row+.tv-team-row {
+  margin-top: 3.5rem;
+}
+
+.tv-team-row-title {
+  @include tv-type(display-l-b, $scale: false); // [수정] 섹션 제목은 60% 축소에서 제외
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin: 0;
+  padding: 0 $tv-pad-x;
+  color: $light-color-0;
+
+  img {
+    width: 34px;
+    height: 2.125rem;
+  }
+}
+
+.tv-team-row-desc {
+  @include tv-type(body-default);
+  margin: $space-xs 0 0;
+  padding: 0 $tv-pad-x;
+  color: $light-color-500;
+}
+
+// 카드 줄: 왼쪽 80 에서 시작 · 오른쪽 끝에서 잘림 (리모컨 이동 시 옆으로 밀림)
+.tv-team-track {
+  display: flex;
+  gap: 1.875rem;
+  padding: 1.5rem $tv-pad-x 0.75rem;
+  overflow: hidden;
+  scroll-padding: 0 $tv-pad-x;
+}
+
+.tv-team-card {
+  position: relative;
+  flex-shrink: 0;
+  width: 410px;
+  height: 14.4375rem;
+  padding: 0;
+  border: 0;
+  border-radius: $tv-card-radius;
+  overflow: hidden;
+  background-color: $dark-color-400;
+  color: $light-color-0;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  // 글자가 잘 보이도록 아래쪽 어둡게
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.85) 100%);
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    transform: scale(1.04);
+    box-shadow: 0 0 0 0.25rem $light-color-0, 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+  }
+}
+
+.tv-team-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tv-team-card-text {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0.875rem;
+  left: 1.25rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.tv-team-card-title {
+  @include tv-type(heading-h3, false); // [수정] 카드 제목 한 단계 낮춤 → Heading/h2-B 22
+  color: $light-color-0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px
+}
+
+.tv-team-card-desc {
+  @include tv-type(body-large, false); // [수정] 한 단계 낮춤 → Body/large 17
+  display: -webkit-box;
+  overflow: hidden;
+  color: $light-color-500;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.tv-team-card-meta {
+  @include tv-type(body-large, false); // [수정] 정보 한 단계 낮춤 → Body/large 17
+  display: inline-flex;
+  height: 20px;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+  color: $light-color-200;
+
+  img {
+    width: 8px;
+    height: 0.625rem;
+  }
+}
+
+.tv-team-empty {
+  @include tv-type(display-M);
+  margin: 0;
+  padding: 2.5rem $tv-pad-x;
+  color: $text-secondary;
+}
+
+
+// =====================================================================
+// [추가] TV 영상 재생 (TvPlayer.jsx) · 영상 끝 화면 (TvEndScreen.jsx · 시안 10 · 처음부터 보기)
+// - 재생: 웹과 같은 전체 화면 팝업 (.video-popup · App.scss) · 끝 화면에서는 "← 뒤로" 숨김
+// - 끝 화면은 1920 × 1080 기준으로 그리고 창 크기에 맞춰 비율대로 줄임 (JSX 에서 scale)
+// - 시청한 영상 211 × 118 · 아래 제목 Label/default-B · Light/0
+// - "처음부터 보기" Display/XL · Light/0 / "MLS · 경기 하이라이트" Display/M · Light/500
+// - 버튼 142 × 80 (패딩 18 56) · 선택(포커스) Primary · 기본 Dark/300 · 버튼 안 "경기정보" Heading/h3 · Light/0
+// - 버튼 아래 글자 SF Pro Medium 23 / 36 · Dark/200 (선택된 버튼은 Light/0)
+// - 경기 다시보기 · 하이라이트: 다른 TV 섹션과 같은 제목 · 카드 크기(410 × 231) · 글자
+// =====================================================================
+.tv-player-host {
+  position: absolute;
+  inset: 0;
+}
+
+.video-popup.is-ended .video-back-btn {
+  display: none;
+}
+
+.tv-end {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  background-color: #000000;
+  color: $light-color-0;
+  font-family: $font-family-base;
+  text-align: left;
+
+  button {
+    font-family: $font-family-base;
+  }
+}
+
+// [수정] 화면 전체를 채움 — 왼쪽 위 기준으로 비율만 줄이고 폭 · 높이는 화면에 맞춰 늘림 (JSX)
+.tv-end-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+// 경기장 배경 — TV 스포츠와 같은 효과 (사진 58% + 검정 80%)
+.tv-end-bg {
+  position: absolute;
+  inset: 0;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &::before {
+    background: var(--tv-end-bg) center / cover no-repeat;
+    opacity: 0.58;
+  }
+
+  &::after {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+}
+
+// ---------- 위쪽 ----------
+.tv-end-head {
+  position: absolute;
+  top: 3.625rem;
+  left: 4.125rem;
+  width: 1749px; // [수정] 시안 폭 (66 ~ 1815) 고정 — 화면이 넓어져도 버튼이 오른쪽 끝으로 밀려나지 않음
+  height: 10rem;
+}
+
+.tv-end-watched {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 211px;
+  margin: 0;
+
+  img,
+  .tv-end-watched-empty {
+    display: block;
+    width: 211px;
+    height: 7.375rem;
+    object-fit: cover;
+    background-color: $dark-color-400;
+  }
+
+  figcaption {
+    @include tv-type(label-default-b);
+    margin-top: 0.625rem;
+    color: $light-color-0;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.tv-end-title {
+  position: absolute;
+  top: 0;
+  left: 14.5rem;
+
+  h1 {
+    @include tv-type(display-xl);
+    margin: 0;
+    padding: 0;
+    color: $light-color-0;
+  }
+
+  p {
+    @include tv-type(display-M);
+    margin: 0.25rem 0 0;
+    color: $light-color-500;
+  }
+}
+
+.tv-end-actions {
+  position: absolute;
+  top: 1.375rem;
+  right: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.tv-end-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tv-end-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 142px;
+  height: 5rem;
+  padding: 1.125rem 3.5rem;
+  border: 0;
+  border-radius: $radius-sm;
+  background-color: $dark-color-300;
+  color: $light-color-0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.tv-end-action-label {
+  margin-top: 0.75rem;
+  color: $dark-color-200;
+  @include tv-type(heading-h3, false); // [수정] 버튼 이름 한 단계 낮춤 → Heading/h3 20
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}
+
+// 선택된(포커스) 버튼: Primary · 아래 글자 Light/0
+.tv-end-action.is-active {
+  .tv-end-btn {
+    background-color: $primary-color-500;
+  }
+
+  .tv-end-action-label {
+    color: $light-color-0;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.tv-end-play {
+  display: block;
+  width: 22px;
+  height: 1.9375rem;
+}
+
+// 관심 경기: 흰 원 + 더하기 (담으면 체크)
+.tv-end-plus {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: $light-color-0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.375rem;
+    background-color: $dark-color-900;
+    -webkit-mask: url("/icons/plus.svg") center / contain no-repeat;
+    mask: url("/icons/plus.svg") center / contain no-repeat;
+  }
+
+  &.is-on::after {
+    -webkit-mask-image: url("/icons/check.svg");
+    mask-image: url("/icons/check.svg");
+  }
+}
+
+.tv-end-btn-text {
+  @include tv-type(heading-h3);
+  color: $light-color-0;
+  white-space: nowrap;
+}
+
+// [추가] 작품 · 경기 정보 버튼 아이콘: 흰 원 + "i" (관심 버튼 + 원과 같은 크기 40)
+.tv-end-info-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+// 경기정보: 버튼 아래 설명 상자
+.tv-end-info {
+  position: absolute;
+  top: 13.125rem;
+  right: 0;
+  z-index: 2;
+  width: 520px;
+  padding: 1.5rem;
+  border-radius: $radius-card-sm;
+  background-color: rgba(0, 0, 0, 0.8);
+
+  strong {
+    @include tv-type(heading-h4-b);
+    display: block;
+    color: $light-color-0;
+  }
+
+  p {
+    @include tv-type(body-default);
+    display: -webkit-box;
+    margin: $space-sm 0 0;
+    overflow: hidden;
+    color: $light-color-500;
+    white-space: pre-line;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    -webkit-box-orient: vertical;
+  }
+}
+
+// ---------- 아래 (경기 다시보기 · 하이라이트) ----------
+.tv-end-body {
+  position: absolute;
+  top: 22.1875rem;
+  right: 0;
+  left: 0;
+}
+
+.tv-end-row+.tv-end-row {
+  margin-top: 2.75rem;
+}
+
+// 다른 TV 섹션 제목과 같음 (Display/L-B · Light/0)
+.tv-end-row-title {
+  @include tv-type(display-l-b, $scale: false); // [수정] 섹션 제목은 60% 축소에서 제외
+  margin: 0;
+  padding: 0 4.125rem;
+  color: $light-color-0;
+}
+
+.tv-end-track {
+  display: flex;
+  gap: 2.5rem;
+  padding: 1.5rem 4.125rem 0.75rem;
+  overflow: hidden;
+  scroll-padding: 0 4.125rem;
+}
+
+// 경기 다시보기 카드 (두 구단 뱃지 · 점수 · 날짜 · Apple TV 로고)
+// [수정] 하이라이트 카드와 크기(410 × 231) · 모서리($tv-card-radius) 모두 같게
+.tv-end-replay {
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 410px;
+  height: 14.4375rem;
+  padding: 0;
+  border: 0;
+  border-radius: $tv-card-radius;
+  overflow: hidden;
+  background-color: $dark-color-800;
+  color: $light-color-0;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    transform: scale(1.04);
+    box-shadow: 0 0 0 0.25rem $light-color-0, 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+  }
+}
+
+.tv-end-replay-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  filter: grayscale(1);
+  opacity: 0.45;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 70%);
+  }
+}
+
+.tv-end-replay-logo {
+  position: absolute;
+  top: 1rem;
+  right: 1.125rem;
+  width: 40px;
+  height: auto;
+}
+
+// 가운데 사선
+.tv-end-replay-line {
+  position: absolute;
+  top: 3.75rem;
+  left: 50%;
+  width: 1px;
+  height: 7.5rem;
+  background-color: rgba($light-color-0, 0.45);
+  transform: rotate(35deg);
+}
+
+.tv-end-replay-team {
+  position: absolute;
+  bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140px;
+
+  &.is-home {
+    left: 2.5rem;
+  }
+
+  &.is-away {
+    right: 2.5rem;
+  }
+
+  img,
+  .sport-badge-initial {
+    display: block;
+    width: 96px;
+    height: 6rem;
+    object-fit: contain;
+  }
+
+  .sport-badge-initial {
+    @include tv-type(display-M-b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  strong {
+    @include tv-type(heading-h2-b);
+    margin-top: 0.625rem;
+    color: $light-color-0;
+  }
+
+  span:last-child {
+    @include tv-type(label-default-b);
+    color: $light-color-0;
+  }
+
+  // 진 팀 점수는 회색
+  &.is-lose strong {
+    color: $light-color-500;
+  }
+}
+
+.tv-end-replay-date {
+  @include tv-type(label-default-b);
+  position: absolute;
+  bottom: 1.875rem;
+  left: 50%;
+  color: $light-color-0;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.tv-end-notice {
+  @include tv-type(heading-h4);
+  position: absolute;
+  bottom: 2.5rem;
+  left: 4.125rem;
+  margin: 0;
+  color: $light-color-500;
+}
+
+// [추가] 끝 화면 자동 재생 안내 (계정 설정 "추천 항목 재생") — 제목 아래 · 5초 뒤 다음 영상 · 취소
+.tv-end-next {
+  position: absolute;
+  top: 11.875rem;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1rem 1rem 1.75rem;
+  border-radius: $tv-btn-radius;
+  background-color: rgba($dark-color-900, 0.72);
+}
+
+.tv-end-next-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 900px;
+}
+
+.tv-end-next-kind {
+  @include tv-type(heading-h4);
+  color: $light-color-500;
+}
+
+.tv-end-next-title {
+  @include tv-type(heading-h3-b);
+  overflow: hidden;
+  color: $light-color-0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tv-end-next-cancel {
+  @include tv-type(heading-h4-b);
+  height: 4rem;
+  padding: 0 2.25rem;
+  border: 0;
+  border-radius: $tv-btn-radius;
+  background-color: $tv-btn-secondary-bg;
+  color: $tv-btn-secondary-text;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &:focus-visible,
+  &.is-focused {
+    outline: none;
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+    transform: scale(1.06);
+  }
+}
+
+
+// =====================================================================
+// [추가] TV 검색 (TvSearch.jsx) — 위 메뉴 "검색" · 시안: 검색 (전체 검색 레이아웃)
+// - 제목 "검색" SF Pro Bold 76 · Light/0 (입력하면 입력한 글자)
+// - 자판 종류(abc · ABC · #+-): 432 × 66 · 배경 Light/0 50% · 글자 로그인 자판과 같음 (Display/M-B · Light/0)
+// - 자판: 로그인 자판과 같은 글자 · 크기 (54 × 64 · Heading/h1) · 6칸씩
+// - 공백 · 지우기: SF Pro Medium 29 · 가운데 지우기 아이콘은 로그인 지우기 버튼 (Light/0)
+// - 길게 눌러 검색: Display/M · Light/0 · 마이크 원 40 × 40 Light/0
+// - 전체 · 경기 · 하이라이트: 묶음 500 × 66 · 글자 Display/M-B · Light/500 · 배경 Dark/200 50%
+// - 결과 카드 377 × 212 · 3열 · 아래 제목 (TV 카드 제목과 같음)
+// =====================================================================
+.tv-search-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 0 $tv-pad-x;
+}
+
+// ---------- 왼쪽 ----------
+.tv-search-left {
+  flex-shrink: 0;
+  width: 432px;
+}
+
+.tv-search-title {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0.375rem 0 0;
+  padding: 0;
+  color: $light-color-0;
+  @include tv-type(heading-h1-b); // [수정] TV 가이드 제목 → Heading/h1-B 48
+  line-height: 6rem; // 제목 줄 높이(자리)는 그대로
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  // 입력한 글자가 길면 조금 작게
+  &.has-value {
+    @include tv-type(heading-h1-b, false); // [수정] 입력한 글자 → Heading/h1-B 48
+    line-height: 6rem;
+  }
+}
+
+.tv-search-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 4.375rem;
+  background-color: $light-color-0;
+  -webkit-mask: url("/icons/search.svg") center / contain no-repeat;
+  mask: url("/icons/search.svg") center / contain no-repeat;
+}
+
+.tv-search-modes {
+  display: flex;
+  width: 432px;
+  height: 4.125rem;
+  margin-top: 2.25rem;
+  border-radius: $tv-btn-radius;
+  overflow: hidden;
+  background-color: rgba($light-color-0, 0.5);
+}
+
+.tv-search-mode {
+  @include tv-type(display-l-b, $scale: false); // [수정] abc · ABC · #+- 글자가 작아서 한 단계 크게(Display/L-B 34) · 80% 축소 제외
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $light-color-0;
+  opacity: 0.55; // 고르지 않은 종류는 흐리게 (시안)
+  cursor: pointer;
+
+  &+.tv-search-mode {
+    border-left: 0.125rem solid $tv-key-mode-divider;
+  }
+
+  &.is-active {
+    opacity: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    opacity: 1;
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+  }
+}
+
+// 자판 6칸 × 6줄 (칸 54 × 64 · 가로 간격 20)
+.tv-search-keys {
+  display: grid;
+  grid-template-columns: repeat(6, 54px);
+  justify-content: space-between;
+  row-gap: 0.125rem;
+  margin-top: 1.4375rem;
+  padding: 0 0.25rem;
+}
+
+.tv-search-key {
+  @include tv-type(heading-h1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-xs;
+  background: transparent;
+  color: $light-color-0;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+  }
+}
+
+// 공백 · 지우기 아이콘 · 지우기
+.tv-search-edit {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.625rem;
+}
+
+.tv-search-edit-btn {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  height: 4rem;
+  padding: 0 $space-md;
+  border: 0;
+  border-radius: $radius-xs;
+  background: transparent;
+  color: $light-color-0;
+  @include tv-type(heading-h2, false); // [수정] 버튼 한 단계 낮춤 → Heading/h2 22
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+  }
+}
+
+.tv-search-delete {
+  img {
+    display: block;
+    width: 52px;
+    height: 2.75rem;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    filter: invert(1);
+  }
+}
+
+// ---------- 오른쪽 ----------
+.tv-search-right {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-left: 7.375rem;
+  padding-top: 8.4375rem;
+}
+
+.tv-search-voice {
+  @include tv-type(display-M);
+  position: absolute;
+  top: 3.4375rem;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $light-color-0;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    .tv-search-mic {
+      box-shadow: 0 0 0 0.25rem rgba($light-color-0, 0.45);
+    }
+  }
+
+  &.is-listening .tv-search-mic {
+    background-color: $sports-color;
+    color: $light-color-0;
+  }
+}
+
+.tv-search-mic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: $light-color-0;
+  color: $dark-color-900;
+}
+
+// 필터 묶음 + 뒤쪽 가로 선
+.tv-search-filter-line {
+  position: relative;
+  display: flex;
+  justify-content: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 0.0625rem;
+    background-color: rgba($light-color-0, 0.3);
+  }
+}
+
+.tv-search-filters {
+  position: relative;
+  display: flex;
+  width: 500px;
+  height: 4.125rem;
+  border-radius: $tv-btn-radius;
+  overflow: hidden;
+  background-color: $dark-color-200;
+  backdrop-filter: blur(1.25rem);
+  -webkit-backdrop-filter: blur(1.25rem);
+}
+
+.tv-search-filter {
+  @include tv-type(display-l-b);
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $neutral-color-400;
+  cursor: pointer;
+
+  &+.tv-search-filter {
+    border-left: 0.125rem solid rgba($dark-color-900, 0.6);
+  }
+
+  &.is-active {
+    color: $light-color-0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+  }
+}
+
+// 결과: 3열 · 카드 377 × 212 · 가로 40 · 세로 32
+.tv-search-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 377px);
+  justify-content: space-between;
+  align-content: start;
+  gap: 2rem 2.5rem;
+  margin-top: 1.8125rem;
+  padding: 0.75rem 0 3.75rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tv-search-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 377px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover .tv-search-thumb,
+  &:focus-visible .tv-search-thumb {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 0.25rem $light-color-0, 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    .tv-search-card-title {
+      color: $light-color-0;
+    }
+  }
+}
+
+.tv-search-thumb {
+  display: block;
+  width: 377px;
+  height: 13.25rem;
+  border-radius: $radius-card-sm;
+  overflow: hidden;
+  background-color: $dark-color-400;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.tv-search-card-title {
+  @include tv-type(heading-h2, false); // [수정] 카드 제목 한 단계 낮춤 → Heading/h2 22
+  font-weight: $font-weight-medium;
+  max-width: 100%;
+  color: $tv-card-title-color;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-search-empty {
+  @include tv-type(display-M);
+  grid-column: 1 / -1;
+  margin: 2.5rem 0 0;
+  color: $text-secondary;
+  text-align: center;
+}
+
+
+// =====================================================================
+// [추가] TV 영상 상세 (TvDetail.jsx · 상세 타이틀 TvDetailHero.jsx) — 시안: 15 · 시즌 패스 · 소개
+// - 모든 영상 상세 공용 (스포츠 · OTT) · 관심구단 화면은 따로 (.tv-team)
+// - 타이틀 Heading/h1-B · Light/0 / 서브타이틀 SF Pro Regular 38 / 설명 SF Pro Medium 29 / 36
+// - 버튼: 영상 끝 화면과 같은 버튼 (142 × 80 · .tv-end-btn)
+// - 아래: 하이라이트 · 경기 다시보기 (스포츠) / 에피소드 · 등장인물 · 추천 콘텐츠 (OTT)
+// =====================================================================
+.tv-screen.tv-detail {
+  align-items: stretch;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: $dark-color-900;
+  text-align: left;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// [추가] 상세 "← 뒤로" (TvDetail.jsx onBack) — 히어로 왼쪽 위 · 글자 줄(왼쪽 180)에 맞춤
+// - 이전 상세가 있으면 그 상세로, 없으면 상세를 열기 전 화면으로 (TvPreview.jsx closeDetail · Esc 도 같음)
+// - 히어로 버튼에서 방향키 ↑ 로 올 수 있음 · 리모컨 포커스는 다른 TV 버튼처럼 흰 배경
+.tv-screen.tv-detail {
+  position: relative;
+}
+
+.tv-screen .tv-detail-back {
+  @include tv-type(display-M-b);
+  position: absolute;
+  top: 3.5rem;
+  left: 11.25rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 4rem;
+  padding: 0 2rem 0 1.5rem;
+  border-radius: 62.4375rem;
+  background-color: $tv-btn-secondary-bg;
+  color: $tv-btn-secondary-text;
+  backdrop-filter: blur(1.25rem);
+  -webkit-backdrop-filter: blur(1.25rem);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible,
+  &.is-focused {
+    outline: none;
+    background-color: $tv-btn-primary-bg;
+    color: $tv-btn-primary-text;
+    transform: scale(1.05);
+  }
+}
+
+// 화살표: public/icons/nav/left-nav.svg 모양 · 글자색을 따라감
+.tv-detail-back-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  background-color: currentColor;
+  -webkit-mask: url("/icons/nav/left-nav.svg") center / contain no-repeat;
+  mask: url("/icons/nav/left-nav.svg") center / contain no-repeat;
+}
+
+.tv-detail-hero {
+  position: relative;
+  flex-shrink: 0;
+  height: 48.5rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tv-detail-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: $dark-color-800;
+  background-size: cover;
+  background-position: center;
+}
+
+// 배경 어둡게 (시안: 사진 위 검정) · 왼쪽 글자 쪽 · 아래쪽 조금 더
+.tv-detail-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 60%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 60%, rgba($dark-color-900, 0.7) 100%),
+    rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.tv-detail-hero-body {
+  position: absolute;
+  top: 10.625rem;
+  left: 11.25rem;
+  display: flex;
+  flex-direction: column;
+  width: 900px;
+  height: 31.25rem; // 버튼은 맨 아래 (시안 y 540)
+}
+
+.tv-detail-title {
+  @include tv-type(heading-h1-b);
+  margin: 0;
+  padding: 0;
+  color: $light-color-0; // [수정] 줄 높이는 글자 변수 그대로 (예전 4rem)
+}
+
+.tv-detail-subtitle {
+  margin: 1.5rem 0 0;
+  color: $light-color-0;
+  @include tv-type(heading-h2, false); // [수정] 본문 한 단계 낮춤 → Heading/h2 22
+}
+
+.tv-detail-desc {
+  display: -webkit-box;
+  margin: 1.875rem 0 0;
+  overflow: hidden;
+  color: $light-color-0;
+  @include tv-type(heading-h2, false); // [수정] 본문 한 단계 낮춤 → Heading/h2 22
+  font-weight: 450;
+  word-break: keep-all;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+// 버튼: 끝 화면 버튼(.tv-end-actions)을 왼쪽 정렬로
+.tv-end-actions.tv-detail-actions {
+  position: static;
+  margin-top: 3.5rem
+}
+
+.tv-detail-notice {
+  @include tv-type(heading-h4);
+  position: absolute;
+  bottom: -3rem;
+  left: 0;
+  margin: 0;
+  color: $light-color-500;
+}
+
+// 정보 상자 (경기 정보 · 작품 정보)
+.tv-detail-info {
+  position: absolute;
+  top: 10.625rem;
+  right: 7.5rem;
+  width: 560px;
+  padding: 2rem;
+  border-radius: $radius-card-sm;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(1.25rem);
+  -webkit-backdrop-filter: blur(1.25rem);
+
+  strong {
+    @include tv-type(heading-h3-b);
+    display: block;
+    color: $light-color-0;
+  }
+
+  p {
+    @include tv-type(heading-h5);
+    display: -webkit-box;
+    margin: $space-md 0 0;
+    overflow: hidden;
+    color: $light-color-500;
+    -webkit-line-clamp: 8;
+    line-clamp: 8;
+    -webkit-box-orient: vertical;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: $space-md $space-lg;
+    margin: $space-lg 0 0;
+  }
+
+  dt {
+    @include tv-type(heading-h5);
+    color: $light-color-500;
+  }
+
+  dd {
+    @include tv-type(heading-h5);
+    margin: 0;
+    color: $light-color-0;
+  }
+}
+
+// ---------- 아래 정보 · 관련 콘텐츠 ----------
+.tv-detail-body {
+  padding: 3rem 0 5rem;
+  background-color: rgba($dark-color-500, 0.9);
+}
+
+.tv-detail-row-title {
+  img {
+    display: none;
+  }
+}
+
+// 등장인물: 사진 원 200 · 이름 · 역할
+.tv-detail-cast {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px;
+  text-align: center;
+
+  img {
+    display: block;
+    width: 200px;
+    height: 12.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: $dark-color-400;
+  }
+
+  strong {
+    @include tv-type(body-large-b);
+    max-width: 100%;
+    margin-top: $space-md;
+    overflow: hidden;
+    color: $light-color-0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  span {
+    @include tv-type(body-small);
+    max-width: 100%;
+    overflow: hidden;
+    color: $light-color-500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+
+// [추가] 스포츠 상세 — 리그 순위 (동부 · 서부 컨퍼런스 표 2개 나란히)
+// - 표 전체가 버튼 (리모컨으로 고르기) · 누르면 상위 5팀 ↔ 전체 15팀
+.tv-detail-standings {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+  padding: 1.5rem $tv-pad-x 0.75rem;
+}
+
+.tv-detail-standings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 820px;
+  padding: 1.75rem 2rem;
+  border: 0;
+  border-radius: $tv-card-radius;
+  background-color: rgba($light-color-0, 0.06);
+  color: $light-color-0;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background-color: rgba($light-color-0, 0.1);
+    box-shadow: 0 0 0 0.25rem $light-color-0;
+  }
+}
+
+.tv-detail-standings-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: $space-md;
+
+  strong {
+    @include tv-type(heading-h2-b);
+  }
+
+  span {
+    @include tv-type(body-default);
+    color: $light-color-500;
+  }
+}
+
+// 순위 · 구단 · 경기 · 승 · 무 · 패 · 승점
+.tv-detail-standings-row {
+  @include tv-type(heading-h5);
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) repeat(5, 64px);
+  align-items: center;
+  min-height: 3.25rem;
+  border-top: 0.0625rem solid rgba($light-color-0, 0.08);
+
+  >span {
+    text-align: center;
+    font-family: "SF Pro", sans-serif;
+  }
+
+  .rank {
+    color: $light-color-500;
+  }
+
+  .club {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: "SF Pro", sans-serif;
+
+    img,
+    .sport-badge-initial {
+      flex-shrink: 0;
+      width: 36px;
+      height: 2.25rem;
+      object-fit: contain;
+    }
+  }
+
+  // 머리 줄
+  &.is-label {
+    @include tv-type(body-small);
+    min-height: 2rem;
+    border-top: 0;
+    color: $light-color-500;
+
+    >span:nth-child(2) {
+      text-align: left;
+    }
+  }
+}
+
+
+// [추가] TV 프로필 — 고른 아이콘이 원을 가득 채움 · "+" 프로필 추가 · 프로필 추가 화면 (TvScreens.jsx)
+.tv-profile-avatar {
+  overflow: hidden;
+}
+
+.tv-profile--add .tv-profile-avatar {
+  background-color: $dark-color-300;
+
+  img {
+    width: 40%;
+    height: 40%;
+  }
+}
+
+// 프로필 추가: 자판 화면과 같은 글자 · 버튼 (위아래 여백만 조금 줄임)
+.tv-screen.tv-keyboard.tv-profile-add {
+  padding-top: 6rem;
+  padding-bottom: 5rem;
+
+  .tv-guide {
+    margin-top: 3rem;
+  }
+}
+
+.tv-profile-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tv-profile-icon {
+  display: block;
+  width: 72px;
+  height: 4.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &.is-on {
+    box-shadow: 0 0 0 0.25rem $light-color-0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 0.25rem $light-color-0, 0 0 0 0.5rem $primary-color-500;
+  }
+}
+
+// =====================================================================
+// [추가] TV 디자인 — 태블릿 · 휴대폰을 눕혀서(가로) 볼 때도 지금 화면 그대로 · 스크롤바만 눈에 덜 띄게
+// - 높이가 낮은 가로 화면에서 왼쪽 메뉴(.tv-side) 등이 스크롤될 때 기본 회색 막대 대신 얇고 은은한 막대
+// - 막대: 폭 6 · 반투명 흰색(18%) · 바탕 투명 · 마우스를 올리면 조금 진하게(32%)
+// - :where() 로 우선순위 0 → 이미 스크롤바를 숨긴 목록(scrollbar-width: none)은 그대로 숨김
+// =====================================================================
+$tv-scrollbar-thumb: rgba($light-color-0, 0.18);
+$tv-scrollbar-thumb-hover: rgba($light-color-0, 0.32);
+
+:where(.tv-preview),
+:where(.tv-preview) :where(*) {
+  scrollbar-width: thin;
+  scrollbar-color: $tv-scrollbar-thumb transparent;
+}
+
+:where(.tv-preview) ::-webkit-scrollbar {
+  width: 0.375rem;
+  height: 0.375rem;
+}
+
+:where(.tv-preview) ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:where(.tv-preview) ::-webkit-scrollbar-thumb {
+  border-radius: 62.4375rem;
+  background-color: $tv-scrollbar-thumb;
+}
+
+:where(.tv-preview) ::-webkit-scrollbar-thumb:hover {
+  background-color: $tv-scrollbar-thumb-hover;
+}
+
+:where(.tv-preview) ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+// =====================================================================
+// [추가] TV 디자인 — 태블릿 · 휴대폰을 세웠을 때(세로) "가로로 돌려 주세요" 안내 (pages/TvPreview.jsx .tv-rotate-notice)
+// - 왼쪽 메뉴 · TV 화면을 모두 덮음 (세로로는 TV 화면이 너무 작아 보이지 않게)
+// - 터치 기기 + 세로 방향에서만 · PC 는 창을 세로로 길게 해도 그대로
+// - 아이콘: 세운 기기가 왼쪽으로 눕혀졌다 다시 서는 움직임 (반복)
+// =====================================================================
+.tv-rotate-notice {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .tv-preview .tv-rotate-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 10001; // 메뉴 · TV 화면 · 영상 팝업보다 위
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-md;
+    padding: 0 $space-2xl;
+    background-color: $bg-page;
+    color: $light-color-0;
+    text-align: center;
+  }
+
+  .tv-rotate-icon {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: $space-md;
+    color: $light-color-0;
+
+    // 세운 기기가 왼쪽으로 눕혀졌다가 다시 섬 (반복)
+    .tv-rotate-icon-phone {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tv-rotate-hint 2.4s ease-in-out infinite;
+    }
+  }
+
+  .tv-rotate-title {
+    @include heading-h4-b;
+    margin: 0;
+  }
+
+  .tv-rotate-desc {
+    @include body-small;
+    margin: 0;
+    color: $light-color-500;
+  }
+}
+
+@keyframes tv-rotate-hint {
+
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+
+  50%,
+  80% {
+    transform: rotate(-90deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-rotate-icon .tv-rotate-icon-phone {
+    animation: none;
+    transform: rotate(-90deg);
+  }
+}
+
+// =====================================================================
+// [추가] 터치 기기(태블릿 · 휴대폰) — 손가락으로 누르고 밀어서 이동 (TvPreview .is-touch)
+// - PC(리모컨 · 방향키)는 그대로: 카드 줄 · 화면은 포커스가 옮겨 갈 때만 밀림(overflow: hidden)
+// - 터치: 카드 줄은 옆으로, 홈 · 스포츠 · 보관함 · 검색 화면 본문은 위아래로 손가락 스크롤
+//   · 스크롤바는 숨김 · 줄 끝에서 화면 전체가 같이 밀리지 않게(overscroll-behavior)
+//   · 누를 때 브라우저 기본 파란 박스 없음
+// =====================================================================
+.tv-preview.is-touch {
+  -webkit-tap-highlight-color: transparent;
+
+  // 위아래 (화면 본문)
+  .tv-sport-body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  // 옆으로 (카드 줄 · 상세 · 팀 화면 줄)
+  .tv-sport-track,
+  .tv-team-track {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    >* {
+      scroll-snap-align: start;
+    }
+  }
+}
+
+// 영상 끝 화면 추천 줄 — 영상 팝업은 body 에 그려져 html.is-tv-touch 로 구분 (TvPreview 에서 붙임)
+html.is-tv-touch .tv-end-track {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  >* {
+    scroll-snap-align: start;
+  }
+}
+
+// =====================================================================
+// [추가] 왼쪽 메뉴를 닫았을 때 — 아이콘만 남은 좁은 메뉴 (.tv-side.is-rail · pages/TvPreview.jsx)
+// - 폭 88 · 위에서부터: 프로필 · 열기 화살표(right-nav) · 검색 아이콘 · 메뉴 아이콘들 (묶음 제목 · 글자 · 안내 문구는 숨김)
+// - 글자(.tv-side-label)는 화면에서만 숨기고 화면 읽기 프로그램은 그대로 읽음
+// - 방향키로 아이콘 · 화살표까지 이동 (예전: TV 화면 위에 떠 있던 열기 화살표는 방향키로 갈 수 없었음)
+// =====================================================================
+.tv-side.is-rail {
+  align-items: center;
+  width: 5.5rem; // 88
+  padding: $space-xl $space-sm;
+
+  .tv-side-head {
+    flex-direction: column;
+    gap: $space-md;
+    margin-bottom: $space-xl;
+  }
+
+  .tv-side-logo,
+  .tv-side-group-head,
+  .tv-side-logout {
+    display: none;
+  }
+
+  // 로그인 전 "로그인" 글자 버튼 → 좁은 메뉴에서는 작은 알약
+  .tv-side-login {
+    padding: 0 $space-sm;
+    font-size: 0.8125rem;
+  }
+
+  .tv-side-menu,
+  .tv-side-group-body {
+    align-items: center;
+  }
+
+  .tv-side-group {
+    margin-top: $space-lg;
+  }
+
+  .tv-side-group-body {
+    margin-top: 0;
+  }
+
+  .tv-side-item {
+    justify-content: center;
+    width: 3.5rem;
+    min-height: 3rem;
+    padding: 0;
+  }
+
+  .tv-side-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+// 좁은 메뉴의 검색 아이콘 (검색칸 아이콘과 같은 모양 · 조금 크게)
+.tv-side-search-btn {
+  margin-bottom: $space-md;
+
+  .tv-side-search-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &:focus-visible .tv-side-search-icon {
+    background-color: $tv-btn-primary-text;
+  }
+}
+
+// =====================================================================
+// [추가] 왼쪽 메뉴 검색칸 — 방향키로 고르면 홈 · 스포츠 메뉴처럼 흰 배경 + 어두운 글자 · 아이콘 (components/tv/tvFocus.js)
+// - 입력칸은 마우스로 눌러도 :focus-visible 이라 같은 모양 (글자를 쓰는 중에도 어두운 글자로 잘 보임)
+// =====================================================================
+.tv-side-search:has(input:focus-visible) {
+  box-shadow: none;
+  background-color: $tv-btn-primary-bg;
+
+  .tv-side-search-icon {
+    background-color: $tv-btn-primary-text;
+  }
+
+  input,
+  input::placeholder {
+    color: $tv-btn-primary-text;
+  }
+}
+
+// =====================================================================
+// [수정] TV 화면 아래 여백 — 아래로 내려가도 마지막 줄 카드 · 제목이 화면 끝에 잘리지 않게
+// - 예전(둘레 마진)은 뺌: TV 화면은 다시 창 가득
+// - 본문 아래 패딩 + scroll-padding: 방향키로 아래 줄로 갈 때(scrollIntoView) 위 · 아래에 여유를 두고 멈춤
+//   · 위 4.5rem: 고정 헤더 아래 첫 줄 시작 자리 · 아래 6rem: 카드 제목 · 포커스 테두리까지 보이게
+// - 홈 · 스포츠 · 보관함 · 장르 (.tv-sport-body) / 관심구단 (.tv-team) / 상세 (.tv-detail) / 검색 결과 (.tv-search-grid)
+// =====================================================================
+.tv-screen>.tv-sport-body {
+  padding-bottom: 6rem;
+  scroll-padding: 4.5rem 0 6rem;
+}
+
+.tv-screen.tv-team,
+.tv-screen.tv-detail {
+  padding-bottom: 6rem;
+  scroll-padding-bottom: 6rem;
+}
+
+.tv-search-grid {
+  padding-bottom: 6rem;
+  scroll-padding: 0.75rem 0 6rem;
+}
+
+// =====================================================================
+// [수정] TV 가이드 — 메뉴 · 화면 여백 · 포커스 (pages/TvPreview.jsx · components/tv/TvRows.jsx)
+// =====================================================================
+
+// ---------- 1. TV 화면 자리: 왼쪽은 접힌 메뉴 바 자리 · 오른쪽 · 위아래는 안전 여백 ----------
+// - 실제 TV 는 화면 가장자리가 잘려 보일 수 있어서(오버스캔) TV 화면 폭을 조금 줄임
+// - 펼친 메뉴는 TV 화면 위에 겹쳐서 열림 → 메뉴를 열어도 TV 화면 · 글자 크기는 그대로
+.tv-preview {
+  --tv-rail-w: 6.5rem; // 접힌 메뉴 바 폭 (68)
+  --tv-rail-gap: 1rem; // 메뉴 바 바깥 띄움 (16)
+  --tv-safe-x: clamp(1rem, 2.5vw, 3rem); // 오른쪽 안전 여백
+  --tv-safe-y: clamp(0.5rem, 2vh, 1.5rem); // 위아래 안전 여백
+}
+
+.tv-preview-area {
+  flex: 1 1 auto;
+  width: 100%;
+  padding: var(--tv-safe-y) var(--tv-safe-x) var(--tv-safe-y) calc(var(--tv-rail-w) + var(--tv-rail-gap) * 2);
+  box-sizing: border-box;
+}
+
+// 실제 TV 화면 크기를 재는 안쪽 상자 (TvPreview.jsx areaRef)
+.tv-preview-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+// 영상 재생 중(메뉴 숨김)에는 왼쪽 자리도 비우지 않음
+.tv-preview:not(:has(.tv-side)) .tv-preview-area {
+  padding-left: var(--tv-safe-x);
+}
+
+// ---------- 2. 왼쪽 메뉴: 화면 위에 떠 있는 메뉴 (흐름에서 빠짐) ----------
+.tv-side {
+  position: absolute;
+  z-index: 20;
+}
+
+// 접힌 메뉴: TV 헤더 메뉴 바(홈 · 스포츠 …)처럼 둥근 검은 바를 세로로 · 화면을 내려도 같은 자리
+.tv-side.is-rail {
+  top: var(--tv-safe-y); // [수정] 가운데 → 맨 위 (TV 화면 윗선에 맞춤) · TV 화면을 내려도 이 자리에 고정
+  left: var(--tv-rail-gap);
+  width: var(--tv-rail-w);
+  height: auto;
+  max-height: calc(100% - var(--tv-rail-gap) * 2);
+  padding: $space-sm 0;
+  border-radius: calc(var(--tv-rail-w) / 2);
+  background-color: rgba($tv-header-bg, 0.85);
+  backdrop-filter: blur(1.875rem);
+  -webkit-backdrop-filter: blur(1.875rem);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
+  // [삭제] transform: translateY(-50%) — 세로 가운데 맞춤 없앰
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tv-side-head {
+    gap: $space-xs;
+    margin-bottom: $space-sm;
+  }
+
+  .tv-side-profile {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .tv-side-toggle {
+    width: 2.25rem;
+    height: 2.25rem;
+
+    img {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .tv-side-group {
+    margin-top: $space-xs;
+  }
+
+  .tv-side-menu,
+  .tv-side-group-body {
+    gap: $space-xxs;
+  }
+
+  // 아이콘 칸: 둥근 알약 (헤더 메뉴 바의 메뉴처럼) · 아이콘은 작게(20)
+  .tv-side-item {
+    width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: 1.375rem;
+
+    &.is-active {
+      background-color: $tv-header-tab-active-bg;
+    }
+  }
+
+  .tv-side-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .tv-side-search-btn {
+    margin-bottom: $space-xs;
+
+    .tv-side-search-icon {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+}
+
+// 펼친 메뉴: 폭 · 글자를 줄여 TV 화면 위에 겹침 (TV 화면은 줄어들지 않음)
+.tv-side.is-open {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: clamp(200px, 17vw, 320px);
+  padding: $space-lg $space-md;
+  background-color: rgba($dark-color-900, 0.94);
+  backdrop-filter: blur(1.875rem);
+  -webkit-backdrop-filter: blur(1.875rem);
+  box-shadow: 0.5rem 0 2rem rgba(0, 0, 0, 0.5);
+
+  .tv-side-head {
+    margin-bottom: $space-xl;
+  }
+
+  .tv-side-logo {
+    height: 1.25rem;
+    margin-left: $space-sm;
+  }
+
+  .tv-side-search {
+    height: 2.75rem;
+    margin-bottom: $space-xl;
+
+    input {
+      @include body-default;
+    }
+  }
+
+  .tv-side-item {
+    min-height: 2.5rem;
+    gap: $space-md;
+    padding: 0 $space-sm;
+
+    .tv-side-label {
+      @include body-default;
+    }
+  }
+
+  .tv-side-icon {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .tv-side-group {
+    margin-top: $space-xl;
+  }
+
+  .tv-side-group-head {
+    @include body-large-b;
+    min-height: 2.25rem;
+    padding: 0 $space-sm;
+  }
+
+  .tv-side-group-arrow {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .tv-side-group-body {
+    margin-top: $space-sm;
+  }
+
+  .tv-side-logout {
+    padding-left: calc(#{$space-sm} + 1.375rem + #{$space-md});
+  }
+
+  .tv-side-guide {
+    @include label-default-b;
+
+    span {
+      @include label-default;
+    }
+  }
+}
+
+// 접힌 메뉴 · 펼친 메뉴 모두: 리모컨으로 고른 메뉴는 흰 바탕 (지금 보는 메뉴 = 회색 바탕과 구분)
+.tv-side .tv-side-item:focus-visible {
+  background-color: $tv-btn-primary-bg;
+  color: $tv-btn-primary-text;
+}
+
+// ---------- 3. 카드: 줄 크기는 그대로 · 고른 카드만 4% 확대 + 흰 테두리 ----------
+// - 예전: 포커스가 있는 줄의 카드가 모두 410 → 560 으로 커져 줄을 옮길 때마다 화면이 흔들렸음
+.tv-sport-card {
+  width: 480px;
+  transition: none;
+}
+
+.tv-sport-thumb {
+  height: 16.875rem; // 270 (16 : 9)
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tv-sport-row.is-active {
+  .tv-sport-card {
+    width: 480px;
+  }
+
+  .tv-sport-thumb {
+    height: 16.875rem;
+  }
+}
+
+// 확대해도 위아래가 잘리지 않게 카드 줄 위아래 여백
+.tv-sport-track {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+// ---------- 4. 위 메뉴 바(홈 · 스포츠 · 보관함 · 검색): 지금 화면 = 회색 바탕 / 리모컨으로 고른 메뉴 = 흰 테두리 ----------
+.tv-sport .tv-header-tab {
+  &:focus-visible {
+    outline: none;
+    background-color: rgba($light-color-0, 0.2);
+    box-shadow: inset 0 0 0 0.1875rem $light-color-0;
+  }
+
+  &.is-active:focus-visible {
+    background-color: $tv-header-tab-active-bg;
+  }
+}
+
+// =====================================================================
+// [수정] TV 헤더 얇게 · 메뉴를 펼치면 TV 화면이 옆으로 밀림 · 리그 순위 가운데
+// =====================================================================
+
+// 헤더: 높이 157 → 120 · 메뉴 바(64) 위아래 가운데 · 로고도 같은 줄 가운데
+.tv-sport .tv-header {
+  height: 7.5rem;
+}
+
+.tv-sport .tv-header-nav {
+  top: 1.75rem; // (120 - 64) / 2
+}
+
+.tv-sport .tv-header-logo {
+  top: 2rem; // (120 - 56) / 2
+}
+
+// 펼친 메뉴: TV 화면을 가리지 않고 메뉴 폭만큼 TV 화면을 오른쪽으로 밀어 같이 보임
+// - 메뉴 폭은 --tv-side-w 하나로 맞춤 (펼친 메뉴 · TV 화면 왼쪽 자리)
+.tv-preview {
+  --tv-side-w: clamp(200px, 17vw, 320px);
+}
+
+.tv-side.is-open {
+  width: var(--tv-side-w);
+  box-shadow: none;
+}
+
+.tv-preview-area {
+  transition: padding-left 0.25s ease;
+}
+
+.tv-preview.is-side-open .tv-preview-area {
+  padding-left: calc(var(--tv-side-w) + var(--tv-rail-gap));
+}
+
+// 리그 순위: 두 표(동부 · 서부)를 화면 가운데로 (표 안 글자 정렬은 그대로)
+.tv-detail-standings {
+  justify-content: center;
+}
+
+// =====================================================================
+// [수정] TV 검색 결과 — 카드 사이를 줄이고 3열을 남은 폭에 맞춤 (오른쪽 끝 카드가 잘리지 않게)
+// - 예전: 377px 고정 3열 + 사이 40 → 좌우 여백을 넓힌 뒤로 결과 칸보다 넓어져 3번째 열이 잘렸음
+// - 지금: 3열이 결과 칸 폭을 나눠 가짐 · 카드 사이 24 · 카드는 16 : 9
+// - 좌우 12 여백: 고른 카드가 4% 커지고 흰 테두리가 생겨도 잘리지 않게
+// =====================================================================
+.tv-search-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: stretch;
+  column-gap: 1.5rem;
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+}
+
+.tv-search-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.tv-search-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.tv-search-card-title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// =====================================================================
+// [수정] TV 이너 1700 — 왼쪽 메뉴(접힌 · 펼친) + TV 화면을 함께 가로 1700 안에 넣고 가운데 정렬
+// - 화면이 꽉 차 답답해서 창이 1700 보다 넓으면 양옆을 비움 (메뉴 · 아이콘 크기는 그대로 · 자리만 안쪽으로)
+// - --tv-inner-pad: 양옆 빈 폭 = (창 폭 - 1700) ÷ 2 · 창이 1700 이하면 0 (지금과 같음)
+// - --tv-zoom: 화면 안 글자 · 카드 크기 비율 (1 = 그대로 · pages/TvPreview.jsx 가 읽음)
+// =====================================================================
+.tv-preview {
+  --tv-zoom: 1;
+  --tv-inner-w: 97%; // [수정] 1700 → 창 폭의 85% (보내 주신 화면 기준 약 2180) · 창 크기에 따라 같은 비율
+  --tv-inner-pad: max(0px, calc((100% - var(--tv-inner-w)) / 2));
+}
+
+// 창이 좁으면(1400 이하) 양옆을 비우지 않고 꽉 채움
+@media (max-width: 1400px) {
+  .tv-preview {
+    --tv-inner-w: 100%;
+  }
+}
+
+// TV 화면 자리: 이너 안쪽 + 접힌 메뉴 바 자리
+.tv-preview-area {
+  padding-left: calc(var(--tv-inner-pad) + var(--tv-rail-w) + var(--tv-rail-gap) * 2);
+  padding-right: calc(var(--tv-inner-pad) + var(--tv-safe-x));
+}
+
+.tv-preview:not(:has(.tv-side)) .tv-preview-area {
+  padding-left: calc(var(--tv-inner-pad) + var(--tv-safe-x));
+}
+
+.tv-preview.is-side-open .tv-preview-area {
+  padding-left: calc(var(--tv-inner-pad) + var(--tv-side-w) + var(--tv-rail-gap));
+}
+
+// 메뉴도 이너 왼쪽 끝으로
+.tv-side.is-rail {
+  left: calc(var(--tv-inner-pad) + var(--tv-rail-gap));
+}
+
+.tv-side.is-open {
+  left: var(--tv-inner-pad);
+}
+
+// =====================================================================
+// [추가] 왼쪽 메뉴 아이콘 크기 — 접었을 때 · 펼쳤을 때 같은 크기로 · 한 단계 크게
+// - 아이콘 28 (예전: 접힘 20 · 펼침 22) · 검색 아이콘 22 · 메뉴 열기(›) 28 · 프로필 44
+// - 접힌 메뉴 칸은 아이콘이 커진 만큼 넓힘 (칸 56 · 메뉴 바 폭은 그대로 6.5rem)
+// =====================================================================
+.tv-preview {
+  --tv-side-icon: 1.75rem; // 메뉴 아이콘 (접힘 · 펼침 공통)
+  --tv-side-search-icon: 1.375rem; // 검색 아이콘
+}
+
+.tv-side.is-rail,
+.tv-side.is-open {
+  .tv-side-icon {
+    width: var(--tv-side-icon);
+    height: var(--tv-side-icon);
+
+    img,
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .tv-side-search-icon {
+    width: var(--tv-side-search-icon);
+    height: var(--tv-side-search-icon);
+  }
+
+  .tv-side-profile {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .tv-side-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+
+    img {
+      width: var(--tv-side-icon);
+      height: var(--tv-side-icon);
+    }
+  }
+}
+
+// 접힌 메뉴: 아이콘 칸(알약)도 크게
+.tv-side.is-rail {
+  .tv-side-item {
+    width: 3.5rem;
+    min-height: 3.5rem;
+    border-radius: 1.75rem;
+  }
+
+  .tv-side-menu,
+  .tv-side-group-body {
+    gap: $space-xs;
+  }
+}
+
+// 펼친 메뉴: 줄 높이를 아이콘에 맞춤
+.tv-side.is-open {
+  .tv-side-item {
+    min-height: 3.25rem;
+  }
+
+  .tv-side-logout {
+    padding-left: calc(#{$space-sm} + var(--tv-side-icon) + #{$space-md});
+  }
+}

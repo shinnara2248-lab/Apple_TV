@@ -1,0 +1,347 @@
+// [추가] 로그인 전용 스타일. Subscribe.jsx의 .auth-*에는 적용하지 않음.
+@use './variables' as v;
+
+.auth-page:has(.auth-card--login) {
+  min-height: 100dvh;
+  padding: 3rem 1.25rem;
+  align-items: center;
+  justify-content: center;
+  background: v.$dark-color-900;
+}
+
+.auth-page .auth-card.auth-card--login {
+  width: 100%;
+  max-width: 30rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+  color: #f5f5f5;
+
+  .auth-close {
+    display: none;
+  }
+
+  // [수정] 로그인 전용 로고 크기 및 정렬
+  .auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 2.125rem;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .auth-logo img {
+    display: block;
+    width: 5rem;
+    height: 5rem;
+    max-width: none;
+    object-fit: contain;
+    filter: none; // [유지] App.scss의 brightness(0) 영향 제거
+  }
+
+  .auth-title {
+    // [수정] PC: Figma Display L Bold (34 / 41)
+    @include v.display-l-b;
+    font-family: "SF Pro", "Pretendard", sans-serif;
+    margin: 0 0 0.75rem;
+    color: #f5f5f5;
+    overflow-wrap: break-word;
+  }
+
+  .auth-desc {
+    // [수정] PC/모바일: Figma Body Default, light-400
+    @include v.body-default;
+    font-family: "SF Pro", "Pretendard", sans-serif;
+    color: v.$light-color-400;
+    margin: 0 0 2.875rem;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+  }
+
+  .auth-form,
+  .auth-login-form,
+  .auth-login-links,
+  .auth-choice {
+    width: 100%;
+    max-width: none;
+  }
+
+  .auth-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    align-items: stretch;
+  }
+
+  .auth-login-fields {
+    max-width: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    margin: 0;
+  }
+
+  .auth-login-input {
+    width: 100%;
+    max-width: none;
+    height: 3.6875rem;
+    min-height: 3.6875rem;
+    padding: 0 1rem;
+    background: #2e2e2e;
+    color: #fff;
+    border: 0.0625rem solid #525252;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+
+  .auth-login-input::placeholder {
+    color: #d5d5d5;
+    opacity: 1;
+  }
+
+  .auth-login-input:focus-visible {
+    outline: 0.125rem solid v.$primary-color-400;
+    outline-offset: 0.125rem;
+  }
+
+  .auth-btn,
+  .auth-login-btn {
+    width: 100%;
+    max-width: none;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.25rem;
+    background: v.$primary-color-500;
+    color: #fff;
+    border: none;
+    border-radius: 999rem;
+    // [수정] Figma Heading H4 Bold (17 / 22)
+    @include v.heading-h4-b;
+    font-family: "SF Pro", "Pretendard", sans-serif;
+    cursor: pointer;
+  }
+
+  .auth-btn--secondary {
+    background: #2e2e2e;
+    color: #f5f5f5;
+  }
+
+  .auth-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+  }
+
+  .auth-google-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .auth-google-mark {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .auth-login-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.125rem;
+
+  }
+
+  .auth-login-link {
+    text-align: center;
+    letter-spacing: 0;
+    color: #d5d5d5;
+    font-size: 0.875rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+  }
+
+  .auth-inline-link {
+    color: v.$primary-color-400;
+    padding: 0;
+  }
+
+  .auth-muted {
+    font-size: 0.875rem;
+    color: #c8c8c8;
+    margin: 0;
+  }
+
+  .auth-divider {
+    width: 100%;
+    font-family: "SF Pro", "Pretendard", sans-serif;
+    letter-spacing: 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #c8c8c8;
+    font-size: 0.875rem;
+  }
+
+  .auth-divider::before,
+  .auth-divider::after {
+    content: '';
+    height: 0.0625rem;
+    flex: 1;
+    background: #303030;
+  }
+
+  .auth-remember {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: left;
+    color: #d5d5d5;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .auth-remember input {
+    accent-color: v.$primary-color-500;
+  }
+
+  .auth-legal {
+    font-family: "SF Pro", "Pretendard", sans-serif;
+    letter-spacing: 0;
+    font-size: 0.8125rem;
+    color: #c8c8c8;
+    margin: 0.5rem 0 0;
+  }
+
+  .auth-legal a {
+    color: inherit;
+  }
+
+  .auth-login-error {
+    color: #ff9a9a;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .auth-login-notice {
+    color: #c8c8c8;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .auth-code {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .auth-code-box {
+    width: min(14%, 3.5rem);
+    height: 3.5rem;
+    background: #2e2e2e;
+    color: #fff;
+    border: 0.0625rem solid #525252;
+    border-radius: 0.5rem;
+    text-align: center;
+  }
+
+  .auth-profile-picker {
+    margin-top: 0.75rem;
+
+    // [수정] 프로필 이름이 안 보이던 문제 — 로그인 카드 글자색($text-inverse · 어두운 색)을 이어받아
+    // 어두운 배경 위에 어두운 글자가 됨 → 이름 · "프로필 추가" 를 밝게 (지금 쓰는 프로필 이름은 보라 그대로)
+    .profile-picker-item {
+      color: v.$light-color-0;
+    }
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 0.125rem solid v.$primary-color-400;
+    outline-offset: 0.1875rem;
+  }
+}
+
+// [추가] 모바일: PC 디자인을 유지하면서 공간과 제목 크기만 조정
+@media (max-width: 32.5rem) {
+  .auth-page:has(.auth-card--login) {
+    min-height: 100dvh;
+    padding: 2rem 1.25rem;
+  }
+
+  .auth-page .auth-card.auth-card--login {
+    max-width: 100%;
+    padding: 0;
+    min-height: 0;
+
+    .auth-logo {
+      width: 4.5rem;
+      height: 4.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .auth-logo img {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+
+    .auth-title {
+      // 모바일: Display M Bold (28 / 34), 동일한 디자인 위계
+      @include v.display-M-b;
+      margin-bottom: 0.75rem;
+    }
+
+    .auth-desc {
+      margin-bottom: 2rem;
+    }
+
+    .auth-login-form,
+    .auth-login-fields {
+      gap: 1rem;
+    }
+
+    .auth-login-input {
+      min-height: 3.25rem;
+      height: 3.25rem;
+    }
+
+    .auth-btn,
+    .auth-login-btn {
+      min-height: 3.25rem;
+    }
+
+    .auth-login-links {
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .auth-login-link {
+      text-align: center;
+    }
+
+    .auth-code {
+      gap: 0.375rem;
+    }
+
+    .auth-code-box {
+      min-width: 0;
+      width: min(14%, 3.5rem);
+      height: 3.5rem;
+    }
+  }
+}

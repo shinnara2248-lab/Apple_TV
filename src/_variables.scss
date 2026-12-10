@@ -1,0 +1,545 @@
+@use "sass:color"; // [추가] 호버 색 계산용 — @use 는 파일 맨 위에 있어야 함
+@import url('https://cdn.jsdelivr.net/gh/fonts-archive/AppleSDGothicNeo/AppleSDGothicNeo.css'); //웹폰트
+// =====================================================================
+// Apple TV Redesign — STYLE GUIDE 1.0 (Foundations · Desktop / TV 1920)
+// 구조: Primitive(원본 값) → Semantic(역할) → Component(실제 사용처)
+// - 화면(컴포넌트)에는 Semantic 이름을 우선 사용하세요.
+// - 기존 변수 이름은 지우지 않고 그대로 사용 가능 (값은 Semantic 과 연결)
+// =====================================================================
+
+// =====================================================================
+// 1. Primitive — 색상 원본값
+// =====================================================================
+$dark-color-950: #141414; // 내비게이션 전용 (Background / Navigation)
+$dark-color-900: #171717;
+$dark-color-800: #1f1f1f;
+$dark-color-500: #242424;
+$dark-color-400: #2E2E2E;
+$dark-color-300: #3A3A3A;
+$dark-color-200: #464646;
+$dark-color-100: #525252;
+$dark-color-black: #000000; // [추가] Dark/Black (핵심 혜택 띠 배경)
+
+$light-color-500: #C8C8C8;
+$light-color-400: #D5D5D5;
+$light-color-300: #E0E0E0;
+$light-color-200: #EBEBEB;
+$light-color-100: #F5F5F5;
+$light-color-0: #FFFFFF;
+
+$primary-color-500: #5865F2;
+$primary-color-400: #6E7AF4;
+$primary-color-300: #8490F6;
+$primary-color-200: #9AABF8;
+$primary-color-100: #B0C1FA;
+
+$neutral-color-900: #171717;
+$neutral-color-800: #262626;
+$neutral-color-700: #404040;
+$neutral-color-600: #525252;
+$neutral-color-400: #A3A3A3;
+$neutral-color-300: #D4D4D4;
+$neutral-color-200: #E5E5E5;
+$neutral-color-100: #F2F2F2;
+$neutral-color-50: #F8F8F8;
+$neutral-color-white: #FFFFFF;
+
+// 상태 · 강조 원본값
+$sports-color: #E91E1B;
+$rating-color: #FFD60A; // 별점(평점)
+$accent-yellow: #FFCC00; // [추가] accentYellow · 작품 상세 공식 평점 별
+$live-color: #ff453a;
+$success-color: #30d158;
+$accent-color: $primary-color-500; // 기존 링크 · 로그인 버튼 프라이머리 컬러로 유지 (가이드 외 · 기존 화면 유지)
+
+// [수정] 배경 그라데이션 (Figma 색상 스타일: Gradient · Linear)
+// - 진한 파랑(#00047C) → 살구색(#FFAA7A) 두 색
+// - 쓰는 곳: 홈 "마음에 담아둔 이야기" 띠 · 스포츠 관심 구단 띠 · 구단 페이지 상단 · 리그 글자 카드
+$bg-gradient-start: #00047C;
+$bg-gradient-end: #FFAA7A;
+$bg-gradient: linear-gradient(to right, $bg-gradient-start 0%, $bg-gradient-end 100%); // 가로 띠
+$bg-gradient-diagonal: linear-gradient(135deg, $bg-gradient-start 0%, $bg-gradient-end 100%); // 카드 (대각선)
+
+// 예전 이름 (호환용 · 새 코드에서는 위 $bg-gradient-* 사용)
+$sport-team-gradient-start: $bg-gradient-start;
+$sport-team-gradient-mid: color.mix($bg-gradient-start, $bg-gradient-end, 50%);
+$sport-team-gradient-end: $bg-gradient-end;
+
+// [추가] 카드 이미지 앞 그림자 (Figma 색상 스타일: Linear · "카드섹션 이미지 앞배경 그림자")
+// - 아래(0%) #000000 100% → 위(100%) #666666 20%, 레이어 불투명도 86% 를 곱한 값
+// - 사용 예: .card::after { background: $card-shadow-gradient; }
+$card-shadow-start: rgba(0, 0, 0, 0.86); // #000000 · 100% × 86%
+$card-shadow-end: rgba(102, 102, 102, 0.172); // #666666 · 20% × 86%
+$card-shadow-gradient: linear-gradient(to top, $card-shadow-start 0%, $card-shadow-end 100%);
+
+// [추가] 가로형 썸네일 그림자 (Figma: AI 어시스트 카드 · Linear)
+// - 위 0% 검정 28% → 30% ~ 49% 투명 → 아래 100% 검정 90% (위아래 글자가 잘 보이게)
+// [추가] TOP 10 순위 숫자 그라데이션 (Figma: Linear · 0% #F1F1F1 → 100% #606060 · 위 → 아래)
+$top10-num-gradient-start: #F1F1F1; // 0% (위)
+$top10-num-gradient-end: #606060; // 100% (아래)
+$top10-num-letter-spacing: -1.25rem; // [추가] 순위 숫자 글자 사이 (두 자리 10위의 1 · 0 사이를 붙임 · 한 자리 숫자는 영향 없음)
+$top10-num-letter-spacing-mobile: -0.625rem; // [추가] 휴대폰 순위 숫자(100) 글자 사이 — PC(195) 값을 글자 크기 비율만큼 줄임
+
+$thumb-shadow-gradient: linear-gradient(to bottom,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0) 30%,
+    rgba(0, 0, 0, 0) 49%,
+    rgba(0, 0, 0, 0.9) 100%);
+
+// [추가] Opacity (Figma 색상 스타일: Sports / Opacity-b · Opacity-w · Opacity / 55% · 50% · 45%)
+$sport-opacity-b: rgba(0, 0, 0, 0.5);
+$sport-opacity-w: rgba(255, 255, 255, 0.1);
+
+$opacity-b-55: rgba(0, 0, 0, 0.55);
+$opacity-b-50: rgba(0, 0, 0, 0.5);
+$opacity-b-45: rgba(0, 0, 0, 0.45);
+
+// ---------- Legacy Collection (기존 화면에서만 사용 · 새 화면에서는 쓰지 않기) ----------
+// 가이드: #08090D, #181A21, #252832, #B8BDC9 는 새 가이드와 분리
+$bg-color: #08090d; // legacy · 기존 페이지 배경
+$surface-color: #181a21; // legacy · 기존 카드 / 이미지 자리
+$raised-color: #252832; // legacy
+$legacy-text-secondary: #b8bdc9; // legacy · 기존 보조 텍스트 (→ 새 화면은 $text-secondary)
+
+// =====================================================================
+// 2. Semantic — 역할 (화면에는 이 이름을 사용)
+// =====================================================================
+
+// ---------- 01 · Background (레이어가 위로 올라올수록 밝아짐) ----------
+$bg-page: $dark-color-900; // #171717 페이지 배경 · 앱 전체를 감싸는 가장 바깥 배경
+$bg-navigation: $dark-color-950; // #141414 내비게이션 · 상단 헤더와 GNB 전용
+$bg-surface: $dark-color-800; // #1F1F1F 기본 카드 · 카드와 일반 콘텐츠 영역
+$bg-surface-raised: $dark-color-500; // #242424 강조 카드 · 위로 떠 있는 카드와 강조 영역
+$bg-surface-hover: $dark-color-400; // #2E2E2E 호버 · 포커스 상태
+$bg-input: $neutral-color-800; // #262626 입력창 · 검색창과 폼 입력 영역
+
+// ---------- 02 · Text (중요도에 따라 명도를 낮춤) ----------
+$text-primary: $light-color-0; // #FFFFFF 제목, 중요한 정보, 기본 본문
+$text-secondary: $light-color-500; // #C8C8C8 설명, 날짜, 카드 보조 문구
+$text-tertiary: $neutral-color-400; // #A3A3A3 메타데이터, 캡션, 낮은 우선순위
+$text-disabled: $neutral-color-600; // #525252 선택하거나 입력할 수 없는 항목
+$text-inverse: $dark-color-900; // #171717 밝은 배경 위의 어두운 글자
+
+// ---------- 04 · Accent & Status (선택 · 상태 · 피드백에만 제한적으로 사용) ----------
+$brand-primary: $primary-color-500; // #5865F2 Brand / Primary
+$accent-sports: $sports-color; // #E91E1B Accent / Sports
+$status-rating: $rating-color; // #FFD60A Status / Rating
+$status-live: $live-color; // #FF453A Status / Live
+$status-success: $success-color; // #30D158 Status / Success
+
+// ---------- Component 연결 (기존 이름 유지) ----------
+$gnb-bg: $bg-navigation; // 헤더 · 푸터 · 랜딩 섹션 배경
+$input-bg: $bg-input;
+$input-focus-bg: $bg-surface-hover;
+$toggle-active-bg: $light-color-100;
+$toggle-active-text: $text-inverse;
+$toggle-inactive-bg: $bg-input;
+
+// ---------- [추가] Hover — 눌림 · 호버 색 (darken() 대체 · Dart Sass 3.0 대비) ----------
+// color.adjust($c, $lightness: -N%) 는 기존 darken($c, N%) 과 같은 색
+$sports-color-hover: color.adjust($sports-color, $lightness: -6%); // Sport 버튼 호버
+$accent-color-hover: color.adjust($accent-color, $lightness: -6%); // 파랑(링크 · 기존 로그인 버튼) 호버
+$toggle-active-hover: color.adjust($toggle-active-bg, $lightness: -12%); // 흰 토글 · 헤더 로그인 호버
+
+// =====================================================================
+// 05 · Dimensions — Spacing (8px Base Unit) · Radius · Grid
+// =====================================================================
+
+// ---------- Spacing ----------
+$base-unit: 0.5rem; // 기본 단위
+$space-xxs: 0.1rem;
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 0.75rem;
+$space-lg: 1rem;
+$space-xl: 1.5rem;
+$space-2xl: 2rem;
+$space-3xl: 2.25rem;
+$space-4xl: 3rem;
+$space-5xl: 4rem;
+
+// ---------- Radius (용도로 선택) ----------
+$radius-xs: 0.5rem; // 작은 버튼
+$radius-sm: 0.625rem; // 기본 버튼
+$radius-card-sm: 0.75rem; // 작은 카드
+$radius-md: 1.25rem; // 기본 카드
+$radius-lg: 1.5rem; // 모달
+$radius-pill: 1.75rem; // Pill 컨트롤
+
+$radius-card: $radius-md; // 카드 (기본 카드 20px)
+$radius-control: $radius-pill; // Pill 컨트롤 (기존 이름)
+
+// ---------- Grid (12 Columns · 24 Gutter · 80 Margin) ----------
+$grid-columns: 12;
+$grid-gutter: 1.5rem; // 기본 그리드 간격
+$grid-gutter-wide: 2.25rem; // 넓은 레이아웃 간격
+$grid-margin: 5rem; // 화면 좌우 여백
+
+// landing 전용
+$container-width: 1200px;
+$header-height: 4.5rem; // App.scss 의 fixed header 높이 (상하 14 + 프로필 44)
+
+// 이너 (히어로 제외 공통 콘텐츠 폭)
+$inner-width: 1920px;
+
+// header / footer 시안 (Desktop)
+$header-pad-x: 4rem;
+$header-pad-y: 0.875rem;
+$footer-pad-x: 2.5rem;
+$footer-pad-y: 0.875rem;
+
+@mixin inner-wrap {
+  width: 100%;
+  max-width: $inner-width;
+  margin: 0 auto;
+  padding-left: $header-pad-x;
+  padding-right: $header-pad-x;
+  box-sizing: border-box;
+
+  // [수정] PC(1025px 이상): 고정 폭(1920) · 고정 여백(64px) 대신 화면 비율
+  // → 어떤 해상도에서도 좌우 5% 씩, 콘텐츠 폭 화면의 90%
+  @media (min-width: 768px) {
+    max-width: none;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
+
+// =====================================================================
+// 03 · Typography (Text styles · Desktop / TV 1920)
+// - 모든 스타일은 Regular(400) / Bold(700) 두 가지 굵기 (B 스타일 = 같은 크기 · 행간 + 700)
+// - 기본 믹스인: Regular  /  -b 믹스인: Bold   예) @include heading-h4;  @include heading-h4-b;
+// - 크기를 직접 입력하지 말고 해당 Text Style(믹스인)을 선택하세요.
+// =====================================================================
+
+// ---------- Font weight ----------
+$font-weight-regular: 400; // Regular · 기본 정보와 편안하게 읽는 표현
+$font-weight-bold: 700; // Bold · 제목이나 강조가 필요한 핵심 표현
+$font-weight-medium: 500; // Medium · body-small-m 용 (SF Pro Medium)
+
+$font-family-base: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+
+// 공통 타이포 믹스인 (크기 · 행간 · 굵기)
+@mixin type-style($size, $line-height, $weight: $font-weight-regular) {
+  font-family: $font-family-base;
+  font-weight: $weight;
+  font-size: $size;
+  line-height: $line-height;
+  letter-spacing: 0;
+}
+
+// ---------- Display ----------
+// Display XL 76 / 96 · 대형 히어로 타이틀
+@mixin display-xl {
+  @include type-style(4rem, 6rem);
+}
+
+@mixin display-xl-b {
+  @include type-style(3.75rem, 6rem, $font-weight-bold);
+}
+
+// TV 타이틀
+@mixin display-TV-b {
+  @include type-style(2.2rem, 5rem, $font-weight-bold);
+}
+
+// Display L 34 / 41 · 메인 타이틀
+@mixin display-l {
+  @include type-style(2.125rem, 2.5625rem);
+}
+
+@mixin display-l-b {
+  @include type-style(2.125rem, 2.5625rem, $font-weight-bold);
+}
+
+// Display M 28 / 34 · 주요 섹션 강조
+@mixin display-M {
+  @include type-style(1.65rem, 2.125rem);
+}
+
+@mixin display-M-b {
+  @include type-style(1.65rem, 2.125rem, $font-weight-bold);
+}
+
+// ---------- Heading ----------
+// H1 48 / 56 · 페이지 제목
+@mixin heading-h1 {
+  @include type-style(3rem, 3.5rem);
+}
+
+@mixin heading-h1-b {
+  @include type-style(3rem, 3.5rem, $font-weight-bold);
+}
+
+// H2 22 / 28 · 섹션 헤더
+@mixin heading-h2 {
+  @include type-style(1.2rem, 1.5rem);
+}
+
+@mixin heading-h2-b {
+  @include type-style(1.2rem, 1.55rem, $font-weight-bold);
+}
+
+// H3 20 / 25 · 콘텐츠 그룹 제목
+// [수정] 원래 크기(20 / 25)로 되돌림 — 36 으로 바꾸면 팝업 · 구독 플랜 · 스포츠 등 h3 를 쓰는 모든 글자가 커짐
+@mixin heading-h3 {
+  @include type-style(1.25rem, 1.5625rem);
+}
+
+@mixin heading-h3-b {
+  @include type-style(1.25rem, 1.5625rem, $font-weight-bold);
+}
+
+// [추가] 섹션 제목 전용 (홈 · 스포츠 · 검색 섹션 제목만 · App.scss "섹션 제목 통일")
+// - PC 36 / 56 → 화면이 좁아질수록 자연스럽게 줄어 휴대폰 약 20
+@mixin heading-section-b {
+  @include type-style(clamp(1.25rem, 1rem + 1.4vw, 2.25rem), 1.5, $font-weight-bold);
+}
+
+// H4 17 / 22 · 카드와 모듈 제목
+@mixin heading-h4 {
+  @include type-style(1.0625rem, 1.375rem);
+}
+
+@mixin heading-h4-b {
+  @include type-style(1.0625rem, 1.375rem, $font-weight-bold);
+}
+
+// H5 16 / 21 · 보조 헤딩
+@mixin heading-h5 {
+  @include type-style(1rem, 1.3125rem);
+}
+
+@mixin heading-h5-b {
+  @include type-style(1rem, 1.3125rem, $font-weight-bold);
+}
+
+// ---------- Body ----------
+// Body Large 17 / 22 · 소개와 주요 설명
+@mixin body-large {
+  @include type-style(1.0625rem, 1.375rem);
+}
+
+@mixin body-large-b {
+  @include type-style(1.0625rem, 1.375rem, $font-weight-bold);
+}
+
+// Body Default 15 / 20 · 기본 본문
+@mixin body-default {
+  @include type-style(0.9375rem, 1.25rem);
+}
+
+@mixin body-default-b {
+  @include type-style(0.9375rem, 1.25rem, $font-weight-bold);
+}
+
+// Body Small 13 / 18 · 보조 설명
+@mixin body-small {
+  @include type-style(0.8125rem, 1.125rem);
+}
+
+@mixin body-small-b {
+  @include type-style(0.8125rem, 1.125rem, $font-weight-bold);
+}
+
+// Body Small M 13 / 18 · SF Pro Medium · 자간 0% (카드 소개 글)
+@mixin body-small-m {
+  @include type-style(0.8125rem, 1.125rem, $font-weight-medium);
+}
+
+// ---------- Label ----------
+// Label Default 12 / 16 · 버튼과 상태
+@mixin label-default {
+  @include type-style(0.75rem, 1rem);
+}
+
+@mixin label-default-b {
+  @include type-style(0.75rem, 1rem, $font-weight-bold);
+}
+
+// ---------- Caption ----------
+// Caption Default 11 / 13 · 주석과 부가 정보
+@mixin caption-default {
+  @include type-style(0.6875rem, 0.8125rem);
+}
+
+@mixin caption-default-b {
+  @include type-style(0.6875rem, 0.8125rem, $font-weight-bold);
+}
+
+// Caption Small 9 / Auto · 작은 캡션
+@mixin caption-small {
+  @include type-style(0.5625rem, normal);
+}
+
+@mixin caption-small-b {
+  @include type-style(0.5625rem, normal, $font-weight-bold);
+}
+
+// ---------- TV 1920 / Control ----------
+// 20 / 125 · TV 리모컨 포커스 영역과 컨트롤 (Regular: 일반 컨트롤 · Bold: 선택 · 포커스 상태)
+@mixin tv-control {
+  @include type-style(1.25rem, 7.8125rem);
+}
+
+@mixin tv-control-b {
+  @include type-style(1.25rem, 7.8125rem, $font-weight-bold);
+}
+
+// =====================================================================
+// 반응형
+// =====================================================================
+$breakpoint-tablet: 1024px; // 태블릿 시안 1024 (이하 적용)
+$breakpoint-mobile: 767px; // 모바일 (mobile.scss 에서 사용)
+
+// 태블릿 시안: 본문 좌우 여백 (1024 기준 약 134px ≒ 13%)
+$tablet-gutter: 13%;
+$tablet-edge: 2.5rem; // 헤더·푸터·스포츠 섹션 좌우 여백
+
+// [추가] 숏폼 상세 (/sport/shorts · SportShortsDetail · sport-member.scss "숏폼 상세")
+$shorts-detail-card-width: clamp(17.5rem, 22vw, 22.75rem); // 세로 카드 폭 (시안 364)
+$shorts-detail-card-ratio: 9 / 16; // 세로 카드 비율
+$shorts-detail-info-width: 33rem; // 오른쪽 정보 최대 폭 (카드와의 간격 포함 · 설명 한 문장이 한 줄에 들어가게)
+$shorts-detail-gap: 4.375rem; // 카드 ↔ 오른쪽 정보 (시안 70)
+$shorts-detail-nav-size: 4.375rem; // 이전 · 다음 동그라미 (시안 70)
+$shorts-detail-nav-icon: 1.75rem; // 이전 · 다음 화살표
+$shorts-detail-play-size: 4.5rem; // 카드 가운데 재생 (시안 72)
+$shorts-detail-upnext-thumb: 5.3125rem; // UP NEXT 썸네일 폭 (시안 85 · 16:10)
+$shorts-detail-upnext-height: 17.5rem; // [추가] UP NEXT 목록 높이 (넘치면 스크롤 · 약 3.5개)
+$shorts-detail-card-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
+$shorts-detail-card-width-mobile: 16.5rem; // [추가] 휴대폰 세로 카드 폭 (양옆 이전 · 다음 버튼 자리를 남김)
+$shorts-detail-nav-size-mobile: 2.5rem; // [추가] 휴대폰 이전 · 다음 동그라미
+$shorts-detail-ctrl-size: 2.75rem; // [추가] 카드 재생 · 일시정지 / 전체보기 버튼 (작품 상세 버튼과 같은 크기)
+$shorts-detail-ctrl-bg: rgba(0, 0, 0, 0.55); // [추가] 위 버튼 배경 (작품 상세와 같음)
+$shorts-detail-ctrl-bg-hover: rgba(0, 0, 0, 0.8);
+
+// 데스크톱(PC · 1025px 이상): 본문 좌우 여백 5% 씩 → 콘텐츠 폭 화면의 90% (1920 기준 96px · 콘텐츠 1728)
+// - [수정] 예전 값 12.5% (콘텐츠 75% · 1440)
+$desktop-gutter: 5%;
+
+// [추가] 위시리스트 — 왼쪽 그룹 메뉴 폭 · 세로 포스터 (전체 보기 포스터와 같은 크기 · member.scss $browse-poster-*)
+$wish-side-width: 15rem;
+$wish-poster-width: clamp(10.625rem, 14vw, 15rem);
+$wish-poster-gap: 1.375rem;
+
+
+// =====================================================================
+// [추가] TV 1920 × 1080 — 컴포넌트 토큰 (TV.scss 에서 사용)
+// - 버튼 2종: 기본(흰 배경 · 어두운 글자) / 보조(Light/100 40% · 흰 글자) · 모서리 12
+// - 리모컨 안내 박스 · 자판 모드 버튼(ABC · abc · 123 · #+-) 배경과 사이 선
+// =====================================================================
+$tv-screen-width: 1920px;
+$tv-screen-height: 1080px;
+
+$tv-btn-primary-bg: $light-color-0;
+$tv-btn-primary-text: $dark-color-900;
+$tv-btn-secondary-bg: rgba($light-color-100, 0.4); // Light/100 · 불투명도 40%
+$tv-btn-secondary-text: $light-color-0;
+$tv-btn-radius: $radius-card-sm; // 12
+
+$tv-guide-bg: $dark-color-100; // 리모컨 안내 박스 #525252
+$tv-key-mode-bg: $dark-color-300; // 자판 모드 버튼 묶음 (시안 #353535 에 가장 가까운 토큰)
+$tv-key-mode-divider: $dark-color-900; // 모드 버튼 사이 선
+$tv-key-space-bg: $light-color-0; // [공백] 버튼
+$tv-key-space-text: $dark-color-900;
+
+// TV 스포츠 화면 (시안: 03 · 스포츠 · 하이라이트)
+$tv-header-bg: #000000; // TV 헤더 메뉴 바 (Dark/Black · 배경 흐림 30)
+$tv-header-tab-active-bg: $dark-color-200; // 선택된 메뉴 (Dark/200)
+$tv-card-radius: 1.875rem; // 섹션 카드 모서리
+$tv-card-title-color: $text-tertiary; // 카드 제목 (시안 회색 #8E8E8E 에 가장 가까운 토큰)
+
+// [추가] 기기 안내 (DeviceGuide.jsx · "TV 화면에서도 시청하세요.") — PC 간격 (시안)
+$watch-gap-logo-title: 2.5rem; // 40px · Apple TV 로고 ↔ 제목
+$watch-gap-block: 2.8125rem; // 45px · 제목 ↔ 로고 띠 / 로고 띠 ↔ 설명 / 링크 ↔ 기기 아이콘
+$watch-gap-text-link: 1.625rem; // 26px · 설명 ↔ 링크
+$watch-logo-gap: 2.5rem; // 40px · 흐르는 로고끼리
+$watch-device-gap: 4.375rem; // 70px · 기기 아이콘끼리
+
+// [추가] AI 어시스트 홍보 배너 (components/ai/AiAssistantPromo.jsx · 로그인 전 홈) — 시안: AI 어시스트_홍보배너
+// - 버튼 · 아이콘 Fill: AI_홍보배너 (Linear 0% #496CF2 · 56% #6654F2 · 100% #8157F5)
+$ai-banner-gradient-start: #496CF2;
+$ai-banner-gradient-mid: #6654F2;
+$ai-banner-gradient-end: #8157F5;
+$ai-banner-gradient: linear-gradient(to right, $ai-banner-gradient-start 0%, $ai-banner-gradient-mid 56%, $ai-banner-gradient-end 100%);
+// - 기분 칩: 기본 #797A84 (시안 화면 기준 불투명도 약 30%) / 선택 0% #41424A → 100% #33343B (위 → 아래)
+$ai-banner-chip-bg: #797A84;
+$ai-banner-chip-active-start: #41424A;
+$ai-banner-chip-active-end: #33343B;
+$ai-banner-chip-active: linear-gradient(to bottom, $ai-banner-chip-active-start 0%, $ai-banner-chip-active-end 100%);
+
+// [추가] AI 반짝이 효과 공용 색 (AI 아이콘 components/ai/assets/ai-logo.svg 의 그라데이션 · 그림자 색)
+// - 쓰는 곳: AiLogo.scss (AI 아이콘) · App.scss AI 홍보 배너 질문 앞 점 · [취향 더 반영하기] 빛나는 테두리
+$ai-glow-1: #6282FF; // 0%
+$ai-glow-2: #7C45EF; // 58%
+$ai-glow-3: #A448E8; // 100%
+$ai-glow-shadow: rgba(95, 70, 228, 0.36); // 원본 그림자 #5F46E4 · 36%
+$ai-glow-bright: rgba(124, 69, 239, 0.75); // 밝게 빛날 때 ($ai-glow-2 · 75%)
+
+// TV 카드 제목: SF Pro Medium 32 / 46 · 자간 0%
+@mixin tv-card-title {
+  @include type-style(2rem, 2.875rem, $font-weight-medium);
+}
+
+// [추가] AI 빛나는 버튼 — 로그인 전 홈 AI 홍보 배너 버튼(.ai-banner-btn)과 같은 효과
+// - 보라 그라데이션 바탕 · 밝은 빛줄기가 테두리를 따라 돎(::before) · 바깥 보라 빛이 숨 쉬듯 빛남
+// - 쓰는 곳: AI 팝업 [다음 단계로] · [바로 추천받기] · 로그인 후 홈 AI 어시스트 [취향 더 반영하기]
+// - 애니메이션(ai-border-spin · ai-btn-glow)은 App.scss 에 있음 · 크기 · 글자는 각 버튼 규칙 그대로
+@mixin ai-glow-btn {
+  position: relative;
+  isolation: isolate;
+  border: none;
+  background: $ai-banner-gradient;
+  color: $light-color-0;
+  animation: ai-btn-glow 2.4s ease-in-out infinite;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 0.09375rem; // 1.5px = 테두리 두께
+    border-radius: inherit;
+    background: conic-gradient(from var(--ai-border-angle),
+        rgba($light-color-0, 0) 0deg,
+        rgba($light-color-0, 0) 200deg,
+        $ai-glow-1 260deg,
+        $light-color-0 300deg,
+        $ai-glow-3 330deg,
+        rgba($light-color-0, 0) 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: ai-border-spin 3s linear infinite;
+    pointer-events: none;
+  }
+
+  >* {
+    position: relative;
+  }
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  // 고를 수 없을 때: 빛 효과 없이 흐리게
+  &:disabled {
+    animation: none;
+    opacity: 0.5;
+
+    &::before {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    &::before {
+      animation: none;
+    }
+  }
+}

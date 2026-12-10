@@ -1,0 +1,638 @@
+// 구독 플랜 선택 페이지 전용 (기존 SCSS 수정 없음)
+// _variables.scss 와 같은 폴더(App.scss 옆)에 두세요.
+@use "./variables" as *;
+
+$plan-line: #8e8e93;
+$plan-blue: #007aff;
+
+// 기존 .login-page / .login-card 껍데기를 재사용하고
+// .plan-card 로 한 단계 더 구체화해서 덮어씀 (로드 순서와 무관)
+.login-page {
+  .login-card.plan-card {
+    max-width: 800px;
+    padding: 3.375rem 2.75rem 3.25rem;
+    background-color: #f5f5f7;
+    border-radius: $radius-card-sm;
+    box-shadow: none;
+
+    .login-card-close {
+      top: 1.25rem;
+      left: 1.5rem;
+      width: 44px;
+      height: 2.75rem;
+      background-color: #fff;
+      color: #000;
+
+      svg {
+        width: 20px;
+        height: 1.25rem;
+      }
+
+      &:hover {
+        background-color: #ececf0;
+      }
+    }
+
+    .login-logo-area {
+      margin-bottom: 0;
+
+      .login-app-icon {
+        width: 50px;
+        height: 3.125rem;
+        background-color: #d9d9d9;
+      }
+    }
+
+    .login-title {
+      margin: 1.25rem 0 0.625rem;
+      font-size: 1.5rem;
+      line-height: 1.875rem;
+      font-weight: $font-weight-regular;
+      color: #111;
+    }
+
+    .login-desc {
+      margin: 0 0 1.75rem;
+      font-weight: $font-weight-bold;
+      color: #6e6e73;
+    }
+
+    .plan-body {
+      width: 100%;
+      text-align: left;
+    }
+
+    // ---------- 플랜 선택 박스 ----------
+    .plan-list {
+      border: 0.0625rem solid $plan-line;
+      border-radius: $radius-xs;
+      padding: 0.8125rem 1.25rem;
+    }
+
+    .plan-option {
+      position: relative;
+      display: grid;
+      grid-template-columns: 196px 210px 1fr 20px;
+      align-items: center;
+      height: 2.875rem;
+      cursor: pointer;
+
+      .plan-name {
+        @include heading-h3;
+        font-weight: $font-weight-bold;
+        color: #111;
+      }
+
+      .plan-price {
+        @include body-default;
+        color: #1d1d1f;
+      }
+
+      .plan-note {
+        @include label-default;
+        color: #86868b;
+      }
+
+      // 실제 라디오는 숨기고 접근성(키보드/스크린리더)만 유지
+      .plan-radio {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 0.0625rem;
+        margin: 0;
+      }
+
+      .plan-radio-mark {
+        width: 20px;
+        height: 1.25rem;
+        box-sizing: border-box;
+        border-radius: 50%;
+        border: 0.0625rem solid $plan-line;
+        background-color: #fff;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .plan-radio:checked~.plan-radio-mark {
+        background-color: $plan-blue;
+        border-color: $plan-blue;
+      }
+
+      .plan-radio:focus-visible~.plan-radio-mark {
+        outline: 0.125rem solid $plan-blue;
+        outline-offset: 0.1875rem;
+      }
+    }
+
+    // ---------- 포함 혜택 ----------
+    .plan-section-title {
+      @include heading-h3;
+      font-weight: $font-weight-bold;
+      color: #111;
+      margin: 1.6875rem 0 0.625rem;
+    }
+
+    .plan-benefits {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: $space-sm $space-md;
+    }
+
+    .plan-benefit {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      padding: 1.375rem 1.25rem;
+      border: 0.0625rem solid $plan-line;
+      border-radius: $radius-xs;
+      box-sizing: border-box;
+
+      strong {
+        @include body-default;
+        font-weight: $font-weight-bold;
+        color: #111;
+      }
+
+      span {
+        @include body-default;
+        color: #86868b;
+      }
+    }
+
+    // ---------- 에러 / 버튼 ----------
+    .plan-error {
+      @include label-default;
+      margin: 0.875rem 0 0;
+      text-align: center;
+      color: #d70015;
+    }
+
+    .plan-submit {
+      @include body-default;
+      display: block;
+      width: 100%;
+      max-width: 428px;
+      height: 3rem;
+      margin: $space-xl auto 0;
+      border: none;
+      border-radius: 0.375rem;
+      background-color: $plan-blue;
+      color: $text-primary;
+      font-weight: $font-weight-bold;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover:not(:disabled) {
+        background-color: #0070eb;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+    }
+  }
+}
+
+// ===== 반응형 (breakpoint 는 기존 변수 사용) =====
+@media (max-width: $breakpoint-mobile) {
+  .login-page .login-card.plan-card {
+    padding-left: $space-2xl;
+    padding-right: $space-2xl;
+
+    .plan-option {
+      grid-template-columns: 170px 1fr 20px;
+      grid-template-areas: "name price radio" "note note note";
+      height: auto;
+      row-gap: 0.125rem;
+      padding: 0.375rem 0;
+
+      .plan-name {
+        grid-area: name;
+      }
+
+      .plan-price {
+        grid-area: price;
+      }
+
+      .plan-radio-mark {
+        grid-area: radio;
+      }
+
+      .plan-note {
+        grid-area: note;
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .login-page .login-card.plan-card {
+    padding: 4.75rem 1.25rem $space-2xl;
+
+    .login-card-close {
+      top: 1rem;
+      left: 1rem;
+      width: 38px;
+      height: 2.375rem;
+    }
+
+    .login-title {
+      font-size: 1.375rem;
+      line-height: 1.75rem;
+    }
+
+    .login-desc {
+      margin-bottom: 1.25rem;
+      word-break: keep-all;
+    }
+
+    .plan-list {
+      padding: $space-xs $space-lg;
+    }
+
+    .plan-option {
+      grid-template-columns: 1fr 20px;
+      grid-template-areas: "name radio" "price price" "note note";
+      padding: 0.875rem 0;
+
+      &+.plan-option {
+        border-top: 0.0625rem solid #d2d2d7;
+      }
+    }
+
+    .plan-benefits {
+      grid-template-columns: 1fr;
+    }
+
+    .plan-benefit {
+      padding: $space-lg;
+      gap: 0.375rem;
+    }
+
+    .plan-submit {
+      max-width: none;
+    }
+  }
+}
+
+// =====================================================================
+// 2~4단계: 내용 확인 / 처리 중 / 완료  (+ 홈 상단 무료 체험 안내)
+// =====================================================================
+$plan-gray-box: #d9d9d9;
+
+.login-page {
+  .login-card.plan-card {
+
+    // ---------- 2. 내용 확인 ----------
+    &.plan-card--confirm {
+      padding-bottom: 2.375rem;
+
+      .login-desc {
+        margin-bottom: 1.125rem;
+      }
+    }
+
+    .plan-summary {
+      margin: 0;
+      padding: 0.875rem 1.25rem;
+      border-radius: $radius-card-sm;
+      background-color: $plan-gray-box;
+    }
+
+    .plan-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 2.125rem;
+
+      dt {
+        @include body-default;
+        color: #86868b;
+      }
+
+      dd {
+        @include body-default;
+        margin: 0;
+        font-weight: $font-weight-bold;
+        color: #111;
+        text-align: right;
+      }
+    }
+
+    .plan-field {
+      display: flex;
+      flex-direction: column;
+      margin-top: $space-md;
+      padding: 1.125rem $space-lg 1.0625rem;
+      border: 0.0625rem solid $plan-line;
+      border-radius: $radius-card-sm;
+      box-sizing: border-box;
+
+      &:first-of-type {
+        margin-top: $space-lg;
+      }
+
+      .plan-field-label {
+        @include label-default;
+        color: #86868b;
+      }
+
+      .plan-field-value {
+        margin-top: 0.8125rem;
+        font-size: 1.125rem;
+        line-height: 1.5rem;
+        color: #111;
+      }
+    }
+
+    .plan-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      margin: 1.875rem 0 1.875rem;
+      text-align: center;
+    }
+
+    .plan-link {
+      @include body-default;
+      justify-self: center;
+      padding: 0;
+      border: none;
+      background: none;
+      font-weight: $font-weight-bold;
+      text-decoration: none;
+      cursor: pointer;
+
+      &--muted {
+        color: #6e6e73;
+      }
+
+      &--blue {
+        color: $plan-blue;
+      }
+
+      &:hover {
+        opacity: 0.7; // [수정] 호버: 밑줄 대신 글자색 흐리게 (회색 · 파랑 둘 다)
+      }
+    }
+
+    .plan-links+.plan-submit,
+    .plan-error+.plan-submit {
+      margin-top: 0;
+    }
+
+    // ---------- 3. 처리 중 / 4. 완료 공통 (큰 타이틀) ----------
+    &.plan-card--processing,
+    &.plan-card--done {
+      padding-top: 5.125rem;
+
+      .login-title {
+        margin: 0.875rem 0 $space-xl;
+        font-size: 2.125rem;
+        line-height: 2.5625rem;
+        font-weight: $font-weight-regular;
+        color: #111;
+      }
+
+      .login-desc {
+        margin: 0;
+        font-size: 1.375rem;
+        line-height: 1.8125rem;
+        font-weight: $font-weight-regular;
+        color: #a1a1a6;
+      }
+    }
+
+    // ---------- 3. 처리 중 ----------
+    &.plan-card--processing {
+      min-height: 35rem;
+      padding-bottom: 4.3125rem;
+
+      .plan-spinner {
+        width: 50px;
+        height: 3.125rem;
+        margin: $space-xl 0 $space-xl;
+        box-sizing: border-box;
+        border-radius: 50%;
+        border: 0.1875rem solid #d9d9d9;
+        border-top-color: #8e8e93;
+        animation: plan-spin 0.9s linear infinite;
+      }
+
+      .plan-proc-name {
+        margin: 0 0 1.6875rem;
+        font-size: 1.375rem;
+        line-height: 1.8125rem;
+        font-weight: $font-weight-bold;
+        color: #111;
+      }
+
+      .plan-proc-note {
+        @include heading-h5;
+        margin: 0 0 1.625rem;
+        color: #86868b;
+      }
+
+      .plan-submit--wait {
+        max-width: 330px;
+        margin: 0;
+        background-color: #8e8e93;
+        opacity: 1;
+      }
+    }
+
+    // ---------- 4. 완료 ----------
+    &.plan-card--done {
+      padding-bottom: 3.1875rem;
+
+      .login-title {
+        margin-top: $space-lg;
+      }
+
+      .login-desc {
+        margin-bottom: 1.0625rem;
+      }
+
+      .plan-done-box {
+        display: flex;
+        flex-direction: column;
+        padding: $space-xl;
+        border-radius: $radius-card-sm;
+        background-color: $plan-gray-box;
+
+        strong {
+          @include heading-h5;
+          font-weight: $font-weight-bold;
+          line-height: 1.375rem;
+          color: #111;
+        }
+
+        span {
+          @include body-default;
+          color: #86868b;
+        }
+
+        strong+span {
+          margin-top: $space-sm;
+        }
+
+        span+span {
+          margin-top: 0.1875rem;
+        }
+      }
+
+      .plan-done-note {
+        @include body-default;
+        margin: 1.125rem 0 1.0625rem;
+        text-align: center;
+        color: #86868b;
+      }
+
+      .plan-submit {
+        margin-top: 0;
+      }
+
+      .plan-manage {
+        @include body-default;
+        display: block;
+        margin-top: 1.875rem;
+        text-align: center;
+        font-weight: $font-weight-bold;
+        color: $plan-blue;
+        text-decoration: none;
+
+        &:hover {
+          color: $primary-color-400; // [수정] 호버: 밑줄 대신 글자색
+        }
+      }
+    }
+  }
+}
+
+@keyframes plan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-page .login-card.plan-card.plan-card--processing .plan-spinner {
+    animation-duration: 3s;
+  }
+}
+
+// ===== 홈 상단: 무료 체험 중 안내 =====
+.trial-welcome {
+  background-color: $gnb-bg;
+  padding: ($header-height + $space-sm) 0 $space-2xl; // [수정] em 변수와 px 를 더하면 Sass 오류 → 8px · 32px 도 같은 em 변수로 ($space-sm 0.5em · $space-2xl 2em)
+
+  .inner {
+    @include inner-wrap;
+  }
+
+  .trial-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 6rem;
+    padding: 0 4.5rem 0 $space-xl;
+    border-radius: 1rem;
+    background-color: $sport-opacity-w;
+    box-sizing: border-box;
+  }
+
+  .trial-strip-title {
+    @include heading-h2;
+    margin: 0;
+    font-weight: $font-weight-bold;
+    color: $light-color-0;
+  }
+
+  .trial-strip-link {
+    @include body-small;
+    font-weight: $font-weight-bold;
+    color: $brand-primary; // [수정] 프라이머리 컬러
+    text-decoration: none;
+
+    &:hover {
+      color: $primary-color-200;
+    }
+  }
+
+  .trial-heading {
+    @include heading-h1;
+    margin: 1.75rem 0 0;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    word-break: keep-all;
+  }
+
+  .trial-sub {
+    @include body-large;
+    margin: 1.125rem 0 0;
+    color: $text-secondary;
+  }
+}
+
+// ===== 반응형 (2~4단계, 홈 안내) =====
+@media (max-width: $breakpoint-mobile) {
+  .login-page .login-card.plan-card {
+
+    &.plan-card--processing,
+    &.plan-card--done {
+      padding-top: 4.75rem;
+
+      .login-title {
+        font-size: 1.5rem;
+        line-height: 1.875rem;
+        word-break: keep-all;
+      }
+
+      .login-desc {
+        font-size: 1.0625rem;
+        line-height: 1.375rem;
+      }
+    }
+
+    &.plan-card--processing {
+      min-height: 0;
+    }
+
+    .plan-summary-row dd {
+      max-width: 55%;
+    }
+
+    .plan-links {
+      grid-template-columns: 1fr;
+      row-gap: $space-lg;
+    }
+  }
+
+  .trial-welcome {
+    padding-bottom: 1.25rem;
+
+    .trial-strip {
+      height: auto;
+      padding: 1.25rem;
+    }
+
+    .trial-strip-title {
+      font-size: 1.0625rem;
+      line-height: 1.375rem;
+    }
+
+    .trial-heading {
+      margin-top: 1.25rem;
+      font-size: 1.75rem;
+      line-height: 2.125rem;
+    }
+
+    .trial-sub {
+      font-size: 0.9375rem;
+      line-height: 1.25rem;
+    }
+  }
+}

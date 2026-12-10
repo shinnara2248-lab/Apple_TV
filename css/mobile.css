@@ -1,0 +1,3397 @@
+@import url("https://cdn.jsdelivr.net/gh/fonts-archive/AppleSDGothicNeo/AppleSDGothicNeo.css");
+@media (max-width: 767px) {
+  header .inner {
+    padding: 0.875rem 2.5rem;
+  }
+  header .inner nav {
+    padding: 0.875rem 2.5rem;
+  }
+  header .inner nav .gnb-center-toggle button {
+    padding: 0 1.25rem;
+    font-size: 1rem;
+  }
+  header .inner nav .gnb-right ul {
+    gap: 0.25rem;
+  }
+  header .inner nav .gnb-right ul .search-box {
+    width: 141px;
+  }
+  .footer {
+    padding: 0.875rem 2.5rem;
+  }
+  .hero-swiper-container {
+    height: 100vh;
+    height: 100svh;
+  }
+  .hero-swiper-container .swiper-button-next,
+  .hero-swiper-container .swiper-button-prev {
+    display: none;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info {
+    left: 13%;
+    max-width: 60%;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info .hero-title {
+    font-size: 3rem;
+  }
+  .top10-section .inner,
+  .subscribe-cta .inner,
+  .movie-slider-section .inner {
+    padding-left: 13%;
+    padding-right: 13%;
+  }
+  .top10-section {
+    overflow: hidden;
+  }
+  .top10-section .inner {
+    padding-right: 0;
+  }
+  .top10-section .top10-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 2.125rem;
+    line-height: 2.5625rem;
+    letter-spacing: 0;
+    padding-right: 13%;
+  }
+  .top10-section .top10-slide {
+    width: 190px;
+  }
+  .top10-section .top10-rank {
+    font-size: 6.25rem;
+    bottom: -0.625rem;
+  }
+  .top10-section .swiper-button-next,
+  .top10-section .swiper-button-prev {
+    display: none;
+  }
+  .subscribe-cta .subscribe-banner {
+    height: 21.25rem;
+  }
+  .subscribe-cta .subscribe-content {
+    left: 6%;
+  }
+  .promo-banner .promo-banner-inner {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+    gap: 1.5rem;
+  }
+  .promo-banner .promo-banner-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .promo-banner .promo-banner-btn {
+    min-width: 160px;
+  }
+}
+@media (max-width: 767px) {
+  .auth-page {
+    align-items: flex-start;
+    padding: calc(4.5rem + 1rem) 1rem 3rem;
+  }
+  .auth-card {
+    padding: 4rem 1.25rem 2rem;
+  }
+  .auth-close {
+    top: 1rem;
+    left: 1rem;
+    height: 2.25rem;
+    padding: 0 1rem;
+  }
+  .auth-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  .auth-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  .auth-actions--row {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+  .auth-actions--row .auth-btn:first-child,
+  .auth-actions--row .auth-btn:last-child {
+    flex: none;
+  }
+  .plan-opt {
+    padding: 1.25rem 3rem 1.25rem 1.25rem;
+  }
+  .plan-opt-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+  }
+  .plan-opt-radio {
+    top: 1.375rem;
+    right: 1.25rem;
+  }
+  .plan-benefit-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .auth-links {
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .subscribe-gate-card {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+  .subscribe-gate-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+  }
+  .subscribe-gate-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 767px) {
+  .trial-welcome .trial-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .trial-welcome .trial-strip-actions {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 767px) {
+  .wish-page {
+    padding-top: calc(4.5rem + 3rem);
+    padding-bottom: 4rem;
+  }
+  .wish-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 2.125rem;
+    line-height: 2.5625rem;
+    letter-spacing: 0;
+  }
+  .wish-sort {
+    margin-top: 2rem;
+  }
+  .wish-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .wish-side {
+    position: static;
+  }
+  .wish-tabs {
+    flex-direction: row;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .wish-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .wish-tabs li {
+    flex: 0 0 auto;
+  }
+  .wish-tab {
+    width: auto;
+    height: 2.5rem;
+    padding: 0 1rem;
+    gap: 0.5rem;
+    background-color: #1f1f1f;
+    border-radius: 1.75rem;
+  }
+  .wish-tab strong {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    flex: none;
+  }
+  .wish-tab--add {
+    margin-top: 0;
+  }
+  .wish-side-head {
+    margin-bottom: 0.25rem;
+  }
+  .wish-tab-radio {
+    width: 1rem;
+    height: 1rem;
+  }
+  .wish-genres {
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+  .wish-posters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+  }
+  .wish-poster-img {
+    border-radius: 0.75rem;
+  }
+  .wish-more-btn {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1.125rem;
+  }
+}
+@media (max-width: 767px) {
+  .wish-page {
+    padding-top: calc(4.5rem + 1rem + 1.125rem + 0.75rem);
+  }
+  .wish-inner {
+    width: calc(100% - 2.5rem);
+  }
+  .wish-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  .wish-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .wish-modal {
+    padding: 1.25rem;
+  }
+  .wish-icon-btn {
+    width: 44px;
+    height: 2.75rem;
+    font-size: 1.375rem;
+  }
+  .wish-toast {
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+  .wish-toast p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .wish-toast-icon {
+    width: 36px;
+    height: 2.25rem;
+    font-size: 1.125rem;
+  }
+}
+@media (max-width: 767px) {
+  .account-page {
+    padding-top: calc(4.5rem + 3rem);
+    padding-bottom: 4rem;
+  }
+  .account-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .account-page {
+    padding-top: calc(4.5rem + 1.5rem);
+  }
+  .account-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    padding-bottom: 1rem;
+  }
+  .account-layout {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+  .account-nav {
+    padding: 1.5rem 0 2rem;
+  }
+  .account-nav-list {
+    gap: 0.125rem;
+  }
+  .account-nav-link {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    word-break: keep-all;
+  }
+  .account-nav-link::before {
+    height: 1rem;
+    width: 3px;
+  }
+  .account-section {
+    padding: 2rem 0;
+  }
+  .account-section-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    margin-bottom: 1rem;
+  }
+  .account-section-body {
+    gap: 1.5rem;
+  }
+  .account-item {
+    gap: 0.25rem;
+  }
+  .account-item-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  .account-item-desc,
+  .account-toggle,
+  .account-check,
+  .account-address {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .account-note {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  .account-profile-text strong {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  .account-avatar-grid {
+    grid-template-columns: repeat(4, 44px);
+    gap: 0.5rem;
+  }
+  .account-avatar-option .profile-avatar {
+    width: 40px;
+    height: 2.5rem;
+  }
+  .account-channels {
+    gap: 0.5rem 1rem;
+  }
+}
+@media (max-width: 767px) {
+  .member-home .member-continue .member-empty {
+    margin-right: 13%;
+  }
+}
+@media (max-width: 767px) {
+  .member-home .member-continue .member-empty {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    margin-right: 1.25rem;
+    padding: 2rem 1rem;
+  }
+}
+@media (max-width: 767px) {
+  section.top10-section .top10-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    padding-right: 13%;
+  }
+  section.top10-section .top10-slide {
+    width: 240px;
+  }
+}
+@media (max-width: 767px) {
+  section.top10-section .top10-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    margin-bottom: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  section.top10-section .top10-slide {
+    width: 10.9375rem;
+  }
+  section.top10-section .top10-card {
+    padding-left: 3.25rem;
+  }
+  section.top10-section .top10-poster {
+    aspect-ratio: 123/201;
+  }
+  section.top10-section .top10-num {
+    height: 8.75rem;
+    bottom: 0.5rem;
+  }
+  section.top10-section .top10-num .top10-num-glyph {
+    font-size: 6.25rem;
+    letter-spacing: -0.625rem;
+  }
+}
+@media (max-width: 767px) {
+  .hero-swiper-container .hero-slide-item .hero-info .hero-chip {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    height: 1.5rem;
+    padding: 0 0.5rem;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info .hero-play {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    min-width: 4.375rem;
+    height: 1.875rem;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info .hero-wish {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+}
+@media (max-width: 767px) {
+  .hero-swiper-container.movie-home-hero {
+    height: min(46.25rem, 100svh - 3.75rem);
+    min-height: 30rem;
+  }
+}
+@media (max-width: 600px) {
+  .hero-swiper-container.movie-home-hero {
+    height: min(36.25rem, 100svh - 3.5rem);
+    min-height: 25rem;
+  }
+}
+@media (max-width: 767px) {
+  .subscribe-cta.subscribe-cta--tv .subscribe-banner {
+    height: 21.25rem;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-content {
+    left: 6%;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 767px) {
+  .subscribe-cta.subscribe-cta--tv .subscribe-banner {
+    height: auto;
+    padding: 2rem 0;
+    border-radius: 1.25rem;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    padding: 0 1.25rem;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-logo {
+    width: 58px;
+    height: 2.75rem;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    margin-top: 0.75rem;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-btn {
+    margin-top: 1.25rem;
+  }
+}
+@media (max-width: 767px) {
+  section.top10-section .top10-slide.top10-slide--wide {
+    width: 312px;
+  }
+}
+@media (max-width: 767px) {
+  section.top10-section .top10-slide.top10-slide--wide {
+    width: 14.0625rem;
+  }
+  section.top10-section .top10-slide.top10-slide--wide .top10-card {
+    padding-left: 6.375rem;
+  }
+}
+@media (max-width: 767px) {
+  section.device-guide.device-guide--watch {
+    --logo-scale: 0.75;
+    padding: 4rem 0;
+  }
+  section.device-guide.device-guide--watch .inner {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+  section.device-guide.device-guide--watch .watch-logo-main {
+    height: 3rem;
+  }
+  section.device-guide.device-guide--watch .watch-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 2.125rem;
+    line-height: 2.5625rem;
+    letter-spacing: 0;
+  }
+  section.device-guide.device-guide--watch .watch-subtitle {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  section.device-guide.device-guide--watch .watch-devices {
+    gap: 1.5rem 2rem;
+  }
+}
+@media (max-width: 767px) {
+  section.device-guide.device-guide--watch {
+    --logo-scale: 0.6;
+    --icon-scale: 0.8;
+    padding: 3rem 0;
+  }
+  section.device-guide.device-guide--watch .inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  section.device-guide.device-guide--watch .watch-logo-main {
+    height: 2.5rem;
+  }
+  section.device-guide.device-guide--watch .watch-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    margin-top: 1rem;
+  }
+  section.device-guide.device-guide--watch .watch-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  section.device-guide.device-guide--watch .watch-marquee {
+    margin-top: 2rem;
+  }
+  section.device-guide.device-guide--watch .watch-logo-list {
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  section.device-guide.device-guide--watch .watch-mobile {
+    margin-top: 2rem;
+  }
+  section.device-guide.device-guide--watch .watch-subtitle {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+  }
+  section.device-guide.device-guide--watch .watch-link {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  section.device-guide.device-guide--watch .watch-devices {
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+}
+@media (max-width: 767px) {
+  .auth-profiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .auth-profile-avatar {
+    width: 72px;
+    height: 4.5rem;
+  }
+  .auth-profile-avatar img {
+    width: 26px;
+    height: 1.625rem;
+  }
+}
+@media (max-width: 767px) {
+  .auth-card.auth-card--login {
+    min-height: 0;
+    padding: 4.75rem 1.25rem 2rem;
+  }
+  .auth-card.auth-card--login .auth-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+  .auth-card.auth-card--login .auth-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  .auth-card.auth-card--login .auth-login-input {
+    height: 3.25rem;
+  }
+  .auth-card.auth-card--login .auth-code {
+    gap: 0.375rem;
+  }
+  .auth-card.auth-card--login .auth-code-box {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 52px;
+    height: 3.5rem;
+  }
+  .auth-card.auth-card--login .auth-login-links-row {
+    gap: 0.5rem 1.5rem;
+  }
+  .auth-card.auth-card--login .auth-done {
+    padding: 1.5rem 0 1rem;
+  }
+}
+@media (max-width: 767px) {
+  section.top10-section .top10-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 2.125rem;
+    line-height: 2.5625rem;
+    letter-spacing: 0;
+    margin: 0 0 0.5rem;
+    padding-top: 0;
+    color: #FFFFFF;
+    word-break: keep-all;
+  }
+  section.top10-section .top10-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+    word-break: keep-all;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info .hero-chip.hero-chip {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info .hero-overview.hero-overview {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info .hero-play.hero-play {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info .hero-title-logo {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 767px) {
+  header .inner {
+    padding: 0.875rem 1.25rem;
+  }
+  header .inner .logo a img {
+    height: 1.25rem;
+  }
+  header .inner nav {
+    padding: 0.875rem 1.25rem;
+  }
+  header .inner nav .gnb-center-toggle button {
+    height: 2.125rem;
+    padding: 0 0.875rem;
+    font-size: 0.875rem;
+  }
+  header .inner nav .gnb-right ul .search-box {
+    display: none;
+  }
+  header .inner nav .gnb-right ul .profile-box {
+    width: 36px;
+    height: 2.25rem;
+    font-size: 0.875rem;
+  }
+  .footer {
+    padding: 0.875rem 1.25rem;
+  }
+  .footer .footer-main-menu {
+    gap: 0.625rem 1.25rem;
+  }
+  .hero-swiper-container {
+    height: 100vh;
+    height: 100svh;
+  }
+  .hero-swiper-container .swiper-button-prev,
+  .hero-swiper-container .swiper-button-next {
+    display: none !important;
+  }
+  .hero-swiper-container .hero-slide-item .hero-media-bg {
+    background-size: cover;
+    background-position: center center !important;
+  }
+  .hero-swiper-container .hero-slide-item .hero-media-bg iframe {
+    top: 50%;
+    left: 50%;
+    width: 177.7777777778vh;
+    width: 177.7777777778svh;
+    min-width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-swiper-container .hero-slide-item .hero-overlay {
+    background: linear-gradient(to top, #08090d 0%, rgba(8, 9, 13, 0.55) 45%, rgba(8, 9, 13, 0) 100%);
+  }
+  .hero-swiper-container .hero-slide-item .hero-info {
+    left: 1.25rem;
+    right: 1.25rem;
+    width: auto;
+    max-width: none;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info .hero-title {
+    font-size: 2.125rem;
+    margin-bottom: 1rem;
+  }
+  .hero-swiper-container .hero-slide-item .hero-info .hero-chips,
+  .hero-swiper-container .hero-slide-item .hero-info .hero-overview {
+    display: none;
+  }
+  .top10-section .inner,
+  .subscribe-cta .inner,
+  .movie-slider-section .inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .top10-section {
+    padding: 2.5rem 0;
+  }
+  .top10-section .inner {
+    padding-right: 0;
+  }
+  .top10-section .top10-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    padding-right: 1.25rem;
+  }
+  .top10-section .top10-slide {
+    width: 135px;
+  }
+  .top10-section .top10-rank {
+    font-size: 5rem;
+    bottom: -0.375rem;
+  }
+  .subscribe-cta {
+    padding: 1.5rem 0;
+  }
+  .subscribe-cta .subscribe-banner {
+    height: 18.75rem;
+    border-radius: 1rem;
+  }
+  .subscribe-cta .subscribe-content {
+    left: 5%;
+    right: 5%;
+    gap: 0.75rem;
+  }
+  .subscribe-cta .subscribe-title span {
+    font-size: 1.0625rem;
+  }
+  .subscribe-cta .subscribe-btn {
+    height: 2.625rem;
+    padding: 0 1.5rem;
+  }
+  .subscribe-cta .subscribe-banner::after {
+    background: linear-gradient(to right, rgba(23, 23, 23, 0.92) 0%, rgba(23, 23, 23, 0.7) 60%, rgba(23, 23, 23, 0.2) 100%);
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .member-section {
+    overflow: hidden;
+  }
+  :is(main, div).member-home .member-section .inner {
+    padding-left: 13%;
+    padding-right: 13%;
+  }
+  :is(main, div).member-home .member-continue .inner,
+  :is(main, div).member-home .member-wishlist .inner,
+  :is(main, div).member-home .member-recommend .inner,
+  :is(main, div).member-home .member-mood .inner {
+    padding-right: 0;
+  }
+  :is(main, div).member-home .member-continue .member-head,
+  :is(main, div).member-home .member-continue .member-chips,
+  :is(main, div).member-home .member-continue .member-notice,
+  :is(main, div).member-home .member-wishlist .member-head,
+  :is(main, div).member-home .member-wishlist .member-chips,
+  :is(main, div).member-home .member-wishlist .member-notice,
+  :is(main, div).member-home .member-recommend .member-head,
+  :is(main, div).member-home .member-recommend .member-chips,
+  :is(main, div).member-home .member-recommend .member-notice,
+  :is(main, div).member-home .member-mood .member-head,
+  :is(main, div).member-home .member-mood .member-chips,
+  :is(main, div).member-home .member-mood .member-notice {
+    margin-right: 13%;
+  }
+  :is(main, div).member-home .rail-continue {
+    --rail-col: 286px;
+  }
+  :is(main, div).member-home .rail-wish {
+    --rail-col: 210px;
+  }
+  :is(main, div).member-home .rail-poster {
+    --rail-col: 200px;
+  }
+  :is(main, div).member-home .rail-mood {
+    --rail-col: 286px;
+  }
+  :is(main, div).member-home .rail-mood .member-thumb.portrait {
+    aspect-ratio: 16/9;
+  }
+  :is(main, div).member-home .member-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  :is(main, div).member-home .member-chips::-webkit-scrollbar {
+    display: none;
+  }
+  :is(main, div).member-home .member-chips .member-chip {
+    flex-shrink: 0;
+  }
+  :is(main, div).member-home .member-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 2.125rem;
+    line-height: 2.5625rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-mood {
+    --nav-top: 30%;
+  }
+  :is(main, div).member-home .hero-swiper-container .swiper-button-next,
+  :is(main, div).member-home .hero-swiper-container .swiper-button-prev,
+  :is(main, div).member-home .top10-section .swiper-button-next,
+  :is(main, div).member-home .top10-section .swiper-button-prev {
+    display: flex;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-wish {
+    --rail-col: 300px;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-recommend {
+    --rail-col: 220px;
+    --nav-top: 50%;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-ai {
+    --rail-col: 286px;
+    --nav-top: 30%;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-release {
+    --rail-col: 360px;
+    --nav-top: 50%;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .member-section .member-title.member-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 2.125rem;
+    line-height: 2.5625rem;
+    letter-spacing: 0;
+    margin: 0 0 0.5rem;
+    padding-top: 0;
+    color: #FFFFFF;
+    word-break: keep-all;
+  }
+  :is(main, div).member-home .member-section .member-head .member-desc.member-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+    word-break: keep-all;
+  }
+  :is(main, div).member-home .member-continue .member-cw-time {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-continue .member-cw-card .member-card-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-continue .member-cw-card .member-card-meta {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-continue .member-cw-card .member-card-link {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-wishlist .member-wl-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-wishlist .member-wl-meta {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .member-section {
+    padding: 2rem 0 2.5rem;
+  }
+  :is(main, div).member-home .member-section .inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  :is(main, div).member-home .member-mood .inner {
+    padding-right: 1.25rem;
+  }
+  :is(main, div).member-home .member-continue .inner,
+  :is(main, div).member-home .member-wishlist .inner,
+  :is(main, div).member-home .member-recommend .inner {
+    padding-right: 0;
+  }
+  :is(main, div).member-home .member-continue .member-head,
+  :is(main, div).member-home .member-wishlist .member-head,
+  :is(main, div).member-home .member-recommend .member-head {
+    margin-right: 1.25rem;
+  }
+  :is(main, div).member-home .member-head {
+    margin-right: 0;
+  }
+  :is(main, div).member-home .member-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 3.5rem;
+    letter-spacing: 0;
+    font-size: 1.75rem;
+    line-height: 2.125rem;
+  }
+  :is(main, div).member-home .member-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  :is(main, div).member-home .rail-continue {
+    --rail-col: 240px;
+  }
+  :is(main, div).member-home .rail-wish {
+    --rail-col: calc((100% - 16px) / 1.15);
+  }
+  :is(main, div).member-home .rail-poster {
+    --rail-col: 138px;
+  }
+  :is(main, div).member-home .rail-mood {
+    --rail-col: calc((100% - 16px) / 2);
+  }
+  :is(main, div).member-home .member-mood .member-chips {
+    margin-right: -1.25rem;
+    padding-right: 1.25rem;
+  }
+  :is(main, div).member-home .member-mood .member-notice {
+    margin-right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+  :is(main, div).member-home .member-mood .member-notice p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  :is(main, div).member-home .member-mood .member-notice .member-btn {
+    align-self: center;
+    height: 2.5rem;
+    padding: 0 1.5rem;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  :is(main, div).member-home .member-mood .member-thumb.portrait {
+    aspect-ratio: 16/9;
+    margin-bottom: 0.5rem;
+  }
+  :is(main, div).member-home .member-mood .member-card {
+    gap: 0.125rem;
+  }
+  :is(main, div).member-home .member-mood .member-card-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  :is(main, div).member-home .member-mood .member-card-meta,
+  :is(main, div).member-home .member-mood .member-card-link {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+  :is(main, div).member-home .member-recommend .member-head {
+    align-items: flex-end;
+  }
+  :is(main, div).member-home .member-recommend .member-thumb.portrait {
+    margin-bottom: 0.5rem;
+  }
+  :is(main, div).member-home .member-recommend .member-card-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  :is(main, div).member-home .member-recommend .member-card-meta,
+  :is(main, div).member-home .member-recommend .member-card-strong,
+  :is(main, div).member-home .member-recommend .member-card-link {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+  :is(main, div).member-home .member-recommend .member-card-strong {
+    font-weight: 700;
+  }
+  :is(main, div).member-home .member-recommend .member-heart {
+    width: 30px;
+    height: 1.875rem;
+  }
+  :is(main, div).member-home .member-recommend .member-heart-icon {
+    width: 18px;
+    height: 1.125rem;
+  }
+}
+@media (max-width: 1024px) {
+  .movie-detail-page .content-layout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+  .movie-detail-page .left-section,
+  .movie-detail-page .right-section {
+    width: 100%;
+    flex: none;
+  }
+  .movie-detail-page .right-section {
+    position: static;
+    height: 40rem;
+    min-height: 0;
+    max-height: none;
+  }
+}
+@media (max-width: 767px) {
+  .movie-detail-page .inner {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+  .movie-detail-page .player-box .title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+}
+@media (max-width: 767px) {
+  .movie-detail-page {
+    padding-top: calc(4.5rem + 1rem);
+    padding-bottom: 3.5rem;
+  }
+  .movie-detail-page .inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .movie-detail-page .content-layout {
+    gap: 1.5rem;
+  }
+  .movie-detail-page .player-box .player-info {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .movie-detail-page .player-box .title-logo {
+    max-width: 10rem;
+    max-height: 2.75rem;
+  }
+  .movie-detail-page .player-box .title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+  .movie-detail-page .player-box .original-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .movie-detail-page .player-box .info-actions {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .movie-detail-page .player-box .btn-play {
+    width: auto;
+    flex: 1;
+  }
+  .movie-detail-page .rating-section {
+    padding: 0;
+  }
+  .movie-detail-page .rating-section .rating-header h3 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+  }
+  .movie-detail-page .rating-section .rating-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .movie-detail-page .rating-section .star-picker {
+    gap: 0.25rem;
+  }
+  .movie-detail-page .right-section {
+    height: 35rem;
+    padding: 1rem;
+  }
+  .movie-detail-page .right-section .tabs .tab-btn {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  .movie-detail-page .right-section .filter-bar {
+    gap: 0.5rem;
+  }
+  .movie-detail-page .right-section .season-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .movie-detail-page .right-section .episode-card .thumb {
+    width: 8rem;
+  }
+  .movie-detail-page .right-section .cast-photo {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+}
+@media (max-width: 767px) {
+  .sport-team-card {
+    height: 6rem;
+    gap: 1rem;
+    padding: 0 1.25rem 0 1rem;
+  }
+  .sport-team-card .sport-team-logo {
+    width: 56px;
+    height: 3.5rem;
+  }
+  .sport-teams {
+    padding: 3.5rem 0;
+  }
+  .sport-teams .inner {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+  .sport-teams .sport-team-slide {
+    width: 320px;
+  }
+  .sport-teams-page .inner {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+  .sport-teams-page .sport-teams-page-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 2.125rem;
+    line-height: 2.5625rem;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+  .sport-teams-page .sport-teams-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sport-teams-page .sport-team-search {
+    width: 100%;
+  }
+  .sport-teams-page .sport-team-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+@media (max-width: 767px) {
+  .sport-team-card {
+    height: 5rem;
+    gap: 0.75rem;
+    padding: 0 0.75rem;
+  }
+  .sport-team-card .sport-team-logo {
+    width: 48px;
+    height: 3rem;
+    border-radius: 0.5rem;
+  }
+  .sport-team-card .sport-team-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+  }
+  .sport-team-card .sport-team-meta {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  .sport-team-filter {
+    overflow-x: auto;
+    margin-right: -1.25rem;
+    padding-right: 1.25rem;
+    scrollbar-width: none;
+  }
+  .sport-team-filter::-webkit-scrollbar {
+    display: none;
+  }
+  .sport-team-filter li {
+    flex-shrink: 0;
+  }
+  .sport-team-filter button {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    height: 2.125rem;
+    padding: 0 0.875rem;
+  }
+  .sport-teams {
+    padding: 2.5rem 0;
+  }
+  .sport-teams .inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .sport-teams .sport-teams-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .sport-teams .sport-teams-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+  .sport-teams .sport-teams-desc,
+  .sport-teams .sport-teams-count {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .sport-teams .sport-team-slide {
+    width: 260px;
+  }
+  .sport-teams .sport-team-more {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    width: 100%;
+    justify-content: center;
+  }
+  .sport-teams-page .inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .sport-teams-page .sport-teams-hero {
+    padding: 1.5rem 0 2rem;
+  }
+  .sport-teams-page .sport-teams-page-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+  .sport-teams-page .sport-teams-page-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .sport-teams-page .sport-teams-body {
+    padding-top: 1.5rem;
+  }
+  .sport-teams-page .sport-teams-toolbar {
+    margin-bottom: 1.5rem;
+  }
+  .sport-teams-page .sport-team-group + .sport-team-group {
+    margin-top: 2rem;
+  }
+  .sport-teams-page .sport-team-group-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    margin-bottom: 0.75rem;
+  }
+  .sport-teams-page .sport-team-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 767px) {
+  .promo-banner.is-live .live-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    gap: 0.625rem;
+  }
+  .promo-banner.is-live .live-dot {
+    width: 14px;
+    height: 0.875rem;
+  }
+  .promo-banner.is-live .promo-banner-btn {
+    min-width: 140px;
+  }
+}
+@media (max-width: 767px) {
+  .promo-banner.is-live .promo-banner-inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    gap: 0.75rem;
+  }
+  .promo-banner.is-live .live-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    font-weight: 700;
+    gap: 0.5rem;
+  }
+  .promo-banner.is-live .live-dot {
+    width: 10px;
+    height: 0.625rem;
+  }
+  .promo-banner.is-live .live-score {
+    margin: 0;
+    letter-spacing: 0;
+  }
+  .promo-banner.is-live .promo-banner-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    white-space: normal;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .promo-banner.is-live .promo-banner-btn {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    min-width: 0;
+    height: 2rem;
+    padding: 0 0.875rem;
+  }
+  .promo-banner.is-live .promo-banner-note {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 767px) {
+  .login-page.login-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(4.5rem + 1.5rem) 2.5rem 4rem;
+    align-items: center;
+  }
+  .login-page.login-page .login-card,
+  .login-page.login-page .login-card.login-card--signin,
+  .login-page.login-page .login-card.login-card--confirm,
+  .login-page.login-page .login-card.plan-card {
+    max-width: 560px;
+    min-height: 0;
+    padding: 4.75rem 1.5rem 2rem;
+    background-color: #F5F5F5;
+    border-radius: 1.25rem;
+    box-shadow: none;
+  }
+  .login-page.login-page .login-card.login-card .login-card-close {
+    top: 1.25rem;
+    left: 1rem;
+    width: 44px;
+    height: 2.75rem;
+    background-color: #FFFFFF;
+    color: #171717;
+  }
+  .login-page.login-page .login-card.login-card .login-card-close svg {
+    width: 20px;
+    height: 1.25rem;
+  }
+  .login-page.login-page .login-card.login-card .login-logo-area {
+    margin-bottom: 0;
+  }
+  .login-page.login-page .login-card.login-card .login-logo-area .login-app-icon {
+    width: 50px;
+    height: 3.125rem;
+    border-radius: 1.25rem;
+    background-color: #D5D5D5;
+  }
+  .login-page.login-page .login-card.login-card .login-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+    margin: 1.25rem 0 0.625rem;
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    color: #171717;
+    word-break: keep-all;
+  }
+  .login-page.login-page .login-card.login-card .login-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    margin: 0 0 1.5rem;
+    font-weight: 700;
+    color: #525252;
+    word-break: keep-all;
+  }
+  .login-page.login-page .login-card.login-card .login-form {
+    max-width: none;
+  }
+  .login-page.login-page .login-card.login-card .login-form .login-btn,
+  .login-page.login-page .login-card.login-card .plan-submit {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    width: 100%;
+    max-width: none;
+    height: 3rem;
+    border-radius: 0.375rem;
+  }
+  .login-page.login-page .login-card.login-card--signin .login-desc {
+    font-weight: 400;
+  }
+  .login-page.login-page .login-card.login-card--signin .login-form .input-field input {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    height: 3.125rem;
+  }
+  .login-page.login-page .login-card.login-card--signin .login-links-row {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .login-page.login-page .login-card .login-form .code-input-group {
+    gap: 0.375rem;
+  }
+  .login-page.login-page .login-card .login-form .code-input-group .code-box {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 52px;
+    height: 3.375rem;
+  }
+  .login-page.login-page .login-card.login-card--confirm .login-title {
+    margin: 1.25rem 0 0.625rem;
+  }
+  .login-page.login-page .login-card.login-card--confirm .login-desc {
+    margin-bottom: 2rem;
+    font-weight: 400;
+  }
+  .login-page.login-page .login-card.login-card--confirm .login-links.row-links {
+    gap: 2.5rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.25rem 1rem;
+    border-radius: 1.25rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-option {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    grid-template-areas: "name radio" "price radio" "note radio";
+    column-gap: 1rem;
+    row-gap: 0.5rem;
+    height: auto;
+    padding: 0;
+  }
+  .login-page.login-page .login-card.plan-card .plan-option + .plan-option {
+    border-top: none;
+  }
+  .login-page.login-page .login-card.plan-card .plan-option .plan-name {
+    grid-area: name;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+  .login-page.login-page .login-card.plan-card .plan-option .plan-price {
+    grid-area: price;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  .login-page.login-page .login-card.plan-card .plan-option .plan-note {
+    grid-area: note;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    word-break: keep-all;
+  }
+  .login-page.login-page .login-card.plan-card .plan-option .plan-radio-mark {
+    grid-area: radio;
+    align-self: center;
+  }
+  .login-page.login-page .login-card.plan-card .plan-section-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    font-weight: 700;
+    margin: 2rem 0 0.75rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-benefits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-benefit {
+    gap: 0.625rem;
+    padding: 1.375rem 1.25rem;
+    border-radius: 1.25rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-benefit strong {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+  .login-page.login-page .login-card.plan-card .plan-benefit span {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    word-break: keep-all;
+  }
+  .login-page.login-page .login-card.plan-card .plan-submit {
+    margin-top: 1.5rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-links {
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .login-page.login-page .login-card.plan-card.plan-card--processing, .login-page.login-page .login-card.plan-card.plan-card--done {
+    padding-top: 4.75rem;
+  }
+  .login-page.login-page .login-card.plan-card.plan-card--processing .login-title, .login-page.login-page .login-card.plan-card.plan-card--done .login-title {
+    margin: 1.25rem 0 0.75rem;
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    font-weight: 400;
+  }
+  .login-page.login-page .login-card.plan-card.plan-card--processing .login-desc, .login-page.login-page .login-card.plan-card.plan-card--done .login-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    margin-bottom: 1.25rem;
+    font-weight: 400;
+  }
+  .login-page.login-page .login-card.plan-card.plan-card--processing .plan-submit--wait {
+    max-width: none;
+  }
+}
+@media (max-width: 767px) {
+  .login-page.login-page {
+    padding: calc(4.5rem + 1rem) 1rem 2.5rem;
+    background-color: #08090d;
+  }
+  .login-page.login-page .login-card,
+  .login-page.login-page .login-card.login-card--signin,
+  .login-page.login-page .login-card.login-card--confirm,
+  .login-page.login-page .login-card.plan-card {
+    max-width: none;
+    padding: 4.75rem 1.25rem 1.5rem;
+  }
+  .login-page.login-page .login-card.login-card .login-title {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-list {
+    gap: 1.5rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-option .plan-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-section-title {
+    margin-top: 1.75rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-benefit {
+    padding: 1.25rem;
+  }
+  .login-page.login-page .login-card.plan-card .plan-summary-row dd {
+    max-width: 55%;
+  }
+}
+header .inner nav .gnb-right ul .search-icon-item {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  header .inner nav .gnb-right ul {
+    gap: 0.25rem;
+  }
+}
+@media (max-width: 1194px) {
+  header .inner nav .gnb-right ul .search-box {
+    display: none;
+  }
+  header .inner nav .gnb-right ul .search-icon-item {
+    display: flex;
+  }
+  header .inner nav .gnb-right ul .search-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: #262626;
+    transition: background-color 0.2s ease;
+  }
+  header .inner nav .gnb-right ul .search-icon-btn:hover, header .inner nav .gnb-right ul .search-icon-btn:focus-visible {
+    background-color: #2E2E2E;
+  }
+  header .inner nav .gnb-right ul .search-icon-btn:focus-visible {
+    outline: 0.125rem solid #FFFFFF;
+    outline-offset: 0.125rem;
+  }
+  header .inner nav .gnb-right ul .search-icon-btn img {
+    width: 0.875rem;
+    height: 0.875rem;
+    display: block;
+    filter: invert(0.7);
+  }
+}
+@media (max-width: 767px) {
+  header .inner nav .gnb-right ul .profile-box.profile-box {
+    width: 32px;
+    height: 2rem;
+  }
+}
+@media (max-width: 767px) {
+  .hero-swiper-container .hero-slide-item .hero-info .hero-title.has-logo .hero-title-logo {
+    width: 390px;
+    height: 10.125rem;
+    max-width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .hero-swiper-container .hero-slide-item .hero-info .hero-title.has-logo .hero-title-logo {
+    width: 195px;
+    height: 5rem;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-wish {
+    --rail-col: calc((100% - 16px) / 1.15);
+  }
+  :is(main, div).member-home .member-wl-thumb {
+    width: 48px;
+  }
+  :is(main, div).member-home .member-wl-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-recommend {
+    --rail-col: 176px;
+  }
+  :is(main, div).member-home .member-rc-info {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 3.5rem;
+  }
+  :is(main, div).member-home .member-rc-actions {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    gap: 0.375rem;
+  }
+  :is(main, div).member-home .member-rc-play,
+  :is(main, div).member-home .member-rc-rate {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    height: 1.875rem;
+    gap: 0.25rem;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-ai {
+    --rail-col: 240px;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-release {
+    --rail-col: 86%;
+  }
+}
+@media (max-width: 767px) {
+  section.top10-section .top10-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  section.top10-section .top10-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-content {
+    padding: 0 2.25rem;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-logo {
+    width: 73px;
+    height: 3.5rem;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-btn {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    width: 200px;
+    height: 2.5rem;
+    padding: 0.4375rem 2.25rem;
+    color: #FFFFFF;
+  }
+  .subscribe-cta.subscribe-cta--tv .subscribe-note {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .rail-release.rail-release {
+    --rail-col: 130px;
+  }
+  :is(main, div).member-home .member-section .member-title.member-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.5625rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  :is(main, div).member-home .member-section .member-head .member-desc.member-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-continue .member-cw-card .member-card-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  :is(main, div).member-home .member-continue .member-cw-card .member-card-link {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-wishlist .member-wl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0 1.25rem 0 0;
+    list-style: none;
+  }
+  :is(main, div).member-home .member-wishlist .member-wl-list li {
+    min-width: 0;
+  }
+  :is(main, div).member-home .member-wishlist .member-wl-card {
+    width: 100%;
+    max-width: 340px;
+  }
+  :is(main, div).member-home .member-wishlist .member-wl-card {
+    height: 4.375rem;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  :is(main, div).member-home .member-wishlist .member-wl-thumb {
+    width: 60px;
+    height: 3.125rem;
+    aspect-ratio: auto;
+  }
+  :is(main, div).member-home .member-wishlist .member-wl-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-recommend .rail-recommend {
+    --rail-col: 130px;
+  }
+  :is(main, div).member-home .member-recommend .member-rc-info {
+    display: none;
+  }
+  :is(main, div).member-home .member-recommend .member-rc-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  :is(main, div).member-home .member-recommend .member-rc-play,
+  :is(main, div).member-home .member-recommend .member-rc-rate {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    height: 1.5625rem;
+    color: #FFFFFF;
+  }
+  :is(main, div).member-home .member-recommend .member-rc-play {
+    width: 25px;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+    gap: 0;
+  }
+  :is(main, div).member-home .member-recommend .member-rc-play img {
+    width: 7px;
+    height: 0.5625rem;
+  }
+  :is(main, div).member-home .member-recommend .member-rc-rate {
+    padding: 0 0.625rem;
+  }
+  :is(main, div).member-home .member-continue .member-cw-time,
+  :is(main, div).member-home .member-continue .member-cw-card .member-card-meta {
+    display: none;
+  }
+  :is(main, div).member-home .member-wishlist .member-wl-meta {
+    display: none;
+  }
+  :is(main, div).member-home .member-mood .member-ai-card .member-card-meta {
+    display: none;
+  }
+  :is(main, div).member-home .member-mood .member-chips .member-chip.member-chip {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    width: 56px;
+    height: 1.875rem;
+    padding: 0.625rem 0;
+    color: #FFFFFF;
+  }
+  :is(main, div).member-home .member-mood .member-ai-tagline {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    display: inline-flex;
+    align-items: center;
+    height: 1.875rem;
+    padding: 0.375rem 0.625rem;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-mood .member-ai-card .member-card-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  :is(main, div).member-home .member-mood .member-ai-card .member-card-link {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+}
+@media (max-width: 767px) {
+  header .inner nav .gnb-right ul .header-login-btn.header-login-btn {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 0;
+    width: 2.65rem;
+    height: 1.65rem;
+    padding: 0 0.5rem;
+    color: #FFFFFF;
+  }
+  header .inner nav .gnb-right ul .header-login-btn.header-login-btn img {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  main.sport-home.sport-home section.sport-teams .inner {
+    position: relative;
+  }
+  main.sport-home.sport-home section.sport-teams .sport-team-more {
+    position: absolute;
+    top: 0;
+    right: 1.25rem;
+    left: auto;
+    display: flex;
+    align-items: center;
+    width: auto;
+    height: 1.75rem;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 767px) {
+  .floating-actions {
+    right: 1rem;
+    bottom: 1rem;
+  }
+  .floating-btn {
+    width: 50px;
+    height: 3.125rem;
+  }
+  .floating-btn.floating-btn--tv img {
+    width: 50px;
+    height: 3.125rem;
+  }
+  .floating-btn.floating-btn--top {
+    padding: 0 1rem;
+  }
+  .floating-btn.floating-btn--top img {
+    width: 100%;
+    height: auto;
+  }
+  body.has-promo-banner .floating-actions {
+    bottom: calc(6.0625rem + 0.75rem);
+  }
+}
+@media (max-width: 767px) {
+  .profile-picker-list {
+    gap: 1rem;
+  }
+  .profile-picker-item {
+    width: 80px;
+  }
+  .profile-picker-avatar {
+    width: 72px;
+    height: 4.5rem;
+  }
+  .profile-picker-icons {
+    grid-template-columns: repeat(4, 52px);
+    justify-content: space-around;
+  }
+}
+@media (max-width: 767px) {
+  .auto-next,
+  .auto-next--inline {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  .auto-next-thumb {
+    display: none;
+  }
+  .auto-next-actions {
+    flex-direction: row;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home.member-browse .member-section .inner {
+    padding-right: 13%;
+  }
+  :is(main, div).member-home.member-browse .member-head {
+    margin-right: 0;
+  }
+  :is(main, div).member-home.member-browse .member-browse-grid {
+    --browse-col: 280px;
+    gap: 2rem 1.5rem;
+  }
+  :is(main, div).member-home.member-browse .member-browse-grid--recommend {
+    --browse-col: 200px;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home.member-browse .member-section {
+    padding-top: calc(1rem + 1.125rem + 0.75rem);
+  }
+  :is(main, div).member-home.member-browse .member-section .inner {
+    padding-right: 1.25rem;
+  }
+  :is(main, div).member-home.member-browse .member-browse-grid {
+    --browse-col: 100%;
+    gap: 1.5rem 1rem;
+  }
+  :is(main, div).member-home.member-browse .member-browse-grid--recommend {
+    --browse-col: 140px;
+  }
+}
+@media (max-width: 767px) {
+  section.device-guide.device-guide--watch {
+    height: auto;
+  }
+}
+@media (max-width: 1024px) {
+  :is(main, div).member-home .rail-release.rail-showcase.rail-showcase {
+    --rail-col: 282px;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .rail-release.rail-showcase.rail-showcase {
+    --rail-col: 138px;
+  }
+  :is(main, div).member-home .member-browse-grid.member-browse-grid:has(.member-sc-slot--static) {
+    --browse-col: 140px;
+  }
+}
+@media (max-width: 767px) {
+  .inner:not(.sport-home .inner),
+  .account-inner,
+  .search-inner,
+  .wish-inner {
+    box-sizing: border-box !important;
+    width: 90% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  header .inner nav {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .footer.footer.footer {
+    padding: 0;
+  }
+  .footer.footer.footer .inner {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+    gap: 2.25rem;
+  }
+  .footer.footer.footer .footer-main-menu {
+    order: 2;
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+  }
+  .footer.footer.footer .footer-main-menu a {
+    white-space: nowrap;
+  }
+  .footer.footer.footer .footer-logo {
+    order: 1;
+  }
+  .footer.footer.footer .footer-logo img {
+    height: 1.1875rem;
+  }
+  .footer.footer.footer .footer-policy-menu {
+    order: 3;
+    gap: 0.25rem 0.75rem;
+  }
+  .footer.footer.footer .footer-copyright {
+    order: 4;
+    margin-top: -0.75rem;
+  }
+  .footer.footer.footer .footer-business {
+    order: 5;
+    margin-top: -1.5rem;
+  }
+  :is(main, div).member-home.member-home .hero-swiper-container.movie-home-hero {
+    height: 33.75rem;
+    min-height: 0;
+  }
+  :is(main, div).member-home.member-home .hero-swiper-container .hero-slide-item .hero-info {
+    top: auto;
+    bottom: 3.25rem;
+    left: 10%;
+    right: 10%;
+    transform: none;
+  }
+  :is(main, div).member-home.member-home .hero-swiper-container .hero-slide-item .hero-info .hero-chips,
+  :is(main, div).member-home.member-home .hero-swiper-container .hero-slide-item .hero-info .hero-overview {
+    display: none;
+  }
+  :is(main, div).member-home.member-home .hero-swiper-container .hero-slide-item .hero-info .hero-title {
+    margin-bottom: 1.5rem;
+  }
+  :is(main, div).member-home.member-home .hero-swiper-container .hero-slide-item .hero-info .hero-actions {
+    gap: 0.375rem;
+  }
+  :is(main, div).member-home.member-home .hero-swiper-container .hero-slide-item .hero-info .hero-play {
+    min-width: 0;
+    width: 4.375rem;
+    height: 1.875rem;
+    padding: 0;
+  }
+  :is(main, div).member-home.member-home .hero-swiper-container .hero-slide-item .hero-info .hero-wish {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+  :is(main, div).member-home.member-home .member-section,
+  :is(main, div).member-home.member-home section.top10-section,
+  :is(main, div).member-home.member-home .subscribe-cta {
+    padding: 3.75rem 0;
+  }
+  :is(main, div).member-home.member-home .member-section .member-head {
+    margin: 0 0 1rem;
+  }
+  :is(main, div).member-home.member-home .member-desc,
+  :is(main, div).member-home.member-home section.top10-section .top10-desc {
+    display: none;
+  }
+  :is(main, div).member-home.member-home .member-section.member-wishlist {
+    padding: 2.25rem 0 2rem;
+  }
+  :is(main, div).member-home.member-home .member-section:has(+ .member-wishlist) {
+    padding-bottom: 3.75rem;
+  }
+  :is(main, div).member-home.member-home .rail-continue,
+  :is(main, div).member-home.member-home .rail-mood {
+    --rail-col: calc((100% - 12px) / 2);
+  }
+  :is(main, div).member-home.member-home .member-cw-card .member-thumb,
+  :is(main, div).member-home.member-home .member-ai-card .member-thumb {
+    margin-bottom: 0.5rem;
+  }
+  :is(main, div).member-home.member-home .member-cw-card .member-card-title,
+  :is(main, div).member-home.member-home .member-cw-card .member-card-link,
+  :is(main, div).member-home.member-home .member-ai-card .member-card-title,
+  :is(main, div).member-home.member-home .member-ai-card .member-card-link {
+    padding: 0;
+  }
+  :is(main, div).member-home.member-home .member-mood .member-thumb.portrait {
+    aspect-ratio: 168/104;
+  }
+  :is(main, div).member-home.member-home .member-mood .member-ai-tagline {
+    left: 0.75rem;
+    bottom: 0.75rem;
+  }
+  :is(main, div).member-home.member-home .member-wl-list {
+    gap: 0.375rem;
+  }
+  :is(main, div).member-home.member-home .member-wl-card {
+    padding: 0.625rem 1rem;
+  }
+  :is(main, div).member-home.member-home .rail-recommend {
+    --rail-col: 130px;
+  }
+  :is(main, div).member-home.member-home .member-rc-card {
+    aspect-ratio: 130/204;
+  }
+  :is(main, div).member-home.member-home .member-rc-info {
+    display: none;
+  }
+  :is(main, div).member-home.member-home .member-rc-actions {
+    left: 0;
+    right: 0;
+    bottom: 0.75rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.375rem;
+  }
+  :is(main, div).member-home.member-home .member-rc-play,
+  :is(main, div).member-home.member-home .member-rc-rate {
+    height: 1.5625rem;
+  }
+  :is(main, div).member-home.member-home .member-rc-play {
+    width: 25px;
+    padding: 0;
+    font-size: 0;
+  }
+  :is(main, div).member-home.member-home .member-rc-play img {
+    width: 8px;
+    height: 0.6875rem;
+  }
+  :is(main, div).member-home.member-home .member-rc-rate,
+  :is(main, div).member-home.member-home .member-rc-rate:hover {
+    padding: 0 0.625rem;
+    border: none;
+  }
+  :is(main, div).member-home.member-home .member-mood .member-chips {
+    margin-bottom: 0.75rem;
+  }
+  :is(main, div).member-home.member-home .member-mood .member-chips .member-chip.member-chip {
+    border: none;
+  }
+  :is(main, div).member-home.member-home .member-mood .member-notice.member-notice {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3.125rem;
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    text-align: left;
+  }
+  :is(main, div).member-home.member-home .member-mood .member-notice.member-notice p {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  :is(main, div).member-home.member-home .member-mood .member-notice.member-notice .member-notice-text {
+    display: none;
+  }
+  :is(main, div).member-home.member-home .member-mood .member-notice.member-notice .member-notice-text--short {
+    display: inline;
+  }
+  :is(main, div).member-home.member-home .member-mood .member-notice.member-notice .member-btn {
+    align-self: center;
+    height: 1.875rem;
+    padding: 0 1rem;
+    border: none;
+  }
+  :is(main, div).member-home.member-home .rail-release.rail-showcase.rail-showcase {
+    --rail-col: 130px;
+  }
+  :is(main, div).member-home.member-home .member-sc-slot--static .member-sc-card {
+    aspect-ratio: 130/204;
+  }
+  :is(main, div).member-home.member-home .member-sc-poster-actions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.75rem;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 0.375rem;
+  }
+  :is(main, div).member-home.member-home .member-sc-poster-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 1.5625rem;
+    border-radius: 50%;
+    background-color: #5865F2;
+  }
+  :is(main, div).member-home.member-home .member-sc-poster-play img {
+    display: block;
+    width: 8px;
+    height: 0.6875rem;
+  }
+  :is(main, div).member-home.member-home .member-sc-poster-actions .member-sc-heart {
+    width: 25px;
+    height: 1.5625rem;
+  }
+  :is(main, div).member-home.member-home .member-sc-poster-actions .member-sc-heart .member-sc-heart-icon {
+    width: 14px;
+    height: 0.875rem;
+  }
+  :is(main, div).member-home.member-home .member-sc-slot--soon .member-sc-poster-actions .member-sc-month {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    box-sizing: border-box;
+    position: static;
+    width: 6.5625rem;
+    min-width: 6.5625rem;
+    height: 1.5625rem;
+    padding: 0.5rem 0.8125rem;
+    gap: 0.125rem;
+    border-radius: 0.3125rem;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  :is(main, div).member-home.member-home .member-sc-slot--soon.member-sc-slot--static .member-sc-link::after {
+    display: block;
+    background: linear-gradient(to top, rgba(23, 23, 23, 0.85) 0%, rgba(23, 23, 23, 0.35) 34%, rgba(23, 23, 23, 0) 68%);
+  }
+  :is(main, div).member-home.member-home .subscribe-cta.subscribe-cta--tv .inner {
+    width: 100% !important;
+  }
+  :is(main, div).member-home.member-home .subscribe-cta.subscribe-cta--tv .subscribe-banner {
+    position: relative;
+    height: 22.3125rem;
+    padding: 0;
+    border-radius: 0;
+  }
+  :is(main, div).member-home.member-home .subscribe-cta.subscribe-cta--tv .subscribe-content {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 5%;
+    transform: translateY(-50%);
+    padding: 0;
+  }
+  :is(main, div).member-home.member-home .subscribe-cta.subscribe-cta--tv .subscribe-logo {
+    width: 71px;
+    height: 2.375rem;
+  }
+  :is(main, div).member-home.member-home .subscribe-cta.subscribe-cta--tv .subscribe-title {
+    margin-top: 1rem;
+  }
+  :is(main, div).member-home.member-home .subscribe-cta.subscribe-cta--tv .subscribe-btn {
+    width: 200px;
+    height: 2.5rem;
+    margin-top: 1.5rem;
+  }
+  :is(main, div).member-home.member-home .subscribe-cta.subscribe-cta--tv .subscribe-note {
+    width: 200px;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+  section.device-guide.device-guide--watch.device-guide--watch {
+    --icon-scale: 0.5;
+    height: auto;
+  }
+  section.device-guide.device-guide--watch.device-guide--watch .watch-logo-main {
+    height: 2.8125rem;
+  }
+  section.device-guide.device-guide--watch.device-guide--watch .watch-title {
+    margin-top: 1.5rem;
+  }
+  section.device-guide.device-guide--watch.device-guide--watch .watch-marquee {
+    margin-top: 3rem;
+  }
+  section.device-guide.device-guide--watch.device-guide--watch .watch-mobile {
+    margin-top: 2.5rem;
+  }
+  section.device-guide.device-guide--watch.device-guide--watch .watch-subtitle {
+    display: none;
+  }
+  section.device-guide.device-guide--watch.device-guide--watch .watch-subtitle-mobile {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    display: block;
+    color: #FFFFFF;
+    margin-bottom: 0.75rem;
+  }
+  section.device-guide.device-guide--watch.device-guide--watch .watch-devices {
+    max-width: 280px;
+    gap: 1.5rem;
+    margin: 2.25rem auto 0;
+  }
+}
+@media (min-width: 768px) {
+  .member-sc-poster-actions {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home.member-browse .member-browse-grid.member-browse-grid--recommend,
+  :is(main, div).member-home.member-browse .member-browse-grid.member-browse-grid:has(.member-sc-slot--static) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem 0.5rem;
+  }
+  :is(main, div).member-home.member-browse .member-browse-grid--recommend .member-rc-rate {
+    padding: 0 0.375rem;
+  }
+  :is(main, div).member-home.member-browse .member-browse-grid .member-sc-poster-actions .member-sc-month {
+    width: 25px;
+    min-width: 0;
+    height: 1.5625rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+}
+@media (max-width: 767px) {
+  .ai-banner {
+    padding: 2.5rem 0;
+  }
+  .ai-banner .ai-banner-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ai-banner .ai-banner-box {
+    width: 100%;
+  }
+  .ai-banner .ai-banner-chip {
+    width: 4.375rem;
+    height: 2.375rem;
+  }
+  .ai-banner .ai-banner-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.65rem;
+    line-height: 2.125rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 1194px) {
+  header .inner nav .gnb-center-toggle button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 768px) and (max-width: 1194px) {
+  header .inner nav .gnb-center-toggle button {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    width: 7.5rem;
+    height: 2rem;
+  }
+}
+@media (max-width: 767px) {
+  header .inner nav .gnb-center-toggle button {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    width: 5rem;
+    height: 1.625rem;
+  }
+}
+@media (max-width: 767px) {
+  main:not(.member-home) .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info {
+    top: auto;
+    bottom: 3.25rem;
+    left: 10%;
+    right: 10%;
+    transform: none;
+  }
+  main:not(.member-home) .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-title {
+    margin-bottom: 1.5rem;
+  }
+  main:not(.member-home) .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-actions {
+    gap: 0.375rem;
+  }
+  main:not(.member-home) .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-play {
+    min-width: 0;
+    width: 4.375rem;
+    height: 1.875rem;
+    padding: 0;
+  }
+  main:not(.member-home) .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-wish {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+}
+@media (max-width: 767px) {
+  .account-item-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .account-sub-body {
+    gap: 1.5rem;
+    padding: 2rem 0;
+  }
+  .account-sub-app-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .account-pay-layout {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .account-pay-card {
+    min-height: 0;
+    padding: 1rem;
+  }
+  .account-sub-body:not(.account-pay) {
+    gap: 1.5rem;
+    padding: 2rem 0;
+  }
+  .account-sub-body:not(.account-pay) > .account-item {
+    gap: 0.5rem;
+  }
+  .account-back-row {
+    margin-bottom: 0.25rem;
+  }
+  .account-back {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    gap: 0.25rem;
+  }
+  .account-sub-heading {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0;
+  }
+  .account-pay > .account-sub-heading {
+    margin: 0 0 1rem;
+  }
+  .account-pay .account-pay-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .account-sub-canceled,
+  .account-plan-name,
+  .account-pay .account-pay-brand {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  .account-sub-facts li,
+  .account-plan-price {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+  }
+  .account-sub-facts .account-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .account-plan-tag {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  .account-plan {
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+  }
+  .account-sub-empty {
+    padding: 1rem;
+    border-radius: 0.75rem;
+  }
+  .account-fill-btn,
+  .account-outline-btn {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    height: 2.25rem;
+    padding: 0 1rem;
+  }
+}
+@media (max-width: 767px) {
+  .movie-detail-page.movie-detail-page {
+    padding-bottom: 2rem;
+  }
+  .movie-detail-page.movie-detail-page .left-section {
+    gap: 1rem;
+  }
+  .movie-detail-page.movie-detail-page .player-box .original-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .movie-detail-page.movie-detail-page .player-box .genres,
+  .movie-detail-page.movie-detail-page .player-box .overview {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .movie-detail-page.movie-detail-page .player-box .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .movie-detail-page.movie-detail-page .player-box .icon-btn svg,
+  .movie-detail-page.movie-detail-page .player-box .icon-btn .icon-heart {
+    width: 1rem;
+    height: 1rem;
+  }
+  .movie-detail-page.movie-detail-page .player-box .btn-play {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    color: #171717;
+  }
+  .movie-detail-page.movie-detail-page .rating-section .rating-header h3 {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .movie-detail-page.movie-detail-page .rating-section .rating-header .score-display {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .movie-detail-page.movie-detail-page .rating-section .rating-header .score-display .score-star {
+    width: 1rem;
+    height: 1rem;
+    color: #FFCC00;
+  }
+  .movie-detail-page.movie-detail-page .rating-section .rating-header .score-display .max-score {
+    color: #525252;
+  }
+  .movie-detail-page.movie-detail-page .rating-section .rating-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .movie-detail-page.movie-detail-page .rating-section .star-picker .star-item {
+    width: 2.75rem;
+  }
+  .movie-detail-page.movie-detail-page .rating-section .star-picker .star-item .star svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .movie-detail-page.movie-detail-page .rating-section .star-picker .star-item .label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .movie-detail-page.movie-detail-page .rating-section .btn-submit-rating {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    width: 9rem;
+    height: 3rem;
+    padding: 0;
+  }
+  .movie-detail-page.movie-detail-page .right-section .tabs .tab-btn {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0;
+    color: #525252;
+  }
+  .movie-detail-page.movie-detail-page .right-section .tabs .tab-btn.active {
+    color: #FFFFFF;
+  }
+  .movie-detail-page.movie-detail-page .right-section .filter-bar select {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    height: 2.5rem;
+    color: #171717;
+  }
+  .movie-detail-page.movie-detail-page .right-section .season-label {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .movie-detail-page.movie-detail-page .right-section .episode-card .info .ep-num,
+  .movie-detail-page.movie-detail-page .right-section .episode-card .info .runtime {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .movie-detail-page.movie-detail-page .right-section .episode-card .info .ep-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  :is(main, div).member-home .rail-release.rail-showcase .member-sc-slot--soon .member-sc-card {
+    position: relative;
+  }
+  :is(main, div).member-home .rail-release.rail-showcase .member-sc-slot--soon .member-sc-link::after {
+    display: block;
+    background: linear-gradient(to top, rgba(23, 23, 23, 0.85) 0%, rgba(23, 23, 23, 0.38) 32%, rgba(23, 23, 23, 0) 65%);
+  }
+  :is(main, div).member-home .rail-release.rail-showcase .member-sc-slot--soon .member-sc-poster-actions {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.75rem;
+    z-index: 2;
+    justify-content: center;
+    align-items: center;
+  }
+  :is(main, div).member-home .rail-release.rail-showcase .member-sc-slot--soon .member-sc-month,
+  :is(main, div).member-home .rail-release.rail-showcase .member-sc-slot--soon .member-sc-poster-actions .member-sc-month {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    box-sizing: border-box;
+    position: static;
+    width: 9.6875rem;
+    min-width: 9.6875rem;
+    height: 2.5rem;
+    padding: 0.5625rem 0.8125rem;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-swiper-container.movie-home-hero {
+    height: 59.6875rem;
+    min-height: 0;
+    max-height: none;
+  }
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-media-bg {
+    background-size: cover;
+    background-position: center center;
+  }
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-overlay {
+    background: linear-gradient(to top, rgba(8, 9, 13, 0.8) 0%, rgba(8, 9, 13, 0.28) 30%, rgba(8, 9, 13, 0) 66%);
+  }
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info {
+    top: auto;
+    bottom: 6.875rem;
+    left: 6%;
+    right: 6%;
+    width: auto;
+    max-width: 48rem;
+    transform: none;
+    text-align: left;
+  }
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-title {
+    margin-bottom: 1.5rem;
+  }
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-chips,
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-overview {
+    display: flex;
+  }
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-overview {
+    display: -webkit-box;
+  }
+}
+@media (max-width: 767px) {
+  .hero-swiper-container.movie-home-hero .swiper-pagination {
+    display: none !important;
+  }
+  .hero-swiper-container.movie-home-hero .hero-nav {
+    display: flex;
+    width: 2.5rem;
+    height: 3.75rem;
+  }
+  .hero-swiper-container.movie-home-hero .hero-nav img {
+    width: 1.5rem;
+    height: 2.8125rem;
+  }
+  .hero-swiper-container.movie-home-hero .hero-nav--prev {
+    left: 5%;
+  }
+  .hero-swiper-container.movie-home-hero .hero-nav--next {
+    right: 5%;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info {
+    top: auto;
+    left: 12.5%;
+    right: auto;
+    bottom: 9rem;
+    width: 60%;
+    max-width: 38rem;
+    transform: none;
+    text-align: left;
+  }
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-title.has-logo {
+    width: 100%;
+    max-width: 15.625rem;
+    margin-bottom: 1.25rem;
+  }
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-title.has-logo .hero-title-logo {
+    display: block;
+    width: 100%;
+    max-width: 15.625rem;
+    height: auto;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .hero-swiper-container.movie-home-hero .hero-slide-item .hero-info .hero-overview {
+    display: -webkit-box;
+    width: 100%;
+    max-width: 35rem;
+    margin-left: 0;
+    margin-right: 0;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+}
+.subscribe-cta--tv:not(.subscribe-cta--sport) .subscribe-title-desktop {
+  display: contents;
+}
+.subscribe-cta--tv:not(.subscribe-cta--sport) .subscribe-title-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .subscribe-cta--tv:not(.subscribe-cta--sport) .subscribe-title-desktop {
+    display: none;
+  }
+  .subscribe-cta--tv:not(.subscribe-cta--sport) .subscribe-title-mobile {
+    display: inline;
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.55rem;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+  .ai-banner-box .ai-banner-chip {
+    width: 3.8rem;
+    height: 2.375rem;
+  }
+}
+@media (max-width: 767px) {
+  .sub-pop-backdrop {
+    padding: 0.75rem;
+  }
+  .sub-pop {
+    width: 100%;
+  }
+  .sub-pop-body {
+    padding: 2.75rem 1rem 1.25rem 1.5rem;
+  }
+  .sub-pop-nav {
+    top: 0;
+    left: 0.5rem;
+    right: 0;
+  }
+  .sub-pop-head {
+    margin-bottom: 2.25rem;
+  }
+  .sub-pop-desc {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+  .sub-plan {
+    padding: 1rem 1.5rem;
+  }
+  .sub-benefit-title {
+    margin: 2rem 0 1rem;
+  }
+  .sub-benefits li {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  .sub-pay-footer {
+    padding: 0.75rem 1.5rem 1rem;
+  }
+  .sub-pay-footer .sub-btn {
+    width: 100%;
+  }
+  .sub-pop--payment .sub-pop-head {
+    margin-bottom: 2rem;
+  }
+  .sub-section + .sub-section {
+    margin-top: 2rem;
+  }
+  .sub-note {
+    margin-top: 2rem;
+  }
+  .sub-confirm-card {
+    padding: 1.5rem 1.5rem 1rem;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home.member-browse .member-browse-genres.member-browse-genres {
+    gap: 2rem;
+  }
+  :is(main, div).member-home.member-browse .member-browse-genre-title.member-browse-genre-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    margin-bottom: 0.75rem;
+  }
+  :is(main, div).member-home.member-browse .member-browse-posters.member-browse-posters {
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 1rem 0.75rem;
+  }
+  :is(main, div).member-home.member-browse .member-browse-poster-title.member-browse-poster-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 767px) {
+  .promo-banner:not(.is-live) .promo-banner-inner {
+    gap: 0.75rem;
+  }
+  .promo-banner:not(.is-live) .promo-banner-text {
+    flex: 1 1 auto;
+  }
+  .promo-banner:not(.is-live) .promo-banner-desc {
+    display: none;
+  }
+  .promo-banner:not(.is-live) .promo-banner-title {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: keep-all;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .member-wishlist.member-wishlist .inner {
+    padding-right: 1.25rem;
+  }
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-head {
+    margin-right: 0;
+  }
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-wl-list {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    align-items: center;
+  }
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-wl-list li {
+    width: calc(100% - 1.25rem);
+  }
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-wl-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    isolation: isolate;
+    transition: none;
+  }
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-wl-card:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-wl-add {
+    background: transparent;
+    transition: opacity 0.2s ease;
+  }
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-wl-add:hover, :is(main, div).member-home .member-wishlist.member-wishlist .member-wl-add:focus-visible {
+    background: transparent;
+    opacity: 0.7;
+  }
+}
+@media (max-width: 767px) {
+  .sport-teams-page .sport-team-list.sport-team-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .sport-teams-page .sport-team-card.sport-team-card {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+    height: auto;
+    aspect-ratio: 1/1;
+    padding: 1.5rem 0.75rem 1rem;
+    border-width: 0.125rem;
+    border-radius: 1.25rem;
+    background-color: var(--team-color, #242424);
+    color: var(--team-ink, #FFFFFF);
+  }
+  .sport-teams-page .sport-team-card.sport-team-card:hover {
+    background-color: var(--team-color, #2E2E2E);
+    filter: brightness(1.05);
+  }
+  .sport-teams-page .sport-team-card.sport-team-card.on {
+    border-color: var(--team-ink, #FFFFFF);
+  }
+  .sport-teams-page .sport-team-card.sport-team-card .sport-team-logo {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+  }
+  .sport-teams-page .sport-team-card.sport-team-card .sport-team-info {
+    flex: 0 0 auto;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+  .sport-teams-page .sport-team-card.sport-team-card .sport-team-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    max-width: 100%;
+    color: var(--team-ink, #FFFFFF);
+  }
+  .sport-teams-page .sport-team-card.sport-team-card .sport-team-meta {
+    display: none;
+  }
+  .sport-teams-page .sport-team-card.sport-team-card .sport-team-add {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--team-ink, #FFFFFF);
+  }
+}
+@media (max-width: 767px) {
+  .sport-teams-page .sport-team-list.sport-team-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .sport-teams-page .sport-team-card.sport-team-card {
+    gap: 0.375rem;
+    padding: 1rem 0.25rem 0.5rem;
+    border-radius: 0.75rem;
+  }
+  .sport-teams-page .sport-team-card.sport-team-card .sport-team-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .sport-teams-page .sport-team-card.sport-team-card .sport-team-name {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+  }
+  .sport-teams-page .sport-team-card.sport-team-card .sport-team-add {
+    top: 0.125rem;
+    left: 0.125rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .sport-teams-page .sport-team-card.sport-team-card .sport-team-add svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+.sport-teams-page .sport-teams-back.is-below {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sport-teams-page .sport-teams-back.is-top {
+    display: none;
+  }
+  .sport-teams-page .sport-teams-back.is-below {
+    display: inline-block;
+    margin: 0 0 1rem;
+    color: #FFFFFF;
+  }
+}
+@media (max-width: 767px) {
+  .promo-banner.is-live .promo-banner-desc {
+    display: none;
+  }
+  .promo-banner.is-live .live-title.live-title {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    white-space: normal;
+  }
+  .promo-banner.is-live .live-badge {
+    flex: 0 0 100%;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .member-wishlist.member-wishlist .inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-head,
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-wl-list {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  :is(main, div).member-home .member-wishlist.member-wishlist .member-wl-list {
+    width: 100%;
+    padding: 0;
+  }
+}
+@media (max-width: 767px) {
+  .movie-detail-page.movie-detail-page .player-box .genres.genres {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+    letter-spacing: 0;
+    color: #C8C8C8;
+  }
+  .movie-detail-page.movie-detail-page .player-box .overview.overview {
+    font-family: "Apple SD Gothic Neo", "SF Pro", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    color: #F5F5F5;
+  }
+}
+@media (max-width: 767px) {
+  :is(main, div).member-home .member-sc-poster-actions .member-sc-alarm {
+    width: 1.5625rem;
+    height: 1.5625rem;
+  }
+  :is(main, div).member-home .member-sc-poster-actions .member-sc-alarm .member-sc-bell {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+@media (max-width: 1024px) {
+  :is(main, div).member-home:not(.member-browse) .member-sc-slot--soon .member-sc-poster-actions {
+    justify-content: center;
+    align-items: center;
+    gap: 0.175rem;
+  }
+  :is(main, div).member-home:not(.member-browse) .member-sc-slot--soon .member-sc-poster-actions .member-sc-month {
+    width: auto;
+    min-width: 0;
+  }
+  :is(main, div).member-home:not(.member-browse) .member-sc-slot--soon .member-sc-poster-actions .member-sc-alarm {
+    flex-shrink: 0;
+    margin: 0;
+  }
+}
